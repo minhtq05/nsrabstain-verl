@@ -9,6 +9,8 @@
 #            UNKNOWN_FRACS="0.2 0.8" (SQ4 training mixtures)  SPLIT_SEED=0  PROBE_SEED=0
 #            TRIM_PARTIAL=4000 TRIM_UNKNOWN=16000 (drop the lowest-p_hat partial / random unknown train
 #            questions: 32k probed -> 12k; set both to 0 to keep the full pool; DEVIATIONS 3.10)
+#            N_DYNAMICS=500 (size of the equal-per-bin dynamics set drawn from the dev pool after the
+#            2,000 test questions; lower it if a bin runs short)
 # ---------------------------------------------------------------------------
 #SBATCH -J nsr-probe
 #SBATCH -p ClsGenAI
@@ -41,7 +43,7 @@ banner "build final splits"
 # shellcheck disable=SC2086
 python "$NSR_CODE/data/build_splits.py" \
     --pools_dir "$NSR_DATA/pools" --probe_dir "$PROBE_DIR" --out_dir "$NSR_FINAL" \
-    --seed "${SPLIT_SEED:-0}" ${UNKNOWN_FRACS:+--unknown_fracs $UNKNOWN_FRACS} \
+    --seed "${SPLIT_SEED:-0}" --n_dynamics "${N_DYNAMICS:-500}" ${UNKNOWN_FRACS:+--unknown_fracs $UNKNOWN_FRACS} \
     --trim_partial "${TRIM_PARTIAL:-4000}" --trim_unknown "${TRIM_UNKNOWN:-16000}"
 
 echo "next: sbatch $NSR_CODE/slurm/base_eval.sbatch"
