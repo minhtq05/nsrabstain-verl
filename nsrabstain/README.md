@@ -38,7 +38,7 @@ Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override pat
 | Step | Command | Check |
 |---|---|---|
 | 3 data | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/prep_data.sbatch` | Grader test 50/50; `data/pools/prepare_report.json` |
-| 5 probing | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch` (add `--export=ALL,UNKNOWN_FRACS="0.2 0.8"` for SQ4; trim size via `TRIM_PARTIAL=4000,TRIM_UNKNOWN=16000`, `0` disables; rebuild splits only with `SKIP_PROBE=1`) | `data/final/composition.md` (train 12,000 + trim line) |
+| 5 probing | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch` (add `--export=ALL,UNKNOWN_FRACS="0.2 0.8"` for SQ4; trim size via `TRIM_PARTIAL=4000,TRIM_UNKNOWN=16000`, `0` disables; rebuild splits only with `SKIP_PROBE=1`) | `data/final/composition.md` (train 12,000 + trim line; table of probe samples that hit the 64-token limit) |
 | 6 base eval + audit | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/base_eval.sbatch` | Unknown-bin abstain ≥ 2%. Fill `eval/base/audit.csv`, then `python eval/audit.py score --csv audit.csv` (FN and FP < 5%) |
 | 7–8 checks | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/check.sbatch` | unit PASS; smoke PASS ×3 (advantages match rewards); speed: s/step and peak memory |
 | 9 pilot | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`) | The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log |

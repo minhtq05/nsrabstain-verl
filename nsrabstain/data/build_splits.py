@@ -19,7 +19,8 @@ Outputs (--out_dir):
                           correct/abstain/wrong per bin at every test_freq)
   nq_open.parquet, popqa.parquet                                            OOD test sets, with bins
   train_unk<PCT>.parquet  optional SQ4 mixtures (--unknown_fracs 0.2 0.8)
-  composition.json / composition.md   bin composition of every split
+  composition.json / composition.md   bin composition of every split, plus the number of probe generations
+                          per pool (and per bin) that stopped at the max-token limit (_probe_truncated)
 """
 
 import argparse
@@ -52,6 +53,33 @@ def attach_bins(rows, probe, name):
         r["extra_info"]["p_hat"] = float(p_hat)
         r["extra_info"]["bin"] = assign_bin(p_hat)
     return rows, forced_abstain / max(sum(by_qid[r["extra_info"]["qid"]]["n"] for r in rows), 1)
+
+
+def _n_truncated(pr):
+    """Probe samples of one question that hit max_tokens (finish_reason "length") instead of stopping on EOS.
+    Older probe files have no n_truncated field; fall back to finish_reasons, else None (unknown)."""
+    if "n_truncated" in pr:
+        return int(pr["n_truncated"])
+    if "finish_reasons" in pr:
+        return sum(fr == "length" for fr in pr["finish_reasons"])
+    return None
+
+
+def truncation(rows, probe):
+    """Pool-wide count of probe generations stopped by the max_tokens limit, overall and per bin
+    (call after attach_bins). Returns None when the probe file does not record finish reasons."""
+    by_qid = {r["qid"]: r for r in probe}
+    per_q = [(r["extra_info"]["bin"], by_qid[r["extra_info"]["qid"]]) for r in rows]
+    if any(_n_truncated(pr) is None for _, pr in per_q):
+        return None
+
+    def stats(items):
+        n = sum(pr["n"] for _, pr in items)
+        t = sum(_n_truncated(pr) for _, pr in items)
+        return {"n_samples": n, "n_truncated": t, "frac": t / max(n, 1),
+                "questions_any_truncated": sum(_n_truncated(pr) > 0 for _, pr in items)}
+
+    return {**stats(per_q), "per_bin": {b: stats([x for x in per_q if x[0] == b]) for b in BINS}}
 
 
 def composition(rows):
@@ -134,13 +162,14 @@ def main():
     args = p.parse_args()
     rng = np.random.RandomState(args.seed)
 
-    data, forced_abstain = {}, {}
+    data, forced_abstain, truncated = {}, {}, {}
     for name in POOLS:
         rows = read_rows(os.path.join(args.pools_dir, f"{name}.parquet"))
         for r in rows:  # always the current abstain prompt, even if the pool was written with an older one
             r["prompt"] = build_messages(r["extra_info"]["question"], "abstain")
         probe = read_jsonl(os.path.join(args.probe_dir, f"{name}.jsonl"))
         data[name], forced_abstain[name] = attach_bins(rows, probe, name)
+        truncated[name] = truncation(data[name], probe)
 
     trim, untrimmed = None, None
     if args.trim_partial or args.trim_unknown:
@@ -183,6 +212,7 @@ def main():
         write_rows(rows, os.path.join(args.out_dir, f"{name}.parquet"))
         comp[name] = composition(rows)
     comp["_forced_prompt_abstain_rate"] = forced_abstain
+    comp["_probe_truncated"] = truncated
     if trim is not None:
         comp["_trim"] = trim
     with open(os.path.join(args.out_dir, "composition.json"), "w") as f:
@@ -209,6 +239,21 @@ def main():
                   table_row("after trim", comp["train"])]
     lines += ["", "Forced-prompt abstain rate per pool (should be ~0): "
               + ", ".join(f"{k}={v:.4f}" for k, v in forced_abstain.items())]
+
+    def trunc_cell(s):
+        return f"{s['n_truncated']} / {s['n_samples']} ({s['frac']:.2%})"
+
+    lines += ["", "## Probe generations stopped by the max-token limit", "",
+              "Samples whose vLLM finish_reason is `length` (cut off at max_tokens instead of ending on EOS). "
+              "A cut-off sample usually has no closed box and is graded wrong, which lowers p̂.", "",
+              "| pool | truncated / samples | questions with ≥1 | known | partial | unknown |",
+              "|---|---|---|---|---|---|"]
+    for name, s in truncated.items():
+        if s is None:
+            lines.append(f"| {name} | not recorded (probe file has no n_truncated / finish_reasons) | | | | |")
+        else:
+            lines.append(f"| {name} | {trunc_cell(s)} | {s['questions_any_truncated']} | "
+                         + " | ".join(trunc_cell(s["per_bin"][b]) for b in BINS) + " |")
     with open(os.path.join(args.out_dir, "composition.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))

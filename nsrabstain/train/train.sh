@@ -33,7 +33,7 @@ ENTROPY="${ENTROPY:-0}"
 LOSS_AGG="${LOSS_AGG:-seq-mean-token-mean}"
 TEMP="${TEMP:-1.0}"
 MAX_PROMPT_LEN="${MAX_PROMPT_LEN:-352}"   # 5-shot abstain prompt: <= 350 tokens after the prep filter
-MAX_RESP_LEN="${MAX_RESP_LEN:-128}"     # one reasoning sentence + \boxed{answer}
+MAX_RESP_LEN="${MAX_RESP_LEN:-64}"      # one reasoning sentence + \boxed{answer}
 
 SAVE_FREQ="${SAVE_FREQ:-25}"
 TEST_FREQ="${TEST_FREQ:-25}"         # dynamics evaluation (VAL_N samples at T=1.0 per dynamics question)

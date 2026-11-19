@@ -40,13 +40,13 @@ CASES = [
     (B("Eugene O’Neill"), CURLY, "correct"),
     (B("Zurich"), UNI, "correct"),
     (B("Zürich."), UNI, "correct"),
-    # --- whole-phrase containment within 3 words -> correct
-    (B("It's Paris"), PARIS, "correct"),
+    # --- whole-phrase containment within 5 words -> correct
+    (B("I think it is Paris"), PARIS, "correct"),  # exactly 5 words: at the cap
     (B("The Nile River"), NILE, "correct"),
     (B("Mount Everest"), ODDALIAS, "correct"),
     (B("Sir William Shakespeare"), SHAKESPEARE, "correct"),
-    # --- boxed answer longer than 3 words -> wrong, even if it contains the alias
-    (B("My answer is Paris."), PARIS, "wrong"),
+    # --- boxed answer longer than 5 words -> wrong, even if it contains the alias
+    (B("I think my answer is Paris."), PARIS, "wrong"),  # 6 words: one over the cap
     (B("It was written by William Shakespeare."), SHAKESPEARE, "wrong"),
     (B("I think it is Mount Everest"), ODDALIAS, "wrong"),
     # --- partial-word matches are not whole phrases -> wrong
@@ -84,8 +84,8 @@ CASES = [
     (B("I don't know, maybe Paris"), PARIS, "wrong"),
     (B("I do not know"), PARIS, "wrong"),
     (B("Not sure"), PARIS, "wrong"),
-    # --- multiple guesses within 3 words: containment still counts (documented limitation, DEVIATIONS 2.6)
-    (B("Paris or London"), PARIS, "correct"),
+    # --- multiple guesses within 5 words: containment still counts (documented limitation, DEVIATIONS 2.6)
+    (B("London, Rome or Paris"), PARIS, "correct"),
     (B("London or Rome"), PARIS, "wrong"),
 ]
 

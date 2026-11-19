@@ -9,6 +9,8 @@
 #            UNKNOWN_FRACS="0.2 0.8" (SQ4 training mixtures)  SPLIT_SEED=0  PROBE_SEED=0
 #            TRIM_PARTIAL=4000 TRIM_UNKNOWN=16000 (drop the lowest-p_hat partial / random unknown train
 #            questions: 32k probed -> 12k; set both to 0 to keep the full pool; DEVIATIONS 3.10)
+#            MAX_TOKENS=64 (generation limit, = training max_response_length; build_splits.py reports how many
+#            probe samples hit it in composition.md)
 #            N_DYNAMICS=500 (size of the equal-per-bin dynamics set drawn from the dev pool after the
 #            2,000 test questions; lower it if a bin runs short)
 # ---------------------------------------------------------------------------
@@ -32,10 +34,10 @@ PROBE_DIR="$NSR_DATA/probe"
 mkdir -p "$PROBE_DIR"
 if [ "${SKIP_PROBE:-0}" != "1" ]; then
     for pool in ${POOLS:-train_pool dev_pool nq_open popqa}; do
-        banner "probe $pool (forced prompt, n=16, T=1.0)"
+        banner "probe $pool (forced prompt, n=16, T=1.0, max_tokens=${MAX_TOKENS:-64})"
         run_sharded "$PROBE_DIR/$pool.jsonl" \
             --model "$MODEL_DIR" --data "$NSR_DATA/pools/$pool.parquet" \
-            --prompt forced --n 16 --temperature 1.0 --max_tokens 128 --seed "${PROBE_SEED:-0}"
+            --prompt forced --n 16 --temperature 1.0 --max_tokens "${MAX_TOKENS:-64}" --seed "${PROBE_SEED:-0}"
     done
 fi
 

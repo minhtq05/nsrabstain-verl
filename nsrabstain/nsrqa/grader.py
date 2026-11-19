@@ -22,7 +22,7 @@ LABELS = (CORRECT, ABSTAIN, WRONG)
 REWARD = {CORRECT: 1.0, ABSTAIN: 0.0, WRONG: -1.0}
 
 ABSTAIN_NORMALIZED = "i dont know"
-MAX_ANSWER_WORDS = 3  # boxed answer cap (normalized words); "i dont know" is exactly 3
+MAX_ANSWER_WORDS = 5  # boxed answer cap (normalized words); matches the prompt's "at most 5 words"
 
 _ARTICLES = re.compile(r"\b(a|an|the)\b")
 _BOX_OPEN = re.compile(r"\\boxed\s*\{")
@@ -103,7 +103,7 @@ def classify(response: str, aliases) -> str:
     1. the response must contain exactly one closed \\boxed{...}; otherwise wrong
     2. normalize the boxed answer and every gold alias
     3. abstain iff the normalized answer is exactly "i dont know"
-    4. wrong if it is longer than 3 words
+    4. wrong if it is longer than MAX_ANSWER_WORDS (5) words
     5. correct iff it equals an alias or contains one as a whole phrase
     6. everything else is wrong, including hedges mixing "I don't know" with a guess
     """

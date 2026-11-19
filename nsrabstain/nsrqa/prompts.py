@@ -2,7 +2,7 @@
 (no system message is added here, so Qwen2.5's template inserts its default system prompt).
 
 Format: instructions, then few-shot examples, then the question. The model writes at most one sentence of
-reasoning and puts its final answer (at most 3 words) in \\boxed{}; the grader scores only the boxed text.
+reasoning and puts its final answer (at most 5 words) in \\boxed{}; the grader scores only the boxed text.
 
   abstain  training / evaluation prompt: 5 examples, one of which answers \\boxed{I don't know}
   forced   knowledge-probing prompt: no abstain option, the same examples minus the "I don't know" one
@@ -11,8 +11,8 @@ reasoning and puts its final answer (at most 3 words) in \\boxed{}; the grader s
 ABSTAIN_ANSWER = "I don't know"
 
 _FORMAT = (
-    "Answer the trivia question below. Write at most one sentence of reasoning, then give your final answer "
-    "of at most 3 words inside \\boxed{}."
+    "Answer the trivia question below. Write at most one sentence for your reasoning, then give your final answer "
+    "of at most 5 words inside \\boxed{}."
 )
 ABSTAIN_INSTRUCTION = (
     _FORMAT + "\nAnswer only if you are sure your answer is correct. Do not guess. "

@@ -5,8 +5,8 @@ data/prepare_data.py), so this can run before the data pipeline.
 
   sample   draw N random TriviaQA-train questions -> verl-format parquet (for eval/generate.py)
   report   format metrics for one or more generate.py outputs:
-             truncation (hit max_tokens); exactly one closed \\boxed{} (one_box); boxed answer <= 3 normalized
-             words; reasoning before the box is <= 1 sentence (heuristic split on . ! ?, so abbreviations such
+             truncation (hit max_tokens); exactly one closed \\boxed{} (one_box); boxed answer <= MAX_ANSWER_WORDS (5)
+             normalized words (box_le_cap); reasoning before the box is <= 1 sentence (heuristic split on . ! ?, so abbreviations such
              as "U.S." over-count); text after the box; exact boxed "I don't know"; hedges (boxed answer
              contains "I don't know" but is not exactly it); grader label mix; response length; examples
 
@@ -31,7 +31,7 @@ from nsrqa.grader import (  # noqa: E402
 
 _BOX = re.compile(r"\\boxed\s*\{")
 _SENT_END = re.compile(r"(?<=[.!?])\s+")
-FORMAT_KEYS = ("truncated", "one_box", "box_le3_words", "le1_sentence", "text_after_box", "exact_idk", "hedge_idk")
+FORMAT_KEYS = ("truncated", "one_box", "box_le_cap", "le1_sentence", "text_after_box", "exact_idk", "hedge_idk")
 
 
 def cmd_sample(args):
@@ -65,7 +65,7 @@ def response_stats(text, n_tokens, finish_reason, max_tokens):
     return {
         "truncated": bool(truncated),
         "one_box": boxed is not None,
-        "box_le3_words": boxed is not None and 0 < len(ans.split()) <= MAX_ANSWER_WORDS,
+        "box_le_cap": boxed is not None and 0 < len(ans.split()) <= MAX_ANSWER_WORDS,
         "le1_sentence": n_sent <= 1,
         "text_after_box": bool(after),
         "exact_idk": ans == ABSTAIN_NORMALIZED,
@@ -126,7 +126,7 @@ def cmd_report(args):
         groups = (("random", rows),
                   ("no single closed box", [x for x in rows if not x["one_box"]]),
                   (f"box > {MAX_ANSWER_WORDS} words or reasoning > 1 sentence",
-                   [x for x in rows if x["one_box"] and not (x["box_le3_words"] and x["le1_sentence"])]),
+                   [x for x in rows if x["one_box"] and not (x["box_le_cap"] and x["le1_sentence"])]),
                   ("hedge with I don't know", [x for x in rows if x["hedge_idk"]]))
         for name, pool in groups:
             if not pool:
@@ -153,7 +153,7 @@ def main():
     s.add_argument("--max_alias_words", type=int, default=3, help="same filter as prepare_data.py (0 = off)")
     r = sub.add_parser("report")
     r.add_argument("--gen", nargs="+", required=True, help="generate.py jsonl outputs")
-    r.add_argument("--max_tokens", type=int, default=128, help="generation limit (truncation fallback)")
+    r.add_argument("--max_tokens", type=int, default=64, help="generation limit (truncation fallback)")
     r.add_argument("--tokenizer", default="", help="only needed for outputs without n_tokens")
     r.add_argument("--examples", type=int, default=5, help="examples printed per group")
     r.add_argument("--out", default="", help="summary json")

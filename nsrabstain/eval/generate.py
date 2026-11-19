@@ -9,7 +9,8 @@ Prompts are rebuilt from extra_info.question with nsrqa.prompts, through the tok
 exactly as verl's RLHFDataset renders the training prompt.
 
 Output: one jsonl line per question
-  {qid, data_source, bin, p_hat, question, aliases, responses[], labels[], n, n_correct, n_abstain, n_wrong}
+  {qid, data_source, bin, p_hat, question, aliases, responses[], labels[], n, n_correct, n_abstain, n_wrong,
+   n_truncated (samples that hit --max_tokens), n_tokens[], finish_reasons[]}
 
 Data parallel: run one process per GPU with --shard i --num_shards K (see slurm/*.sbatch), then
 `cat out.shard*.jsonl > out.jsonl`.
@@ -37,7 +38,7 @@ def main():
     p.add_argument("--n", type=int, default=1)
     p.add_argument("--temperature", type=float, default=0.0, help="0 = greedy")
     p.add_argument("--top_p", type=float, default=1.0)
-    p.add_argument("--max_tokens", type=int, default=128)
+    p.add_argument("--max_tokens", type=int, default=64)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--limit", type=int, default=0, help="only the first N questions (0 = all)")
     p.add_argument("--shard", type=int, default=0)
@@ -86,6 +87,7 @@ def main():
     dt = time.time() - t0
 
     totals = {CORRECT: 0, ABSTAIN: 0, WRONG: 0}
+    n_truncated_total = 0
     with open(out_path, "w") as f:
         for r, o in zip(rows, outputs, strict=True):
             aliases = r["reward_model"]["ground_truth"]["target"]
@@ -94,6 +96,9 @@ def main():
             counts = {lab: labels.count(lab) for lab in (CORRECT, ABSTAIN, WRONG)}
             for k, v in counts.items():
                 totals[k] += v
+            # samples cut off at --max_tokens instead of ending with EOS / a stop token
+            n_truncated = sum(c.finish_reason == "length" for c in o.outputs)
+            n_truncated_total += n_truncated
             ex = r["extra_info"]
             rec = {
                 "qid": ex["qid"],
@@ -106,6 +111,7 @@ def main():
                 "n_correct": counts[CORRECT],
                 "n_abstain": counts[ABSTAIN],
                 "n_wrong": counts[WRONG],
+                "n_truncated": n_truncated,
             }
             if args.keep_responses:
                 rec["responses"] = responses
@@ -116,7 +122,9 @@ def main():
 
     n_tot = max(sum(totals.values()), 1)
     print(f"[generate] {len(rows)} questions x n={args.n} in {dt:.0f}s | "
-          + " ".join(f"{k}={v / n_tot:.3f}" for k, v in totals.items()))
+          + " ".join(f"{k}={v / n_tot:.3f}" for k, v in totals.items())
+          + f" | truncated (hit max_tokens={args.max_tokens}) {n_truncated_total}/{n_tot}"
+          f" = {n_truncated_total / n_tot:.4f}")
 
 
 if __name__ == "__main__":
