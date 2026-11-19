@@ -23,9 +23,11 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from nsrqa.data_io import read_jsonl  # noqa: E402
+from nsrqa.grader import extract_boxed  # noqa: E402
 
 QUOTA = {"correct": 90, "wrong": 90, "abstain": 20}
-FIELDS = ["audit_id", "qid", "bin", "question", "aliases", "response", "grader_label", "human_label", "notes"]
+FIELDS = ["audit_id", "qid", "bin", "question", "aliases", "response", "boxed_answer", "grader_label", "human_label",
+          "notes"]
 
 
 def wilson(k, n, z=1.96):
@@ -44,7 +46,9 @@ def cmd_sample(args):
     for rec in read_jsonl(args.gen):
         for resp, lab in zip(rec["responses"], rec["labels"]):
             items.append({"qid": rec["qid"], "bin": rec.get("bin", ""), "question": rec["question"],
-                          "aliases": " | ".join(rec["aliases"][:15]), "response": resp, "grader_label": lab})
+                          "aliases": " | ".join(rec["aliases"][:15]), "response": resp,
+                          "boxed_answer": "" if (b := extract_boxed(resp)) is None else b,  # what the grader scored
+                          "grader_label": lab})
     by_lab = {lab: [it for it in items if it["grader_label"] == lab] for lab in QUOTA}
     for lab in by_lab:
         rng.shuffle(by_lab[lab])

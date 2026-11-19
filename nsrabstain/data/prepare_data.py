@@ -117,7 +117,8 @@ def main():
     p.add_argument("--n_dev", type=int, default=4000, help="dev pool; test (2000) + dynamics (500) are cut from it")
     p.add_argument("--n_nq", type=int, default=2000)
     p.add_argument("--n_popqa", type=int, default=2000)
-    p.add_argument("--max_prompt_tokens", type=int, default=128)
+    p.add_argument("--max_prompt_tokens", type=int, default=350,
+                   help="abstain-prompt budget (chat template included). 350 = the old 128-token limit + the 222 tokens\n                        the 5-shot block adds, so the same questions pass (DEVIATIONS 3.3)")
     p.add_argument("--max_alias_words", type=int, default=3,
                    help="drop a question if ANY gold alias has more normalized words than this (0 = no filter)")
     args = p.parse_args()

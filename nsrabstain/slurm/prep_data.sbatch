@@ -4,7 +4,7 @@
 # CPU only (needs internet; compute nodes have it).
 #
 #   sbatch ~/nsrabstain-verl/nsrabstain/slurm/prep_data.sbatch
-#   options (--export=ALL,...): N_TRAIN=16000 N_DEV=4000 N_NQ=2000 N_POPQA=2000 MAX_PROMPT_TOKENS=128
+#   options (--export=ALL,...): N_TRAIN=16000 N_DEV=4000 N_NQ=2000 N_POPQA=2000 MAX_PROMPT_TOKENS=350
 #                               MAX_ALIAS_WORDS=3 DATA_SEED=0
 # ---------------------------------------------------------------------------
 #SBATCH -J nsr-prep
@@ -54,7 +54,7 @@ python "$NSR_CODE/data/prepare_data.py" \
     --n_dev "${N_DEV:-4000}" \
     --n_nq "${N_NQ:-2000}" \
     --n_popqa "${N_POPQA:-2000}" \
-    --max_prompt_tokens "${MAX_PROMPT_TOKENS:-128}" \
+    --max_prompt_tokens "${MAX_PROMPT_TOKENS:-350}" \
     --max_alias_words "${MAX_ALIAS_WORDS:-3}"
 
 ls -la "$NSR_DATA/pools"

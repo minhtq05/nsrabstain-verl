@@ -34,6 +34,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from nsrqa.data_io import BINS, assign_bin, read_jsonl, read_rows, write_rows  # noqa: E402
+from nsrqa.prompts import build_messages  # noqa: E402
 
 POOLS = ("train_pool", "dev_pool", "nq_open", "popqa")
 
@@ -136,6 +137,8 @@ def main():
     data, forced_abstain = {}, {}
     for name in POOLS:
         rows = read_rows(os.path.join(args.pools_dir, f"{name}.parquet"))
+        for r in rows:  # always the current abstain prompt, even if the pool was written with an older one
+            r["prompt"] = build_messages(r["extra_info"]["question"], "abstain")
         probe = read_jsonl(os.path.join(args.probe_dir, f"{name}.jsonl"))
         data[name], forced_abstain[name] = attach_bins(rows, probe, name)
 

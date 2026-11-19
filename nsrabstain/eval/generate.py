@@ -37,7 +37,7 @@ def main():
     p.add_argument("--n", type=int, default=1)
     p.add_argument("--temperature", type=float, default=0.0, help="0 = greedy")
     p.add_argument("--top_p", type=float, default=1.0)
-    p.add_argument("--max_tokens", type=int, default=64)
+    p.add_argument("--max_tokens", type=int, default=128)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--limit", type=int, default=0, help="only the first N questions (0 = all)")
     p.add_argument("--shard", type=int, default=0)

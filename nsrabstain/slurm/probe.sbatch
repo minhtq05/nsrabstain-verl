@@ -33,7 +33,7 @@ if [ "${SKIP_PROBE:-0}" != "1" ]; then
         banner "probe $pool (forced prompt, n=16, T=1.0)"
         run_sharded "$PROBE_DIR/$pool.jsonl" \
             --model "$MODEL_DIR" --data "$NSR_DATA/pools/$pool.parquet" \
-            --prompt forced --n 16 --temperature 1.0 --max_tokens 64 --seed "${PROBE_SEED:-0}"
+            --prompt forced --n 16 --temperature 1.0 --max_tokens 128 --seed "${PROBE_SEED:-0}"
     done
 fi
 
