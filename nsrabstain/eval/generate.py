@@ -82,7 +82,7 @@ def main():
         seed=args.seed + args.shard,
     )
     t0 = time.time()
-    outputs = llm.generate(prompts, sp)
+    outputs = llm.generate(prompts, sp, use_tqdm=True)
     dt = time.time() - t0
 
     totals = {CORRECT: 0, ABSTAIN: 0, WRONG: 0}
