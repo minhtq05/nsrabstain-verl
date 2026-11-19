@@ -114,7 +114,7 @@ def main():
     p.add_argument("--tokenizer", required=True, help="model dir (Qwen2.5-1.5B-Instruct) for prompt-length filtering")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--n_train", type=int, default=32000)
-    p.add_argument("--n_dev", type=int, default=8000, help="dev pool; test (2000) + dynamics (500) are cut from it")
+    p.add_argument("--n_dev", type=int, default=5000, help="dev pool; test (2000) + dynamics (500) are cut from it")
     p.add_argument("--n_nq", type=int, default=2000)
     p.add_argument("--n_popqa", type=int, default=2000)
     p.add_argument("--max_prompt_tokens", type=int, default=350,
