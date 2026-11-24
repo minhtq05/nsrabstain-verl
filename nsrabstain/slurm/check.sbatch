@@ -44,7 +44,7 @@ if [[ " $STAGES " == *" smoke "* ]]; then
         name="smoke05b_$m"
         rm -rf "${CHECKS:?}/$name"
         if METHOD=$m ALPHA=0.1 MODEL="$MODEL_05B_DIR" STEPS=3 TRAIN_BS=16 TEST_FREQ=3 SAVE_FREQ=-1 MERGE_FINAL=0 \
-           EXP_NAME=$name EXP_DIR="$CHECKS/$name" bash "$NSR_CODE/train/train.sh" > "$CHECKS/$name.out" 2>&1 \
+           LOGGER='["console"]' EVAL_AFTER=0 EXP_NAME=$name EXP_DIR="$CHECKS/$name" bash "$NSR_CODE/train/train.sh" > "$CHECKS/$name.out" 2>&1 \
            && python "$NSR_CODE/tests/check_rollout_dump.py" --run_dir "$CHECKS/$name" --method $m --alpha 0.1; then
             RESULT[smoke_$m]=PASS
         else
@@ -61,7 +61,7 @@ if [[ " $STAGES " == *" speed "* ]]; then
     name="speed15b_nsr"
     rm -rf "${CHECKS:?}/$name"
     if METHOD=nsr STEPS=5 SAVE_FREQ=-1 TEST_FREQ=-1 VAL_BEFORE_TRAIN=False MERGE_FINAL=0 DUMP_ROLLOUTS=0 \
-       EXP_NAME=$name EXP_DIR="$CHECKS/$name" bash "$NSR_CODE/train/train.sh" > "$CHECKS/$name.out" 2>&1; then
+       LOGGER='["console"]' EVAL_AFTER=0 EXP_NAME=$name EXP_DIR="$CHECKS/$name" bash "$NSR_CODE/train/train.sh" > "$CHECKS/$name.out" 2>&1; then
         RESULT[speed]=PASS
     else
         RESULT[speed]=FAIL; tail -n 30 "$CHECKS/$name.out"

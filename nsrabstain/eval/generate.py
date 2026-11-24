@@ -9,8 +9,10 @@ Prompts are rebuilt from extra_info.question with nsrqa.prompts, through the tok
 exactly as verl's RLHFDataset renders the training prompt.
 
 Output: one jsonl line per question
-  {qid, data_source, bin, p_hat, question, aliases, responses[], labels[], n, n_correct, n_abstain, n_wrong,
-   n_truncated (samples that hit --max_tokens), n_tokens[], finish_reasons[]}
+  {qid, data_source, bin, p_hat, question, aliases, n, n_correct, n_abstain, n_wrong,
+   n_truncated (samples that hit --max_tokens), n_no_box (no single closed box = format failure),
+   preds[] (normalized boxed answer per sample, null without one; always kept, used for maj@k),
+   responses[], labels[], n_tokens[], finish_reasons[] (only with --keep_responses 1)}
 
 Data parallel: run one process per GPU with --shard i --num_shards K (see slurm/*.sbatch), then
 `cat out.shard*.jsonl > out.jsonl`.
@@ -25,7 +27,7 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from nsrqa.data_io import read_rows  # noqa: E402
-from nsrqa.grader import ABSTAIN, CORRECT, WRONG, classify  # noqa: E402
+from nsrqa.grader import ABSTAIN, CORRECT, WRONG, classify, extract_boxed, normalize  # noqa: E402
 from nsrqa.prompts import render  # noqa: E402
 
 
@@ -88,11 +90,16 @@ def main():
 
     totals = {CORRECT: 0, ABSTAIN: 0, WRONG: 0}
     n_truncated_total = 0
+    n_no_box_total = 0
     with open(out_path, "w") as f:
         for r, o in zip(rows, outputs, strict=True):
             aliases = r["reward_model"]["ground_truth"]["target"]
             responses = [c.text for c in o.outputs]
             labels = [classify(t, aliases) for t in responses]
+            boxed = [extract_boxed(t) for t in responses]
+            preds = [None if b is None else normalize(b) for b in boxed]
+            n_no_box = sum(b is None for b in boxed)
+            n_no_box_total += n_no_box
             counts = {lab: labels.count(lab) for lab in (CORRECT, ABSTAIN, WRONG)}
             for k, v in counts.items():
                 totals[k] += v
@@ -112,6 +119,8 @@ def main():
                 "n_abstain": counts[ABSTAIN],
                 "n_wrong": counts[WRONG],
                 "n_truncated": n_truncated,
+                "n_no_box": n_no_box,
+                "preds": preds,
             }
             if args.keep_responses:
                 rec["responses"] = responses
@@ -124,7 +133,7 @@ def main():
     print(f"[generate] {len(rows)} questions x n={args.n} in {dt:.0f}s | "
           + " ".join(f"{k}={v / n_tot:.3f}" for k, v in totals.items())
           + f" | truncated (hit max_tokens={args.max_tokens}) {n_truncated_total}/{n_tot}"
-          f" = {n_truncated_total / n_tot:.4f}")
+          f" = {n_truncated_total / n_tot:.4f} | no box {n_no_box_total / n_tot:.4f}")
 
 
 if __name__ == "__main__":

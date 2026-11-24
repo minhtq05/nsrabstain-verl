@@ -18,6 +18,16 @@ export NSR_DATA="${NSR_DATA:-${NSR_ROOT}/data}"         # pools/, probe/, final/
 export NSR_FINAL="${NSR_FINAL:-${NSR_DATA}/final}"      # train/test/dynamics/OOD parquets used by training+eval
 export NSR_RUNS="${NSR_RUNS:-${NSR_ROOT}/runs}"         # one dir per experiment (fixed name -> resumable)
 export NSR_EVAL="${NSR_EVAL:-${NSR_ROOT}/eval}"         # offline generations + analysis
+export NSR_REPORT="${NSR_REPORT:-${NSR_ROOT}/report}"   # paper figures + tables (eval/report.py)
+
+# MLflow tracking (train.sh LOGGER includes "mlflow" by default). One sqlite store for every run; browse with
+#   mlflow ui --backend-store-uri "$MLFLOW_TRACKING_URI"   (or rsync $NSR_MLFLOW to the Mac first).
+# verl/utils/tracking.py resumes a run across SLURM jobs through <run>/mlflow_run_id (VERL_MLFLOW_RUN_ID_FILE).
+export NSR_MLFLOW="${NSR_MLFLOW:-${NSR_ROOT}/mlflow}"
+export MLFLOW_TRACKING_URI="${MLFLOW_TRACKING_URI:-sqlite:///${NSR_MLFLOW}/mlflow.db}"
+export MLFLOW_ARTIFACT_LOCATION="${MLFLOW_ARTIFACT_LOCATION:-${NSR_MLFLOW}/artifacts}"
+export MLFLOW_EXPERIMENT="${MLFLOW_EXPERIMENT:-nsrabstain}"   # = trainer.project_name
+export MLFLOW_DISABLE_AGENT_HINT=1                             # newer MLflow prints an "agent hint" on import
 
 # models: MODEL_DIR (Qwen2.5-1.5B-Instruct) comes from gaivi_scripts/config.sh
 export MODEL_05B_ID="${MODEL_05B_ID:-Qwen/Qwen2.5-0.5B-Instruct}"

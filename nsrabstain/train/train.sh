@@ -12,6 +12,14 @@
 # Every knob below is an env var (defaults = proposal "Training hyperparameters"). Extra Hydra overrides can be
 # appended as arguments. The experiment directory is fixed by EXP_NAME, so a re-submitted job resumes from the
 # latest checkpoint (trainer.resume_mode=auto).
+#
+# Metrics go to the console log and to MLflow (LOGGER; store = $MLFLOW_TRACKING_URI from config_nsr.sh). The MLflow
+# run id is kept in <exp>/mlflow_run_id, so resumed jobs keep logging into the same MLflow run.
+#
+# After the final checkpoint is merged (DONE), EVAL_AFTER=1 (default) runs eval/run_eval.sh on this run in the same
+# job: greedy + sampled evaluation, per-run summary (also logged to the MLflow run) and, with PRUNE=ckpt|all,
+# deletion of the FSDP checkpoints (and hf_final) once every evaluation output is complete. A re-submitted job
+# whose training is already DONE only (re-)runs the missing evaluation steps.
 # ---------------------------------------------------------------------------
 set -eo pipefail
 
@@ -49,7 +57,9 @@ GPU_MEM="${GPU_MEM:-0.4}"
 PRECISION="${PRECISION:-fp16}"
 NGPUS="${NGPUS:-$(python -c 'import torch; print(torch.cuda.device_count())')}"
 NCPUS="${SLURM_CPUS_PER_TASK:-8}"
-LOGGER="${LOGGER:-[\"console\"]}"    # e.g. LOGGER='["console","wandb"]' (WANDB_MODE is disabled in config.sh)
+LOGGER="${LOGGER:-[\"console\",\"mlflow\"]}"  # LOGGER='["console"]' turns MLflow off (WANDB_MODE is disabled in config.sh)
+EVAL_AFTER="${EVAL_AFTER:-1}"        # evaluate the merged final model in this job (eval/run_eval.sh)
+PRUNE="${PRUNE:-none}"               # after a complete evaluation: none | ckpt (delete checkpoints/) | all (+ hf_final/)
 
 case "$METHOD" in
     grpo)       ADV=(algorithm.adv_estimator=grpo);                                          TAG=grpo ;;
@@ -64,10 +74,31 @@ EXP_DIR="${EXP_DIR:-$NSR_RUNS/$EXP_NAME}"
 CKPT_DIR="$EXP_DIR/checkpoints"
 mkdir -p "$EXP_DIR/logs"
 LOG="$EXP_DIR/logs/train_${SLURM_JOB_ID:-manual}.log"
+export VERL_MLFLOW_RUN_ID_FILE="$EXP_DIR/mlflow_run_id"
+
+# Post-training evaluation (+ optional pruning) of a finished run; idempotent, so a later job can complete it.
+post_train_eval() {
+    if [ "$EVAL_AFTER" != "1" ]; then
+        echo "[train] EVAL_AFTER=$EVAL_AFTER: skipping evaluation of $EXP_NAME" | tee -a "$LOG"
+        return 0
+    fi
+    [ -f "$EXP_DIR/DONE" ] || return 0
+    echo "[train] evaluating $EXP_NAME (PRUNE=$PRUNE)" | tee -a "$LOG"
+    PRUNE="$PRUNE" RUN_DIR="$EXP_DIR" bash "$NSR_CODE/eval/run_eval.sh" "$EXP_NAME" 2>&1 | tee -a "$LOG"
+    return "${PIPESTATUS[0]}"
+}
 
 if [ -f "$EXP_DIR/DONE" ]; then
-    echo "[train] $EXP_NAME already finished ($EXP_DIR/DONE exists); nothing to do."
-    exit 0
+    echo "[train] $EXP_NAME already finished ($EXP_DIR/DONE exists); no training."
+    post_train_eval
+    exit $?
+fi
+
+if [[ "$LOGGER" == *mlflow* ]]; then
+    python -c "import mlflow" 2>/dev/null || {
+        echo "ERROR: LOGGER includes mlflow but the env has no mlflow (pip install mlflow, or LOGGER='[\"console\"]')"; exit 1; }
+    case "$MLFLOW_TRACKING_URI" in sqlite:///*) mkdir -p "$(dirname "${MLFLOW_TRACKING_URI#sqlite:///}")" ;; esac
+    echo "[train] MLflow: $MLFLOW_TRACKING_URI  experiment=${MLFLOW_EXPERIMENT:-nsrabstain}  run id file=$VERL_MLFLOW_RUN_ID_FILE"
 fi
 
 case "$PRECISION" in
@@ -157,7 +188,7 @@ ARGS=(
     actor_rollout_ref.rollout.val_kwargs.n=$VAL_N \
     trainer.critic_warmup=0 \
     "trainer.logger=$LOGGER" \
-    trainer.project_name=nsrabstain \
+    trainer.project_name="${MLFLOW_EXPERIMENT:-nsrabstain}" \
     trainer.experiment_name="$EXP_NAME" \
     trainer.n_gpus_per_node=$NGPUS \
     trainer.nnodes=1 \
@@ -208,6 +239,8 @@ if [ -d "$FINAL" ]; then
     fi
     date > "$EXP_DIR/DONE"
     echo "[train] $EXP_NAME finished. HF model: $EXP_DIR/hf_final" | tee -a "$LOG"
+    post_train_eval
+    exit $?
 else
     echo "[train] $FINAL not found yet (job ended before step $STEPS?) -- resubmit to resume." | tee -a "$LOG"
 fi

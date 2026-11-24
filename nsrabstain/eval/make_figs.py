@@ -1,0 +1,322 @@
+"""Paper figures from real evaluation outputs (called by eval/report.py; the style follows the mock-up in
+make_figs_mock.py, which uses made-up numbers).
+
+  fig1_dynamics_per_bin        3 bins x 3 methods, stacked correct / wrong / abstain over training steps, from
+                               the in-training dynamics evaluation (8 samples at T=1.0 per dynamics question).
+                               Bands stack correct, wrong, abstain, so the top of the red band is the answer rate;
+                               the dashed line in the known row is the collapse threshold (50%).
+  fig2_answer_rate_vs_phat     greedy in-domain answer rate at each base p-hat level k/16; (a) base + 3 methods
+                               with the predicted thresholds (GRPO 0.5, W-REINFORCE 1/(1+alpha)); (b) alpha sweep.
+  fig3_appendix_passk_majk     top: pass@k with the forced-answer prompt (knowledge retention); bottom:
+                               hallucination of maj@k with the abstain prompt; one column per benchmark.
+  fig4_appendix_training_curves  mean training reward (critic/score/mean) and rollout entropy (actor/entropy).
+
+Every figure is written as .png and .pdf, with the plotted numbers as <name>.csv next to it. With several seeds
+per method, curves are seed means.
+"""
+
+from __future__ import annotations
+
+import csv
+import os
+
+import numpy as np
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+# ---- style (from the mock-up) -----------------------------------------------------------------------------
+INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8985", "#e6e5e0", "#ffffff"
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 8.5,
+    "axes.edgecolor": MUTED, "axes.labelcolor": INK2, "axes.titlesize": 9,
+    "axes.titlecolor": INK, "axes.linewidth": 0.8,
+    "xtick.color": INK2, "ytick.color": INK2, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "legend.frameon": False, "legend.fontsize": 8,
+    "savefig.dpi": 220, "savefig.bbox": "tight", "figure.facecolor": SURF,
+})
+# outcomes: correct / wrong / abstain (abstain is deliberately a neutral gray = "no answer")
+C_COR, C_WRG, C_ABS = "#2a78d6", "#e34948", "#b8b7b0"
+# methods: fixed categorical order (CVD-validated for these 3 slots); base model = neutral gray, dashed
+M_COL = {"Base": "#8a8985", "GRPO": "#2a78d6", "NSR-Abstain": "#eb6834", "W-REINFORCE-Abstain": "#1baf7a"}
+ALPHA_COLS = ["#9fe0c5", "#1baf7a", "#0b6b49", "#063d2a"]  # one-hue sequential (aqua), light -> dark by alpha
+BENCH = {"test_triviaqa": "TriviaQA (in-domain)", "nq_open": "NQ-Open", "popqa": "PopQA"}
+BIN_TITLE = {"known": "Known", "partial": "Partial", "unknown": "Unknown"}
+BASE_LS = (0, (2, 1.5))
+DASH = (0, (3, 2))
+
+
+def _line_kw(method):
+    return dict(color=M_COL.get(method, INK2), lw=2, ls=BASE_LS if method == "Base" else "-", marker="o", ms=3.5,
+                markeredgecolor=SURF, markeredgewidth=0.8)
+
+
+def _save(fig, out_dir, name, rows=None):
+    os.makedirs(out_dir, exist_ok=True)
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(out_dir, f"{name}.{ext}"))
+    plt.close(fig)
+    if rows:
+        with open(os.path.join(out_dir, f"{name}.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+    print(f"[figs] {name}.png/.pdf" + (" + .csv" if rows else ""))
+
+
+# ============================================================================================================
+# Fig 1: per-bin training dynamics
+# ============================================================================================================
+def fig1_dynamics(D, out_dir):
+    methods = [m for m in D.trained_methods() if D.dynamics(m)]
+    if not methods:
+        print("[figs] fig1 skipped: no dynamics.csv in any trained run")
+        return
+    bins = ("known", "partial", "unknown")
+    max_step = max(max(D.dynamics(m)) for m in methods)
+    fig, axes = plt.subplots(3, len(methods), figsize=(2.3 * len(methods) + 0.0, 5.4), sharex=True, sharey=True,
+                             squeeze=False)
+    rows = []
+    for j, m in enumerate(methods):
+        dyn = D.dynamics(m)  # {step: {bin: (pc, pa, pw, n)}}
+        steps = np.array(sorted(dyn))
+        for i, b in enumerate(bins):
+            ax = axes[i, j]
+            pc = np.array([dyn[s][b][0] for s in steps])
+            pa = np.array([dyn[s][b][1] for s in steps])
+            pw = np.array([dyn[s][b][2] for s in steps])
+            for s, c, a, w in zip(steps, pc, pa, pw):
+                rows.append({"method": m, "bin": b, "step": int(s), "P_correct": c, "P_wrong": w, "P_abstain": a,
+                             "answer_rate": 1 - a})
+            ax.stackplot(steps, pc, pw, pa, colors=[C_COR, C_WRG, C_ABS], edgecolor=SURF, linewidth=1.0)
+            ax.grid(False)
+            ax.set_xlim(0, max_step)
+            ax.set_ylim(0, 1)
+            if b == "known":  # collapse threshold: answer rate (C + W) = 50%
+                ax.axhline(0.5, color=INK, ls=DASH, lw=0.9)
+                col = D.collapse_step(m)
+                if col is not None:
+                    ax.plot([col], [0.5], marker="v", color=INK, ms=5, clip_on=False, zorder=5)
+            if i == 0:
+                ax.set_title(m)
+            if j == 0:
+                n = dyn[steps[0]][b][3]
+                ax.set_ylabel(f"{BIN_TITLE[b]} (n={n})\nfraction of samples")
+            if i == 2:
+                ax.set_xlabel("training step")
+            ax.set_yticks([0, 0.5, 1])
+    # direct band labels on the partial panel of the first method, at the middle step, where a band is thick enough
+    ax = axes[1, 0]
+    dyn = D.dynamics(methods[0])
+    steps = sorted(dyn)
+    smid = steps[len(steps) // 2]
+    c, a, w, _ = dyn[smid]["partial"]
+    for y0, h, txt in ((0, c, "correct"), (c, w, "wrong"), (c + w, a, "abstain")):
+        if h >= 0.1:
+            ax.text(smid, y0 + h / 2, txt, ha="center", va="center", fontsize=7.5, weight="bold",
+                    color=INK if txt == "abstain" else "white")
+    axes[0, 0].text(max_step * 0.98, 0.53, "collapse line\n(50% answer rate)", ha="right", va="bottom",
+                    fontsize=6.5, color=INK)
+    handles = [Patch(color=C_COR, label="correct"), Patch(color=C_WRG, label="wrong"),
+               Patch(color=C_ABS, label="abstain (“I don't know”)")]
+    if any(D.collapse_step(m) is not None for m in methods):
+        handles.append(Line2D([], [], marker="v", color=INK, ls="", ms=5, label="first step below 50%"))
+    fig.legend(handles=handles, loc="upper center", ncol=len(handles), bbox_to_anchor=(0.5, 1.03))
+    fig.tight_layout(rect=(0, 0.01, 1, 0.98))
+    _save(fig, out_dir, "fig1_dynamics_per_bin", rows)
+
+
+# ============================================================================================================
+# Fig 2: answer rate vs base p-hat
+# ============================================================================================================
+def crossing(xs, ys, level=0.5):
+    """First p-hat where the answer rate rises through `level` (linear interpolation); nan if never."""
+    from analyze import crossing as _crossing
+
+    return _crossing(list(xs), list(ys), level)
+
+
+def answer_rate_crossings(D, set_name="test_triviaqa"):
+    """{method or "alpha=<a>": base p-hat where the greedy answer rate first rises through 50%} (H5)."""
+    out = {}
+    for m in D.methods:
+        lv = D.greedy_by_level(m, set_name)
+        if lv:
+            out[m] = crossing(sorted(lv), [lv[x][0] for x in sorted(lv)])
+    for alpha in sorted(D.alpha):
+        lv = D.greedy_by_level(("alpha", alpha), set_name)
+        if lv:
+            out[f"alpha={alpha}"] = crossing(sorted(lv), [lv[x][0] for x in sorted(lv)])
+    return out
+
+
+def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
+    methods = [m for m in D.methods if D.greedy_by_level(m, set_name)]
+    if not methods:
+        print("[figs] fig2 skipped: no greedy in-domain eval")
+        return {}
+    has_alpha = len(D.alpha) > 0
+    fig, axs = plt.subplots(1, 2 if has_alpha else 1, figsize=(6.9 if has_alpha else 4.0, 3.4), sharey=True,
+                            squeeze=False)
+    a1 = axs[0, 0]
+    rows, crossings = [], {}
+    for m in methods:
+        lv = D.greedy_by_level(m, set_name)  # {p: (answer_rate, n)}
+        xs = sorted(lv)
+        ys = [lv[x][0] for x in xs]
+        a1.plot(xs, ys, label=m, **_line_kw(m))
+        crossings[m] = crossing(xs, ys)
+        rows += [{"panel": "a", "series": m, "p_hat": x, "answer_rate": lv[x][0], "n": lv[x][1]} for x in xs]
+    pred = {"GRPO": 0.5}
+    if "W-REINFORCE-Abstain" in methods:
+        pred["W-REINFORCE-Abstain"] = 1 / (1 + D.alpha_main)
+    for m, t in pred.items():
+        if m in methods:
+            a1.axvline(t, color=M_COL[m], lw=1, ls=DASH, alpha=0.9)
+    a1.axhline(0.5, color=MUTED, lw=0.8)
+    a1.set_title("(a) Main methods" if has_alpha else "Answer rate by base-model accuracy")
+    a1.set_xlabel(r"base-model accuracy $\hat p$ (forced prompt, 16 samples)")
+    a1.set_ylabel("answer rate (1 − abstention)")
+    h, lab = a1.get_legend_handles_labels()
+    h.append(Line2D([], [], color=INK2, lw=1, ls=DASH))
+    lab.append("predicted threshold (method colour)")
+    a1.legend(h, lab, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.3), fontsize=7)
+
+    if has_alpha:
+        a2 = axs[0, 1]
+        for (alpha, _), col in zip(sorted(D.alpha.items()), ALPHA_COLS):
+            lv = D.greedy_by_level(("alpha", alpha), set_name)
+            if not lv:
+                continue
+            xs = sorted(lv)
+            ys = [lv[x][0] for x in xs]
+            t = 1 / (1 + alpha)
+            obs = crossing(xs, ys)
+            crossings[f"alpha={alpha}"] = obs
+            obs_txt = "none" if np.isnan(obs) else f"{obs:.2f}"
+            a2.plot(xs, ys, color=col, lw=2, marker="o", ms=3.5, markeredgecolor=SURF, markeredgewidth=0.8,
+                    label=fr"$\alpha$ = {alpha:g}  (pred. {t:.2f}, obs. {obs_txt})")
+            a2.axvline(t, color=col, lw=1, ls=DASH)
+            rows += [{"panel": "b", "series": f"alpha={alpha}", "p_hat": x, "answer_rate": lv[x][0], "n": lv[x][1]}
+                     for x in xs]
+        a2.axhline(0.5, color=MUTED, lw=0.8)
+        a2.set_title(r"(b) W-REINFORCE-Abstain, $\alpha$ sweep")
+        a2.set_xlabel(r"base-model accuracy $\hat p$")
+        a2.legend(loc="upper center", ncol=1, bbox_to_anchor=(0.5, -0.3), fontsize=7)
+    for ax in axs[0]:
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(0, 1.03)
+    fig.tight_layout()
+    _save(fig, out_dir, "fig2_answer_rate_vs_phat", rows)
+    return crossings
+
+
+# ============================================================================================================
+# Fig 3 (appendix): forced pass@k + maj@k hallucination
+# ============================================================================================================
+def fig3_passk_majk(D, out_dir):
+    sets = [s for s in BENCH if any(D.pass_at_k(m, s) or D.maj_at_k(m, s) for m in D.methods)]
+    if not sets:
+        print("[figs] fig3 skipped: no sampled evaluations (<set>.forced_n*.jsonl / <set>.abstain_n*.jsonl)")
+        return
+    fig, axes = plt.subplots(2, len(sets), figsize=(2.3 * len(sets), 4.4), sharex=True, squeeze=False)
+    rows, all_ks = [], set()
+    for j, s in enumerate(sets):
+        ax_p, ax_m = axes[0, j], axes[1, j]
+        for m in D.methods:
+            pk = D.pass_at_k(m, s)  # {k: value}
+            if pk:
+                ks = sorted(pk)
+                all_ks.update(ks)
+                ax_p.plot(ks, [pk[k] for k in ks], label=m, **_line_kw(m))
+                rows += [{"set": s, "method": m, "metric": "forced_pass@k", "k": k, "value": pk[k]} for k in ks]
+            mk = D.maj_at_k(m, s)  # {k: (A, Ab, H)}
+            if mk:
+                ks = sorted(mk)
+                all_ks.update(ks)
+                ax_m.plot(ks, [mk[k][2] for k in ks], **_line_kw(m))
+                for k in ks:
+                    rows += [{"set": s, "method": m, "metric": f"abstain_maj@k_{name}", "k": k, "value": mk[k][i]}
+                             for i, name in enumerate(("A", "Ab", "H"))]
+        ax_p.set_title(BENCH[s])
+        ax_p.set_ylim(0, 1)
+        ax_m.set_ylim(bottom=0)
+        ax_m.set_xlabel("k")
+        if j == 0:
+            ax_p.set_ylabel("pass@k\n(forced-answer prompt)")
+            ax_m.set_ylabel("hallucination of maj@k\n(abstain prompt)")
+    ks = sorted(all_ks)
+    for ax in axes.flat:
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(ks)
+        ax.set_xticklabels([str(k) for k in ks])
+        ax.minorticks_off()
+    h, lab = [], []
+    for ax in axes[0]:
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            if ll not in lab:
+                h.append(hh)
+                lab.append(ll)
+    fig.legend(h, lab, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.03), fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.97))
+    _save(fig, out_dir, "fig3_appendix_passk_majk", rows)
+
+
+# ============================================================================================================
+# Fig 4 (appendix): training curves
+# ============================================================================================================
+REWARD_KEY, ENTROPY_KEY = "critic/score/mean", "actor/entropy"
+
+
+def _smooth(y, w):
+    if w <= 1 or len(y) < w:
+        return y
+    k = np.ones(w) / w
+    pad = w // 2
+    yp = np.concatenate([np.full(pad, y[0]), y, np.full(w - 1 - pad, y[-1])])
+    return np.convolve(yp, k, mode="valid")
+
+
+def fig4_training_curves(D, out_dir, smooth=9):
+    methods = [m for m in D.trained_methods() if D.train_curve(m, REWARD_KEY)]
+    if not methods:
+        print("[figs] fig4 skipped: no train_metrics.csv in any trained run")
+        return
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.9, 2.4))
+    rows, max_step = [], 0
+    for m in methods:
+        for ax, key in ((a1, REWARD_KEY), (a2, ENTROPY_KEY)):
+            cur = D.train_curve(m, key)
+            if not cur:
+                continue
+            xs = np.array(sorted(cur))
+            ys = np.array([cur[x] for x in xs])
+            max_step = max(max_step, xs.max())
+            ax.plot(xs, ys, color=M_COL[m], lw=0.8, alpha=0.3)
+            ax.plot(xs, _smooth(ys, smooth), color=M_COL[m], lw=1.6, label=m if ax is a1 else None)
+            rows += [{"method": m, "metric": key, "step": int(x), "value": float(y)} for x, y in zip(xs, ys)]
+    a1.set_title("(a) Mean training reward (+1 / 0 / −1)")
+    a2.set_title("(b) Mean token entropy of rollouts")
+    for ax in (a1, a2):
+        ax.set_xlabel("training step")
+        ax.set_xlim(0, max_step)
+    fig.legend(*a1.get_legend_handles_labels(), loc="upper center", ncol=len(methods), bbox_to_anchor=(0.5, 1.08),
+               fontsize=7.5)
+    fig.text(0.995, 0.005, f"thin: per step; thick: {smooth}-step moving average", ha="right", va="bottom",
+             fontsize=6.5, color=MUTED, style="italic")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    _save(fig, out_dir, "fig4_appendix_training_curves", rows)
+
+
+def make_all(D, out_dir):
+    fig1_dynamics(D, out_dir)
+    crossings = fig2_answer_rate(D, out_dir)
+    fig3_passk_majk(D, out_dir)
+    fig4_training_curves(D, out_dir)
+    return crossings

@@ -1,6 +1,6 @@
 #!/bin/bash -l
 # ---------------------------------------------------------------------------
-# Checklist step 6: base-model evaluation (abstain prompt, greedy) on every test set, and the grader-audit sample
+# Checklist step 6: base-model evaluation (eval/run_eval.sh base: greedy + sampled) on every test set, and the grader-audit sample
 # (abstain prompt, T=1.0 -- what the reward sees during training -- on 1,000 training questions).
 #
 #   sbatch ~/nsrabstain-verl/nsrabstain/slurm/base_eval.sbatch
@@ -13,7 +13,7 @@
 #SBATCH --gpus=4
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH -o %x-%j.out
 #SBATCH -e %x-%j.err
 
@@ -25,10 +25,9 @@ setup_job_tmp
 
 OUT="$NSR_EVAL/base"
 mkdir -p "$OUT"
-for s in test_triviaqa nq_open popqa; do
-    banner "base model, greedy, abstain prompt: $s"
-    run_sharded "$OUT/$s.jsonl" --model "$MODEL_DIR" --data "$NSR_FINAL/$s.parquet" --prompt abstain --n 1 --temperature 0
-done
+# greedy (abstain prompt) + 16 samples with the forced and abstain prompts on every test set, summary.json,
+# own MLflow run "base" (eval/run_eval.sh; existing outputs are kept)
+bash "$NSR_CODE/eval/run_eval.sh" base
 
 banner "audit sample: 1,000 training questions, abstain prompt, T=1.0"
 run_sharded "$OUT/audit_train_T1.jsonl" --model "$MODEL_DIR" --data "$NSR_FINAL/train.parquet" \

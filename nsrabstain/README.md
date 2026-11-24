@@ -5,7 +5,7 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 ## Layout
 | Path | What |
 |---|---|
-| `../verl/` (edited in place) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. |
+| `../verl/` (edited in place) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. `utils/tracking.py` keeps one MLflow run per experiment across resumed jobs. |
 | `nsrqa/grader.py` | TruthRL's ternary reward with the proposal's rule-based `classify`. This file is the verl custom reward (`compute_score`). |
 | `nsrqa/prompts.py`, `nsrqa/data_io.py` | Abstain and forced prompts; verl parquet rows; knowledge bins. |
 | `data/prepare_data.py` | Downloads TriviaQA, NQ-Open and PopQA, then filters (incl. any alias > 3 normalized words) and samples them into question pools. |
@@ -14,22 +14,33 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `eval/generate.py` | vLLM generation + grading (probing, base eval, final eval, audit sample). |
 | `eval/instruction_check.py` | Instruction-following check on N raw TriviaQA-train questions (no pools/splits). Run with `slurm/probe_dev.sbatch`. |
 | `eval/audit.py` | Grader hand-audit: `sample` writes the CSV, `score` computes FN/FP rates. |
-| `eval/analyze.py` | `table` (main metrics, per bin, paired bootstrap, seeds), `dynamics` (key figure + collapse), `alpha` (H5), `trainlog`. |
+| `eval/run_eval.sh` | Evaluation of one run (or `base`): greedy + sampled generations, `collect`, `summary` (→ MLflow), optional pruning. Called by `train.sh` after training. |
+| `eval/analyze.py` | `table` (main metrics, per bin, paired bootstrap, seeds), `dynamics` (key figure + collapse), `alpha` (H5), `trainlog`, `collect` (dynamics + train metrics into the eval dir), `summary` (per-run `summary.json`, pass@k, maj@k). |
+| `eval/report.py` | Paper figures and tables from the eval dirs (`make_figs.py`: Fig. 1–4; `make_tables.py`: Tables 1–2 + appendix, Markdown and LaTeX). |
 | `train/train.sh` | Training script derived from `03_verl_grpo_smoke.sh`. `METHOD=grpo\|nsr\|wreinforce`; set `DRY_RUN=1` to print the overrides. |
 | `slurm/` | One sbatch per checklist step, plus `submit_chain.sh`. |
-| `tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
+| `tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
 
 ## Setup (once)
 1. Copy the changed verl files into the cluster clone `/data/quangminh/verl_test/verl` (whole files;
    `git -C verl status` lists them):
    `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`, `verl/trainer/config/algorithm.py`,
-   `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`, and `verl/workers/actor/dp_actor.py`.
+   `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`, `verl/workers/actor/dp_actor.py`, and
+   `verl/utils/tracking.py` (MLflow).
    `dp_actor.py` already contains the autocast + fp16 changes, byte-identical to what
    `gaivi_scripts/patch_verl_autocast.py` + `patch_verl_fp16.py` produce on v0.5.0, so the patch scripts report
    "already applied" on it and are no longer needed.
 2. Code layout on GAIVI: `~/nsrabstain-verl/nsrabstain/` and `~/nsrabstain-verl/gaivi_scripts/` (side by side).
    The jobs default to `NSR_CODE=~/nsrabstain-verl/nsrabstain` and find `gaivi_scripts/` next to it; override with
    `NSR_CODE=...` / `GAIVI_SCRIPTS=...` if you move them.
+
+3. MLflow in the training env. Install it without letting pip move the packages verl/vLLM depend on:
+   ```bash
+   conda activate /data/quangminh/conda_envs/verl050-py310
+   pip freeze | grep -iE '^(torch|vllm|xformers|numpy|pandas|pyarrow|protobuf|transformers|ray|tensordict)==' > /tmp/pins.txt
+   pip install mlflow -c /tmp/pins.txt        # fails instead of up/downgrading a pinned package
+   ```
+   If that cannot resolve, train with `LOGGER='["console"]'`; the console log alone feeds every figure.
 
 Every job runs `check_verl_patched` first and stops if the port or the fp16 patch is missing.
 Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override paths with `NSR_ROOT=...`.
@@ -42,10 +53,10 @@ Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override pat
 | 6 base eval + audit | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/base_eval.sbatch` | Unknown-bin abstain ≥ 2%. Fill `eval/base/audit.csv`, then `python eval/audit.py score --csv audit.csv` (FN and FP < 5%) |
 | 7–8 checks | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/check.sbatch` | unit PASS; smoke PASS ×3 (advantages match rewards); speed: s/step and peak memory |
 | 9 pilot | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`) | The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log |
-| 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo` (then `nsr`, then `wreinforce`); 200 steps by default (DEVIATIONS 4.3) | `runs/<exp>/DONE`, `hf_final/` |
-| 11 eval | `sbatch --export=ALL,EXPS="grpo_s1 nsr_s1 wreinforce_a0.1_s1" ~/nsrabstain-verl/nsrabstain/slurm/eval.sbatch` | `eval/<exp>/*.jsonl` |
+| 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,PRUNE=ckpt` (then `nsr`, then `wreinforce`); 200 steps by default (DEVIATIONS 4.7). The evaluation (step 11) runs at the end of the same job; `PRUNE=ckpt` then deletes `checkpoints/` (DEVIATIONS 5.6) | `runs/<exp>/DONE`, `hf_final/`, `eval/<exp>/EVAL_DONE` |
+| 11 eval | Automatic after training (`EVAL_AFTER=1`). By hand, or for the base model: `sbatch --export=ALL,EXPS="base grpo_s1 nsr_s1 wreinforce_a0.1_s1" ~/nsrabstain-verl/nsrabstain/slurm/eval.sbatch` (add `PRUNE=ckpt\|all` to prune later) | `eval/<exp>/{<set>.jsonl, <set>.forced_n16.jsonl, <set>.abstain_n16.jsonl, summary.json}` |
 | 12 extensions | `METHOD=wreinforce,ALPHA=0.05` / `0.25`; `SEED=2,3`; `METHOD=nsr,TRAIN_FILE=$NSR_FINAL/train_unk20.parquet,EXP_SUFFIX=_unk20` | — |
-| 13 analysis | see below | — |
+| 13 analysis | `eval/report.py`, see below | `report/report.md`, figures, `tables/*.tex` |
 
 Experiment names are `grpo_s1`, `nsr_s1`, `wreinforce_a0.1_s1` and so on, plus `EXP_SUFFIX`. Re-submitting the same name resumes it.
 
@@ -56,14 +67,46 @@ Experiment names are `grpo_s1`, `nsr_s1`, `wreinforce_a0.1_s1` and so on, plus `
 - fp16 health: `actor/fp16_skipped_total` should stay near 0, `actor/loss_scale`, `training/rollout_probs_diff_mean` around 4e-4.
 - `response_length/mean`: rising lengths may mean multi-guess hedging (DEVIATIONS 2.6).
 
-## Analysis (anywhere with numpy and matplotlib; e.g. rsync `eval/` and `runs/*/val_generations` to the Mac)
+## MLflow
+Training metrics (everything in the console `step:N` lines) go to `$NSR_ROOT/mlflow/mlflow.db`, experiment `nsrabstain`,
+one run per experiment name; resumed jobs continue the same run (`<run>/mlflow_run_id`). After evaluation the run also gets
+`eval/<set>/<bin>/{A,H,Ab,T,CGA}`, `eval/<set>/format/*`, `eval/<set>/forced_pass_at_<k>`, `eval/<set>/abstain_maj_at_<k>/*` and
+`dynamics/*`, plus `summary.json` as an artifact. Browse it on the Mac:
+```bash
+rsync -a gaivi:/data/quangminh/nsrabstain/mlflow/ ./mlflow/
+mlflow ui --backend-store-uri sqlite:///$PWD/mlflow/mlflow.db       # http://127.0.0.1:5000
+```
+(Artifacts are listed with their GAIVI paths; the metrics need only the `.db` file.) Disable with `LOGGER='["console"]'`.
+
+## Paper figures and tables (anywhere with numpy and matplotlib; e.g. rsync `eval/` to the Mac)
+Each `eval/<exp>/` directory is self-contained (it already holds the dynamics and training curves), so it survives
+checkpoint pruning and is all the report needs:
+```bash
+rsync -a --exclude '*.shard*' gaivi:/data/quangminh/nsrabstain/eval/ ./eval_out/
+python eval/report.py --eval_root ./eval_out --out_dir ./report \
+    --base base --grpo grpo_s1 --nsr nsr_s1 --wreinforce wreinforce_a0.1_s1 \
+    --alpha 0.05=wreinforce_a0.05_s1 --alpha 0.25=wreinforce_a0.25_s1 \
+    --composition data/final/composition.json --audit eval/base/audit_report.json
+```
+| Output | Content |
+|---|---|
+| `fig1_dynamics_per_bin` | Figure 1: 3 bins × 3 methods, stacked correct / wrong / abstain over training; dashed collapse line, ▼ first step below 50% |
+| `fig2_answer_rate_vs_phat` | Figure 2: greedy in-domain answer rate at the 17 p̂ levels; (a) base + 3 methods with predicted thresholds, (b) α sweep (only with `--alpha`) |
+| `fig3_appendix_passk_majk` | Appendix: forced-prompt pass@k (top), hallucination of abstain-prompt maj@k (bottom), one column per benchmark |
+| `fig4_appendix_training_curves` | Appendix: mean training reward and rollout entropy |
+| `tables/table1_main` | Table 1: A / H / Ab / T / A÷(A+H) on 3 benchmarks, * = significant vs GRPO, collapse step |
+| `tables/table2_per_bin` | Table 2: in-domain A / H / Ab per bin |
+| `tables/tableA*` | Appendix: OOD per bin, format failures, pass@k / maj@k, penalized scores, collapse, data composition, grader audit, α crossings |
+| `report.md`, `tables/bootstrap.csv`, `fig*.csv`, `crossings.json` | Everything on one page; every bootstrap CI; the plotted numbers |
+
+Figures come as `.png` and `.pdf`; tables as `.tex` (booktabs + graphicx) and `.md`. Several seeds: `--grpo grpo_s1,grpo_s2,grpo_s3`
+(seed means in figures, mean ± sd in tables). Missing inputs only drop the figure/table that needs them.
+
+The older per-command analyses still work:
 ```bash
 python eval/analyze.py table --run base=$E/base --run grpo=$E/grpo_s1 --run nsr=$E/nsr_s1 \
-    --run wreinforce=$E/wreinforce_a0.1_s1 --ref grpo --out_dir $E/analysis           # SQ1, H1-H4
-python eval/analyze.py dynamics --run grpo=$R/grpo_s1 --run nsr=$R/nsr_s1 \
-    --run wreinforce=$R/wreinforce_a0.1_s1 --out_dir $E/analysis                      # SQ2 figure, collapse
+    --run wreinforce=$E/wreinforce_a0.1_s1 --ref grpo --out_dir $E/analysis           # SQ1, H1-H4 (all metrics, CSV)
 python eval/analyze.py alpha --run 0.05=$E/wreinforce_a0.05_s1 --run 0.1=$E/wreinforce_a0.1_s1 \
     --run 0.25=$E/wreinforce_a0.25_s1 --out_dir $E/analysis                            # H5
-python eval/analyze.py trainlog --log $R/nsr_s1/logs/*.log --out $E/analysis/nsr_s1_train.csv
 ```
 With several seeds, label runs `grpo@s1`, `grpo@s2`, and so on. The table then adds mean ± sd across seeds and pairs the bootstrap comparisons by seed.

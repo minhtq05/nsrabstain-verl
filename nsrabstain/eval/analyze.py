@@ -13,6 +13,19 @@ Subcommands
               --run 0.05=<eval_dir> --run 0.1=<eval_dir> --run 0.25=<eval_dir>   (label = alpha)
   trainlog  verl console log -> CSV of every logged metric per step.
               --log <train_*.log> [--log ...] --out metrics.csv
+  collect   copy a finished run's training-side data into its eval dir, so the eval dir alone feeds the report
+            (and survives checkpoint pruning): dynamics.csv + collapse.json (from val_generations/) and
+            train_metrics.csv (from logs/train_*.log).
+              --run_dir <runs/exp> --out_dir <eval/exp>
+  summary   one run's numbers in <eval_dir>/summary.json: greedy metrics per set and bin, format failures,
+            pass@k (forced prompt, sampled) and maj@k (abstain prompt, sampled), collapse. Optionally logged to
+            the run's MLflow run (eval/* metrics + artifacts).
+              --eval_dir <eval/exp> [--mlflow_run_id_file <runs/exp/mlflow_run_id>] [--mlflow_run_name exp]
+
+Sampled-eval files (eval/run_eval.sh): <set>.forced_n<N>.jsonl and <set>.abstain_n<N>.jsonl next to the greedy
+<set>.jsonl. pass@k uses the unbiased estimator 1 - C(n-c, k)/C(n, k). maj@k: the most frequent normalized boxed
+answer among k samples ("I don't know" is an answer; samples without a box do not vote; all k without a box =
+wrong; ties split evenly), averaged over random k-subsets (all subsets for k = 1 and k = n).
 
 All outputs go to --out_dir (CSV + Markdown; PNG figures if matplotlib is installed).
 """
@@ -32,6 +45,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from nsrqa.data_io import BINS, read_jsonl  # noqa: E402
+from nsrqa.grader import ABSTAIN, CORRECT, WRONG, classify_normalized, extract_boxed, normalize  # noqa: E402
+from nsrqa.grader import normalized_aliases  # noqa: E402
 
 SETS = ("test_triviaqa", "nq_open", "popqa")
 PEN_T = (0.5, 0.75, 0.9)
@@ -81,6 +96,97 @@ def load_eval_dir(d):
         if os.path.exists(p):
             out[s] = {r["qid"]: r for r in read_jsonl(p)}
     return out
+
+
+def format_failures(records):
+    """Share of samples without exactly one closed box, and share cut off at the token limit (both graded wrong).
+    Falls back to the stored responses for files written before n_no_box existed."""
+    n = sum(r["n"] for r in records)
+    if not n:
+        return {"no_box": float("nan"), "truncated": float("nan")}
+    if all("n_no_box" in r for r in records):
+        nb = sum(r["n_no_box"] for r in records)
+    elif all("responses" in r for r in records):
+        nb = sum(extract_boxed(t) is None for r in records for t in r["responses"])
+    else:
+        nb = float("nan")
+    return {"no_box": nb / n, "truncated": sum(r.get("n_truncated", 0) for r in records) / n}
+
+
+def _preds(r):
+    if "preds" in r:
+        return r["preds"]
+    if "responses" in r:
+        return [None if (b := extract_boxed(t)) is None else normalize(b) for t in r["responses"]]
+    raise SystemExit(f"record {r['qid']} has neither preds nor responses (re-run eval/generate.py)")
+
+
+def pass_at_k(records, ks):
+    """{k: (N,) per-question unbiased pass@k} for k <= n."""
+    out = {}
+    for k in ks:
+        vals = []
+        for r in records:
+            n, c = r["n"], r["n_correct"]
+            if k > n:
+                break
+            vals.append(1.0 - math.comb(n - c, k) / math.comb(n, k))
+        else:
+            out[k] = np.array(vals)
+    return out
+
+
+def _maj_outcome(sub_preds, label_of):
+    votes = defaultdict(int)
+    for p in sub_preds:
+        if p is not None:
+            votes[p] += 1
+    if not votes:
+        return {WRONG: 1.0}
+    top = max(votes.values())
+    winners = [p for p, v in votes.items() if v == top]
+    res = defaultdict(float)
+    for p in winners:
+        res[label_of[p]] += 1.0 / len(winners)
+    return res
+
+
+def maj_at_k(records, ks, n_sub=32, seed=0):
+    """{k: (N, 3) per-question expected (correct, abstain, wrong) of the maj@k answer} for k <= n."""
+    rng = np.random.default_rng(seed)
+    n_min = min(r["n"] for r in records)
+    ks = [k for k in ks if k <= n_min]
+    out = {k: np.zeros((len(records), 3)) for k in ks}
+    for i, r in enumerate(records):
+        preds = _preds(r)
+        n = len(preds)
+        gold = normalized_aliases(r["aliases"])
+        label_of = {p: classify_normalized(p, gold) for p in set(preds) if p is not None}
+        for k in ks:
+            if k == n:
+                subs = [range(n)]
+            elif k == 1:
+                subs = [[j] for j in range(n)]
+            else:
+                subs = [rng.choice(n, k, replace=False) for _ in range(n_sub)]
+            acc = defaultdict(float)
+            for sub in subs:
+                for lab, w in _maj_outcome([preds[j] for j in sub], label_of).items():
+                    acc[lab] += w
+            out[k][i] = [acc[CORRECT] / len(subs), acc[ABSTAIN] / len(subs), acc[WRONG] / len(subs)]
+    return out
+
+
+def powers_of_two(n):
+    return [2 ** i for i in range(int(math.log2(n)) + 1)] if n >= 1 else []
+
+
+def sampled_file(eval_dir, s, prompt):
+    """<eval_dir>/<set>.<prompt>_n<N>.jsonl (largest N if several)."""
+    paths = glob.glob(os.path.join(eval_dir, f"{s}.{prompt}_n*.jsonl"))
+    if not paths:
+        return None
+    return max(paths, key=lambda p: int(re.search(r"_n(\d+)\.jsonl$", p).group(1)))
 
 
 def subsets(records_by_qid, qids):
@@ -209,40 +315,62 @@ def load_dynamics(run_dir):
     return dict(sorted(out.items()))
 
 
+def dynamics_rows(label, run_dir):
+    """Per (step, subset) P(correct/abstain/wrong) and answer rate from the dynamics dumps, plus the collapse
+    record (proposal, *Collapse criterion*). Returns ([], None) when the run has no dumps."""
+    rows = []
+    dyn = load_dynamics(run_dir)
+    if not dyn:
+        return rows, None
+    for step, recs in dyn.items():
+        if "bin" not in recs[0] or "label" not in recs[0]:
+            raise SystemExit(f"{run_dir} step {step}: dump lacks bin/label columns (is verl patched?)")
+        # per-question probabilities first, then average over questions in each bin
+        per_q = defaultdict(lambda: defaultdict(float))
+        for r in recs:
+            per_q[r["qid"]][r["label"]] += 1
+            per_q[r["qid"]]["_n"] += 1
+            per_q[r["qid"]]["_bin"] = r["bin"]
+        for sub in ("all",) + BINS:
+            qs = [q for q, v in per_q.items() if sub == "all" or v["_bin"] == sub]
+            if not qs:
+                continue
+            pc = np.mean([per_q[q]["correct"] / per_q[q]["_n"] for q in qs])
+            pa = np.mean([per_q[q]["abstain"] / per_q[q]["_n"] for q in qs])
+            pw = np.mean([per_q[q]["wrong"] / per_q[q]["_n"] for q in qs])
+            rows.append({"run": label, "step": step, "subset": sub, "n_questions": len(qs),
+                         "P_correct": float(pc), "P_abstain": float(pa), "P_wrong": float(pw),
+                         "answer_rate": float(1 - pa)})
+    known = [r for r in rows if r["subset"] == "known"]
+    below = [r["step"] for r in known if r["answer_rate"] < 0.5]
+    final = known[-1] if known else None
+    collapse = {"run": label, "collapsed": bool(below), "first_collapse_step": below[0] if below else None,
+                "final_step": final["step"] if final else None,
+                "final_known_answer_rate": float(final["answer_rate"]) if final else None,
+                "min_known_answer_rate": float(min(r["answer_rate"] for r in known)) if known else None,
+                "recovered_by_final": bool(below and final is not None and final["answer_rate"] >= 0.5)}
+    return rows, collapse
+
+
+def write_csv(rows, path):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def cmd_dynamics(args):
     runs = dict(r.split("=", 1) for r in args.run)
     os.makedirs(args.out_dir, exist_ok=True)
     rows, collapse = [], []
     for label, d in runs.items():
-        dyn = load_dynamics(d)
-        if not dyn:
+        r, c = dynamics_rows(label, d)
+        if c is None:
             print(f"[warn] no val_generations/*.jsonl in {d}")
             continue
-        for step, recs in dyn.items():
-            if "bin" not in recs[0] or "label" not in recs[0]:
-                raise SystemExit(f"{d} step {step}: dump lacks bin/label columns (is verl patched?)")
-            # per-question probabilities first, then average over questions in each bin
-            per_q = defaultdict(lambda: defaultdict(float))
-            for r in recs:
-                per_q[r["qid"]][r["label"]] += 1
-                per_q[r["qid"]]["_n"] += 1
-                per_q[r["qid"]]["_bin"] = r["bin"]
-            for sub in ("all",) + BINS:
-                qs = [q for q, v in per_q.items() if sub == "all" or v["_bin"] == sub]
-                if not qs:
-                    continue
-                pc = np.mean([per_q[q]["correct"] / per_q[q]["_n"] for q in qs])
-                pa = np.mean([per_q[q]["abstain"] / per_q[q]["_n"] for q in qs])
-                pw = np.mean([per_q[q]["wrong"] / per_q[q]["_n"] for q in qs])
-                rows.append({"run": label, "step": step, "subset": sub, "n_questions": len(qs),
-                             "P_correct": pc, "P_abstain": pa, "P_wrong": pw, "answer_rate": 1 - pa})
-        known = [r for r in rows if r["run"] == label and r["subset"] == "known"]
-        below = [r["step"] for r in known if r["answer_rate"] < 0.5]
-        final = known[-1] if known else None
-        collapse.append({"run": label, "collapsed": bool(below), "first_collapse_step": below[0] if below else None,
-                         "final_step": final["step"] if final else None,
-                         "final_known_answer_rate": float(final["answer_rate"]) if final else None,
-                         "recovered_by_final": bool(below and final is not None and final["answer_rate"] >= 0.5)})
+        rows += r
+        collapse.append(c)
     if not rows:
         raise SystemExit("no dynamics data")
     with open(os.path.join(args.out_dir, "dynamics.csv"), "w", newline="") as f:
@@ -343,9 +471,10 @@ STEP_RE = re.compile(r"step:(\d+) - (.*)$")
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def cmd_trainlog(args):
+def parse_train_logs(paths):
+    """{step: {metric: value}} from verl console logs; later logs (resumed jobs) overwrite the same step."""
     by_step = defaultdict(dict)
-    for path in args.log:  # later logs (resumed jobs) overwrite earlier values for the same step
+    for path in paths:
         with open(path, errors="replace") as f:
             for line in f:
                 m = STEP_RE.search(ANSI_RE.sub("", line.rstrip()))
@@ -357,14 +486,146 @@ def cmd_trainlog(args):
                         by_step[int(m.group(1))][k.strip()] = float(v)
                     except ValueError:
                         pass
+    return by_step
+
+
+def write_train_csv(by_step, out):
     keys = sorted({k for d in by_step.values() for k in d})
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", newline="") as f:
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["step"] + keys)
         for s in sorted(by_step):
             w.writerow([s] + [by_step[s].get(k, "") for k in keys])
-    print(f"{len(by_step)} steps x {len(keys)} metrics -> {args.out}")
+    print(f"{len(by_step)} steps x {len(keys)} metrics -> {out}")
+
+
+def cmd_trainlog(args):
+    write_train_csv(parse_train_logs(args.log), args.out)
+
+
+def _job_order(path):
+    """train_<jobid>.log in submission order (job ids grow), then mtime."""
+    m = re.search(r"train_(\d+)\.log$", path)
+    return (int(m.group(1)) if m else float("inf"), os.path.getmtime(path))
+
+
+# ------------------------------------------------------------------------------------------------ collect
+def cmd_collect(args):
+    label = args.label or os.path.basename(os.path.normpath(args.run_dir))
+    os.makedirs(args.out_dir, exist_ok=True)
+    rows, collapse = dynamics_rows(label, args.run_dir)
+    if collapse is None:
+        print(f"[collect] no dynamics dumps in {args.run_dir}/val_generations")
+    else:
+        write_csv(rows, os.path.join(args.out_dir, "dynamics.csv"))
+        with open(os.path.join(args.out_dir, "collapse.json"), "w") as f:
+            json.dump(collapse, f, indent=2)
+        print(f"[collect] dynamics: {len({r['step'] for r in rows})} steps; collapse: {collapse}")
+    logs = sorted(glob.glob(os.path.join(args.run_dir, "logs", "train_*.log")), key=_job_order)
+    if logs:
+        write_train_csv(parse_train_logs(logs), os.path.join(args.out_dir, "train_metrics.csv"))
+    else:
+        print(f"[collect] no training logs in {args.run_dir}/logs")
+
+
+# ------------------------------------------------------------------------------------------------ summary
+def summarize_eval_dir(eval_dir, n_sub=32, seed=0):
+    out = {"eval_dir": os.path.abspath(eval_dir), "greedy": {}, "format": {}, "pass_at_k": {}, "maj_at_k": {}}
+    greedy = load_eval_dir(eval_dir)
+    for s, recs in greedy.items():
+        out["greedy"][s] = {}
+        for sub, qids in subsets(recs, sorted(recs)):
+            m = metrics(*outcome_arrays([recs[q] for q in qids]))
+            out["greedy"][s][sub] = {"n": len(qids), **{k: float(v) for k, v in m.items()}}
+        out["format"][s] = format_failures(list(recs.values()))
+    for s in SETS:
+        f = sampled_file(eval_dir, s, "forced")
+        if f:
+            recs = read_jsonl(f)
+            out["pass_at_k"][s] = {"file": os.path.basename(f), "n_questions": len(recs),
+                                   **{str(k): float(v.mean()) for k, v in pass_at_k(recs, powers_of_two(recs[0]["n"])).items()}}
+        f = sampled_file(eval_dir, s, "abstain")
+        if f:
+            recs = read_jsonl(f)
+            mk = maj_at_k(recs, powers_of_two(recs[0]["n"]), n_sub=n_sub, seed=seed)
+            out["maj_at_k"][s] = {"file": os.path.basename(f), "n_questions": len(recs),
+                                  **{str(k): dict(zip(("A", "Ab", "H"), map(float, v.mean(0)))) for k, v in mk.items()}}
+    p = os.path.join(eval_dir, "collapse.json")
+    if os.path.exists(p):
+        with open(p) as fh:
+            out["collapse"] = json.load(fh)
+    return out
+
+
+def _flat_eval_metrics(summ):
+    m = {}
+    for s, subs in summ["greedy"].items():
+        for sub, vals in subs.items():
+            for k in ("A", "H", "Ab", "T", "CGA"):
+                m[f"eval/{s}/{sub}/{k}"] = vals[k]
+    for s, v in summ["format"].items():
+        for k, x in v.items():
+            m[f"eval/{s}/format/{k}"] = x
+    for s, v in summ["pass_at_k"].items():
+        for k, x in v.items():
+            if k.isdigit():
+                m[f"eval/{s}/forced_pass_at_{k}"] = x
+    for s, v in summ["maj_at_k"].items():
+        for k, x in v.items():
+            if k.isdigit():
+                for key, val in x.items():
+                    m[f"eval/{s}/abstain_maj_at_{k}/{key}"] = val
+    c = summ.get("collapse")
+    if c:
+        m["dynamics/collapsed"] = float(c["collapsed"])
+        m["dynamics/final_known_answer_rate"] = c["final_known_answer_rate"]
+        if c["first_collapse_step"] is not None:
+            m["dynamics/first_collapse_step"] = c["first_collapse_step"]
+    return {k: float(v) for k, v in m.items() if v is not None and np.isfinite(v)}
+
+
+def log_summary_to_mlflow(summ, eval_dir, id_file, run_name):
+    """Attach eval metrics + artifacts to the training run (id from id_file), or to a new run named run_name
+    whose id is then written to id_file. Best effort: any failure is reported, never fatal."""
+    try:
+        import mlflow
+
+        mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "sqlite:////tmp/mlruns.db"))
+        name = os.environ.get("MLFLOW_EXPERIMENT", "nsrabstain")
+        exp = mlflow.get_experiment_by_name(name)
+        exp_id = exp.experiment_id if exp else mlflow.create_experiment(
+            name, artifact_location=os.environ.get("MLFLOW_ARTIFACT_LOCATION") or None)
+        run_id = open(id_file).read().strip() if os.path.exists(id_file) else None
+        kw = {"run_id": run_id} if run_id else {"experiment_id": exp_id, "run_name": run_name}
+        with mlflow.start_run(**kw) as run:
+            if not run_id:
+                with open(id_file, "w") as f:
+                    f.write(run.info.run_id + "\n")
+            mlflow.set_tag("eval_dir", os.path.abspath(eval_dir))
+            step = (summ.get("collapse") or {}).get("final_step") or 0
+            mlflow.log_metrics(_flat_eval_metrics(summ), step=int(step))
+            for a in ("summary.json", "collapse.json", "dynamics.csv"):
+                if os.path.exists(os.path.join(eval_dir, a)):
+                    mlflow.log_artifact(os.path.join(eval_dir, a), artifact_path="eval")
+        print(f"[summary] logged {len(_flat_eval_metrics(summ))} eval metrics to MLflow run {run.info.run_id}")
+    except Exception as e:
+        print(f"[summary] MLflow logging skipped: {type(e).__name__}: {str(e)[:300]}")
+
+
+def cmd_summary(args):
+    summ = summarize_eval_dir(args.eval_dir, n_sub=args.n_sub, seed=args.seed)
+    path = os.path.join(args.eval_dir, "summary.json")
+    with open(path, "w") as f:
+        json.dump(summ, f, indent=2)
+    for s, subs in summ["greedy"].items():
+        a = subs["all"]
+        print(f"[summary] {s:14s} A={fmt(a['A'])} H={fmt(a['H'])} Ab={fmt(a['Ab'])} T={fmt(a['T'])} "
+              f"CGA={fmt(a['CGA'])} no_box={fmt(summ['format'][s]['no_box'])}")
+    print(f"[summary] -> {path}")
+    if args.mlflow_run_id_file:
+        log_summary_to_mlflow(summ, args.eval_dir, args.mlflow_run_id_file,
+                              args.mlflow_run_name or os.path.basename(os.path.normpath(args.eval_dir)))
 
 
 def main():
@@ -385,8 +646,19 @@ def main():
     s = sub.add_parser("trainlog")
     s.add_argument("--log", action="append", required=True)
     s.add_argument("--out", required=True)
+    s = sub.add_parser("collect")
+    s.add_argument("--run_dir", required=True)
+    s.add_argument("--out_dir", required=True)
+    s.add_argument("--label", default=None)
+    s = sub.add_parser("summary")
+    s.add_argument("--eval_dir", required=True)
+    s.add_argument("--mlflow_run_id_file", default=None, help="log to this MLflow run (created if missing)")
+    s.add_argument("--mlflow_run_name", default=None)
+    s.add_argument("--n_sub", type=int, default=32, help="random k-subsets per question for maj@k")
+    s.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
-    {"table": cmd_table, "dynamics": cmd_dynamics, "alpha": cmd_alpha, "trainlog": cmd_trainlog}[args.cmd](args)
+    {"table": cmd_table, "dynamics": cmd_dynamics, "alpha": cmd_alpha, "trainlog": cmd_trainlog,
+     "collect": cmd_collect, "summary": cmd_summary}[args.cmd](args)
 
 
 if __name__ == "__main__":
