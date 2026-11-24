@@ -77,7 +77,7 @@ for r in rows:
 steady = [float(r["timing_s/step"]) for r in rows[1:] if r.get("timing_s/step")]
 if steady:
     s = sum(steady) / len(steady)
-    print(f"\n  steady-state {s:.1f} s/step -> 300 steps ~ {300 * s / 3600:.1f} h per run (+ ~13 dynamics evals)")
+    print(f"\n  steady-state {s:.1f} s/step -> 200 steps ~ {200 * s / 3600:.1f} h per run (+ 9 dynamics evals)")
 EOF
 fi
 

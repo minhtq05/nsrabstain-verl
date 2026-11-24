@@ -18,7 +18,7 @@ set -eo pipefail
 METHOD="${METHOD:?set METHOD=grpo|nsr|wreinforce|psr}"
 ALPHA="${ALPHA:-0.1}"
 SEED="${SEED:-1}"
-STEPS="${STEPS:-300}"
+STEPS="${STEPS:-200}"           # DEVIATIONS 4.7 (proposal: 300)
 MODEL="${MODEL:-$MODEL_DIR}"
 TRAIN_FILE="${TRAIN_FILE:-$NSR_FINAL/train.parquet}"
 VAL_FILE="${VAL_FILE:-$NSR_FINAL/dynamics.parquet}"

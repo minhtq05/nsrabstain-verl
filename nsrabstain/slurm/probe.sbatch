@@ -7,8 +7,9 @@
 #   sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch
 #   options: POOLS="train_pool dev_pool nq_open popqa"  SKIP_PROBE=1 (only rebuild splits)
 #            UNKNOWN_FRACS="0.2 0.8" (SQ4 training mixtures)  SPLIT_SEED=0  PROBE_SEED=0
-#            TRIM_PARTIAL=4000 TRIM_UNKNOWN=16000 (drop the lowest-p_hat partial / random unknown train
-#            questions: 32k probed -> 12k; set both to 0 to keep the full pool; DEVIATIONS 3.10)
+#            TRIM=flat PARTIAL_PER_LEVEL=340 MIN_MEAN_P_HAT=0.5 (keep all known, 340 random partial questions per
+#            p_hat level, and the most random unknown questions with train mean p_hat > 0.5: 32k probed -> ~8k;
+#            TRIM=none keeps the full pool; DEVIATIONS 3.10)
 #            MAX_TOKENS=64 (generation limit, = training max_response_length; build_splits.py reports how many
 #            probe samples hit it in composition.md)
 #            N_DYNAMICS=500 (size of the equal-per-bin dynamics set drawn from the dev pool after the
@@ -46,6 +47,6 @@ banner "build final splits"
 python "$NSR_CODE/data/build_splits.py" \
     --pools_dir "$NSR_DATA/pools" --probe_dir "$PROBE_DIR" --out_dir "$NSR_FINAL" \
     --seed "${SPLIT_SEED:-0}" --n_dynamics "${N_DYNAMICS:-500}" ${UNKNOWN_FRACS:+--unknown_fracs $UNKNOWN_FRACS} \
-    --trim_partial "${TRIM_PARTIAL:-4000}" --trim_unknown "${TRIM_UNKNOWN:-16000}"
+    --trim "${TRIM:-flat}" --partial_per_level "${PARTIAL_PER_LEVEL:-340}" --min_mean_p_hat "${MIN_MEAN_P_HAT:-0.5}"
 
 echo "next: sbatch $NSR_CODE/slurm/base_eval.sbatch"

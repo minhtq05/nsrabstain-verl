@@ -6,9 +6,10 @@ Inputs:
 
 Bins (proposal): known p_hat >= 0.75, partial 0 < p_hat < 0.75, unknown p_hat = 0; fixed for the whole study.
 
-Training-set trim (--trim_partial N_PARTIAL, --trim_unknown N_UNKNOWN; DEVIATIONS 3.10): drop the N_PARTIAL
-partial questions with the lowest p_hat and N_UNKNOWN random unknown questions from the probed train pool.
-Defaults 4000 / 16000 take the 32k probed pool down to 12,000. Set both to 0 to keep the natural bin mix.
+Training-set trim (--trim flat, DEVIATIONS 3.10): keep every known question, --partial_per_level random partial
+questions at each p_hat level (1/16 ... 11/16), and the largest random set of unknown questions that keeps the train
+mean p_hat above --min_mean_p_hat. Defaults 340 / 0.5 take the 32k probed pool down to ~8,000.
+--trim none keeps the natural bin mix.
 
 Outputs (--out_dir):
   train.parquet           training questions (trimmed train pool)           data_source=triviaqa
@@ -26,9 +27,11 @@ Outputs (--out_dir):
 import argparse
 import copy
 import json
+import math
 import os
 import sys
 from collections import Counter
+from fractions import Fraction
 
 import numpy as np
 
@@ -99,35 +102,68 @@ def reindex(rows, split, data_source=None):
     return rows
 
 
-def trim_train(rows, n_partial, n_unknown, seed):
-    """Drop the n_partial lowest-p_hat partial rows and n_unknown random unknown rows. Returns (kept, info).
+def p_hat_levels(rows):
+    """{p_hat: count}, sorted by p_hat (p_hat is k/16, so there are at most 17 levels)."""
+    return dict(sorted(Counter(r["extra_info"]["p_hat"] for r in rows).items()))
 
-    p_hat is k/16, so the cutoff value is usually shared by many rows: a seeded shuffle comes first and the
-    sort is stable, so the tied rows that get dropped are random. The same shuffle picks the unknown rows.
+
+def trim_train(rows, partial_per_level, min_mean_p_hat, seed):
+    """Flat trim of the probed train pool (DEVIATIONS 3.10). Returns (kept, info).
+
+    - known:   all kept.
+    - partial: exactly `partial_per_level` random questions at every partial p_hat level (1/16 ... 11/16), so the
+               kept partial bin is uniform over base-model difficulty. No cutoff, so no ties to break.
+    - unknown: a random subset, the largest one that keeps the train mean p_hat strictly above `min_mean_p_hat`
+               (unknown questions add 0 to the p_hat sum, so the size follows directly from known + partial).
+               min_mean_p_hat <= 0 keeps every unknown question.
     Uses its own generator (not the RandomState that draws test/dynamics), so those splits do not change.
     """
-    order = np.random.default_rng(seed).permutation(len(rows)).tolist()
-    partial = sorted((i for i in order if rows[i]["extra_info"]["bin"] == "partial"),
-                     key=lambda i: rows[i]["extra_info"]["p_hat"])  # stable: ties keep the shuffled order
-    unknown = [i for i in order if rows[i]["extra_info"]["bin"] == "unknown"]
-    if len(partial) < n_partial or len(unknown) < n_unknown:
-        raise SystemExit(f"trim: not enough rows: partial={len(partial)} (need {n_partial}), "
-                         f"unknown={len(unknown)} (need {n_unknown})")
+    rng = np.random.default_rng(seed)
+    by_bin = {b: [i for i, r in enumerate(rows) if r["extra_info"]["bin"] == b] for b in BINS}
 
-    drop_partial, drop_unknown = partial[:n_partial], unknown[:n_unknown]
-    p = [rows[i]["extra_info"]["p_hat"] for i in partial]
-    cutoff = p[n_partial - 1] if n_partial else None
+    def p(i):
+        return rows[i]["extra_info"]["p_hat"]
+    levels = {}
+    for i in by_bin["partial"]:
+        levels.setdefault(p(i), []).append(i)
+    short = {lv: len(ix) for lv, ix in levels.items() if len(ix) < partial_per_level}
+    if short:
+        raise SystemExit(f"trim: partial levels with fewer than {partial_per_level} questions: {short}; "
+                         "lower --partial_per_level or probe a larger train pool")
+    keep_partial = []
+    for lv in sorted(levels):
+        ix = levels[lv]
+        keep_partial += [ix[j] for j in rng.permutation(len(ix))[:partial_per_level]]
+
+    known = by_bin["known"]
+    n_fixed = len(known) + len(keep_partial)
+    # exact arithmetic: p_hat = k/16 converts to Fraction exactly, so "strictly above" is never decided by float error
+    p_sum = sum(Fraction(p(i)) for i in known) + sum(Fraction(p(i)) for i in keep_partial)
+    target = Fraction(str(min_mean_p_hat))
+    unknown = by_bin["unknown"]
+    if target <= 0:
+        n_unknown = len(unknown)
+    else:
+        if p_sum / n_fixed <= target:
+            raise SystemExit(f"trim: known + partial alone have mean p_hat {float(p_sum / n_fixed):.4f} "
+                             f"<= {min_mean_p_hat}; lower --partial_per_level")
+        # largest u with p_sum / (n_fixed + u) > target  <=>  u < p_sum / target - n_fixed
+        n_unknown = min(len(unknown), math.ceil(p_sum / target - n_fixed) - 1)
+    keep_unknown = [unknown[j] for j in rng.permutation(len(unknown))[:n_unknown]]
+
+    keep = set(known) | set(keep_partial) | set(keep_unknown)
+    kept = [r for i, r in enumerate(rows) if i in keep]
     info = {
-        "n_partial": n_partial, "n_unknown": n_unknown, "seed": seed,
-        "n_before": len(rows), "n_after": len(rows) - n_partial - n_unknown,
-        "partial_cutoff_p_hat": cutoff,
-        "partial_tied_at_cutoff": sum(x == cutoff for x in p) if n_partial else 0,
-        "partial_tied_dropped": sum(x == cutoff for x in p[:n_partial]) if n_partial else 0,
-        "dropped_partial_qids": [rows[i]["extra_info"]["qid"] for i in drop_partial],
-        "dropped_unknown_qids": [rows[i]["extra_info"]["qid"] for i in drop_unknown],
+        "method": "flat", "seed": seed, "partial_per_level": partial_per_level, "min_mean_p_hat": min_mean_p_hat,
+        "n_before": len(rows), "n_after": len(kept),
+        "kept": {"known": len(known), "partial": len(keep_partial), "unknown": n_unknown},
+        "mean_p_hat_after": float(p_sum / len(kept)),
+        "partial_levels_before": {str(lv): len(ix) for lv, ix in sorted(levels.items())},
+        "p_hat_levels_after": {str(lv): c for lv, c in p_hat_levels(kept).items()},
+        "dropped_partial_qids": [rows[i]["extra_info"]["qid"] for i in by_bin["partial"] if i not in keep],
+        "dropped_unknown_qids": [rows[i]["extra_info"]["qid"] for i in unknown if i not in keep],
     }
-    drop = set(drop_partial) | set(drop_unknown)
-    return [r for i, r in enumerate(rows) if i not in drop], info
+    return kept, info
 
 
 def make_mixture(train, unknown_frac, rng, size=0):
@@ -155,10 +191,14 @@ def main():
     p.add_argument("--n_dynamics", type=int, default=500)
     p.add_argument("--unknown_fracs", type=float, nargs="*", default=[], help="SQ4 mixtures, e.g. 0.2 0.8")
     p.add_argument("--mixture_size", type=int, default=0)
-    p.add_argument("--trim_partial", type=int, default=4000,
-                   help="drop this many lowest-p_hat partial questions from train (0 = none)")
-    p.add_argument("--trim_unknown", type=int, default=16000,
-                   help="drop this many random unknown questions from train (0 = none)")
+    p.add_argument("--trim", choices=["flat", "none"], default="flat",
+                   help="flat: all known + equal partial count per p_hat level + random unknown (DEVIATIONS 3.10); "
+                        "none: keep the full probed pool")
+    p.add_argument("--partial_per_level", type=int, default=340,
+                   help="flat trim: partial questions kept at each p_hat level 1/16 ... 11/16 "
+                        "(340 -> 3,740 partial and ~8,000 train questions on the 32k pool)")
+    p.add_argument("--min_mean_p_hat", type=float, default=0.5,
+                   help="flat trim: keep the most random unknown questions such that train mean p_hat > this")
     args = p.parse_args()
     rng = np.random.RandomState(args.seed)
 
@@ -172,9 +212,9 @@ def main():
         truncated[name] = truncation(data[name], probe)
 
     trim, untrimmed = None, None
-    if args.trim_partial or args.trim_unknown:
+    if args.trim == "flat":
         untrimmed = reindex(copy.deepcopy(data["train_pool"]), "train")  # copy: reindex mutates rows
-        kept, trim = trim_train(data["train_pool"], args.trim_partial, args.trim_unknown, args.seed)
+        kept, trim = trim_train(data["train_pool"], args.partial_per_level, args.min_mean_p_hat, args.seed)
         train = reindex(kept, "train")
     else:
         train = reindex(data["train_pool"], "train")
@@ -228,15 +268,20 @@ def main():
     for name in splits:
         lines.append(table_row(name, comp[name]))
     if trim is not None:
-        cut = "none" if trim["partial_cutoff_p_hat"] is None else f"{trim['partial_cutoff_p_hat']:.4f}"
-        lines += ["", "## Train trim", "",
-                  f"Seed {trim['seed']}: {trim['n_before']} -> {trim['n_after']}. "
-                  f"Dropped the {trim['n_partial']} lowest-p̂ partial questions (p̂ ≤ {cut}; "
-                  f"{trim['partial_tied_dropped']} of the {trim['partial_tied_at_cutoff']} tied at the cutoff) "
-                  f"and {trim['n_unknown']} random unknown questions. Dropped qids are in composition.json (_trim).",
+        k = trim["kept"]
+        lines += ["", "## Train trim (flat)", "",
+                  f"Seed {trim['seed']}: {trim['n_before']} -> {trim['n_after']}. Kept all {k['known']} known questions, "
+                  f"{trim['partial_per_level']} random partial questions at each p̂ level ({k['partial']} in all), and "
+                  f"{k['unknown']} random unknown questions, the most that keep mean p̂ > {trim['min_mean_p_hat']} "
+                  f"(after: {trim['mean_p_hat_after']:.5f}). Dropped qids are in composition.json (_trim).",
                   "", "| train | n | known | partial | unknown | mean p̂ |", "|---|---|---|---|---|---|",
                   table_row("before trim", comp["train_untrimmed"]),
-                  table_row("after trim", comp["train"])]
+                  table_row("after trim", comp["train"]),
+                  "", "| p̂ (k/16) | " + " | ".join(str(i) for i in range(17)) + " |",
+                  "|---|" + "---|" * 17]
+        for label, split in (("before", "train_untrimmed"), ("after", "train")):
+            lv = {round(x * 16): c for x, c in p_hat_levels(splits[split]).items()}
+            lines.append(f"| {label} | " + " | ".join(str(lv.get(i, 0)) for i in range(17)) + " |")
     lines += ["", "Forced-prompt abstain rate per pool (should be ~0): "
               + ", ".join(f"{k}={v:.4f}" for k, v in forced_abstain.items())]
 

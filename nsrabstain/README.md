@@ -9,8 +9,8 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `nsrqa/grader.py` | TruthRL's ternary reward with the proposal's rule-based `classify`. This file is the verl custom reward (`compute_score`). |
 | `nsrqa/prompts.py`, `nsrqa/data_io.py` | Abstain and forced prompts; verl parquet rows; knowledge bins. |
 | `data/prepare_data.py` | Downloads TriviaQA, NQ-Open and PopQA, then filters (incl. any alias > 3 normalized words) and samples them into question pools. |
-| `data/build_splits.py` | Probe results → p̂ → bins → train trim (`--trim_partial 4000 --trim_unknown 16000`: 32k → 12k, DEVIATIONS 3.10) → train / test / dynamics / OOD parquets, SQ4 mixtures, composition report. |
-| `data/trim_by_phat.py` | Dry-run preview of the train trim on a binned parquet (bin counts and mean p̂ before/after). |
+| `data/build_splits.py` | Probe results → p̂ → bins → flat train trim (all known, `--partial_per_level 340` partial questions at each p̂ level, random unknown questions while mean p̂ > `--min_mean_p_hat 0.5`: 32k → 7,996, DEVIATIONS 3.10) → train / test / dynamics / OOD parquets, SQ4 mixtures, composition report. |
+| `data/trim_by_phat.py` | Dry-run preview of the train trim on a binned parquet (bin counts, mean p̂ and p̂ histogram before/after). |
 | `eval/generate.py` | vLLM generation + grading (probing, base eval, final eval, audit sample). |
 | `eval/instruction_check.py` | Instruction-following check on N raw TriviaQA-train questions (no pools/splits). Run with `slurm/probe_dev.sbatch`. |
 | `eval/audit.py` | Grader hand-audit: `sample` writes the CSV, `score` computes FN/FP rates. |
@@ -38,11 +38,11 @@ Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override pat
 | Step | Command | Check |
 |---|---|---|
 | 3 data | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/prep_data.sbatch` | Grader test 50/50; `data/pools/prepare_report.json` |
-| 5 probing | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch` (add `--export=ALL,UNKNOWN_FRACS="0.2 0.8"` for SQ4; trim size via `TRIM_PARTIAL=4000,TRIM_UNKNOWN=16000`, `0` disables; rebuild splits only with `SKIP_PROBE=1`) | `data/final/composition.md` (train 12,000 + trim line; table of probe samples that hit the 64-token limit) |
+| 5 probing | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch` (add `--export=ALL,UNKNOWN_FRACS="0.2 0.8"` for SQ4; trim via `PARTIAL_PER_LEVEL=340,MIN_MEAN_P_HAT=0.5`, `TRIM=none` disables; rebuild splits only with `SKIP_PROBE=1`) | `data/final/composition.md` (train 7,996, mean p̂ > 0.5; trim line and p̂ histogram; table of probe samples that hit the 64-token limit) |
 | 6 base eval + audit | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/base_eval.sbatch` | Unknown-bin abstain ≥ 2%. Fill `eval/base/audit.csv`, then `python eval/audit.py score --csv audit.csv` (FN and FP < 5%) |
 | 7–8 checks | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/check.sbatch` | unit PASS; smoke PASS ×3 (advantages match rewards); speed: s/step and peak memory |
 | 9 pilot | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`) | The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log |
-| 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo` (then `nsr`, then `wreinforce`) | `runs/<exp>/DONE`, `hf_final/` |
+| 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo` (then `nsr`, then `wreinforce`); 200 steps by default (DEVIATIONS 4.3) | `runs/<exp>/DONE`, `hf_final/` |
 | 11 eval | `sbatch --export=ALL,EXPS="grpo_s1 nsr_s1 wreinforce_a0.1_s1" ~/nsrabstain-verl/nsrabstain/slurm/eval.sbatch` | `eval/<exp>/*.jsonl` |
 | 12 extensions | `METHOD=wreinforce,ALPHA=0.05` / `0.25`; `SEED=2,3`; `METHOD=nsr,TRAIN_FILE=$NSR_FINAL/train_unk20.parquet,EXP_SUFFIX=_unk20` | — |
 | 13 analysis | see below | — |
@@ -51,7 +51,7 @@ Experiment names are `grpo_s1`, `nsr_s1`, `wreinforce_a0.1_s1` and so on, plus `
 
 ## What to watch during training (console log, `step:N - ...`)
 - `critic/rewards/{correct,abstain,wrong}`: outcome rates of the training rollouts.
-- `val-aux/triviaqa_dyn_known/abstain/mean@8` (also `partial` and `unknown`): **collapse** is a known-bin abstain rate above 0.5, i.e. an answer rate below 50%.
+- `val-aux/triviaqa_dyn_known/abstain/mean@8` (also `partial` and `unknown`): **collapse** is a known-bin abstain rate above 0.5, i.e. an answer rate below 50%. Logged at step 0 and every 25 steps through step 200.
 - `group_outcome/all_wrong_frac`, `group_outcome/zero_variance_frac`: how much of the batch gives GRPO no signal.
 - fp16 health: `actor/fp16_skipped_total` should stay near 0, `actor/loss_scale`, `training/rollout_probs_diff_mean` around 4e-4.
 - `response_length/mean`: rising lengths may mean multi-guess hedging (DEVIATIONS 2.6).

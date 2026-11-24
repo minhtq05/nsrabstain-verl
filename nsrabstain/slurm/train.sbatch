@@ -5,7 +5,7 @@
 #
 #   pilot (step 9):   sbatch --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot ~/nsrabstain-verl/nsrabstain/slurm/train.sbatch
 #                     sbatch --export=ALL,METHOD=nsr,STEPS=100,EXP_SUFFIX=_pilot  ~/nsrabstain-verl/nsrabstain/slurm/train.sbatch
-#   main (step 10):   METHOD=grpo | nsr | wreinforce (ALPHA=0.1), STEPS=300, SEED=1
+#   main (step 10):   METHOD=grpo | nsr | wreinforce (ALPHA=0.1), STEPS=200 (default), SEED=1
 #   extensions:       METHOD=wreinforce ALPHA=0.05|0.25 ; SEED=2|3 ;
 #                     SQ4: METHOD=nsr TRAIN_FILE=$NSR_FINAL/train_unk20.parquet EXP_SUFFIX=_unk20
 #                     Llama: MODEL=/data/.../Llama-3.2-3B-Instruct EXP_SUFFIX=_llama3b (may need offloading)
