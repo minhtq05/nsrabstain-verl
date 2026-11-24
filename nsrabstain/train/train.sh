@@ -95,8 +95,13 @@ if [ -f "$EXP_DIR/DONE" ]; then
 fi
 
 if [[ "$LOGGER" == *mlflow* ]]; then
-    python -c "import mlflow" 2>/dev/null || {
-        echo "ERROR: LOGGER includes mlflow but the env has no mlflow (pip install mlflow, or LOGGER='[\"console\"]')"; exit 1; }
+    if ! mlflow_err=$(python -c "import mlflow" 2>&1); then
+        echo "ERROR: LOGGER includes mlflow but 'import mlflow' fails in $(command -v python)" \
+             "(PYTHONNOUSERSITE=${PYTHONNOUSERSITE:-unset}, so ~/.local is ignored):"
+        echo "$mlflow_err" | tail -n 20
+        echo "Install it into this env ($(command -v python) -m pip install mlflow -c pins.txt), or LOGGER='[\"console\"]'"
+        exit 1
+    fi
     case "$MLFLOW_TRACKING_URI" in sqlite:///*) mkdir -p "$(dirname "${MLFLOW_TRACKING_URI#sqlite:///}")" ;; esac
     echo "[train] MLflow: $MLFLOW_TRACKING_URI  experiment=${MLFLOW_EXPERIMENT:-nsrabstain}  run id file=$VERL_MLFLOW_RUN_ID_FILE"
 fi

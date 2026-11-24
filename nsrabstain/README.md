@@ -38,8 +38,12 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
    ```bash
    conda activate /data/quangminh/conda_envs/verl050-py310
    pip freeze | grep -iE '^(torch|vllm|xformers|numpy|pandas|pyarrow|protobuf|transformers|ray|tensordict)==' > /tmp/pins.txt
-   pip install mlflow -c /tmp/pins.txt        # fails instead of up/downgrading a pinned package
+   python -m pip install mlflow -c /tmp/pins.txt   # fails instead of up/downgrading a pinned package
+   PYTHONNOUSERSITE=1 python -c "import mlflow; print(mlflow.__version__, mlflow.__file__)"   # what the jobs see
    ```
+   Use `python -m pip`, not bare `pip`: in a `bash -l` shell `pip` can resolve to `/apps/anaconda3/bin/pip`, or to a
+   `--user` install in `~/.local`, which the jobs ignore (`PYTHONNOUSERSITE=1` in `config.sh`). The check must print
+   a path under `/data/quangminh/conda_envs/verl050-py310/`.
    If that cannot resolve, train with `LOGGER='["console"]'`; the console log alone feeds every figure.
 
 Every job runs `check_verl_patched` first and stops if the port or the fp16 patch is missing.
@@ -55,7 +59,7 @@ Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override pat
 | 9 pilot | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`) | The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log |
 | 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,PRUNE=ckpt` (then `nsr`, then `wreinforce`); 200 steps by default (DEVIATIONS 4.7). The evaluation (step 11) runs at the end of the same job; `PRUNE=ckpt` then deletes `checkpoints/` (DEVIATIONS 5.6) | `runs/<exp>/DONE`, `hf_final/`, `eval/<exp>/EVAL_DONE` |
 | 11 eval | Automatic after training (`EVAL_AFTER=1`). By hand, or for the base model: `sbatch --export=ALL,EXPS="base grpo_s1 nsr_s1 wreinforce_a0.1_s1" ~/nsrabstain-verl/nsrabstain/slurm/eval.sbatch` (add `PRUNE=ckpt\|all` to prune later) | `eval/<exp>/{<set>.jsonl, <set>.forced_n16.jsonl, <set>.abstain_n16.jsonl, summary.json}` |
-| 12 extensions | `METHOD=wreinforce,ALPHA=0.05` / `0.25`; `SEED=2,3`; `METHOD=nsr,TRAIN_FILE=$NSR_FINAL/train_unk20.parquet,EXP_SUFFIX=_unk20` | — |
+| 12 extensions | `METHOD=wreinforce,ALPHA=0.05` / `0.25`; `SEED=2,3` (SQ4 and the Llama replication are dropped, DEVIATIONS 7) | — |
 | 13 analysis | `eval/report.py`, see below | `report/report.md`, figures, `tables/*.tex` |
 
 Experiment names are `grpo_s1`, `nsr_s1`, `wreinforce_a0.1_s1` and so on, plus `EXP_SUFFIX`. Re-submitting the same name resumes it.
@@ -94,9 +98,9 @@ python eval/report.py --eval_root ./eval_out --out_dir ./report \
 | `fig2_answer_rate_vs_phat` | Figure 2: greedy in-domain answer rate at the 17 p̂ levels; (a) base + 3 methods with predicted thresholds, (b) α sweep (only with `--alpha`) |
 | `fig3_appendix_passk_majk` | Appendix: forced-prompt pass@k (top), hallucination of abstain-prompt maj@k (bottom), one column per benchmark |
 | `fig4_appendix_training_curves` | Appendix: mean training reward and rollout entropy |
-| `tables/table1_main` | Table 1: A / H / Ab / T / A÷(A+H) on 3 benchmarks, * = significant vs GRPO, collapse step |
-| `tables/table2_per_bin` | Table 2: in-domain A / H / Ab per bin |
-| `tables/tableA*` | Appendix: OOD per bin, format failures, pass@k / maj@k, penalized scores, collapse, data composition, grader audit, α crossings |
+| `tables/table1_main` | Table 1: A / H / Ab / T / A÷(A+H) on 3 benchmarks, * = significant vs GRPO, † = W-REINFORCE-Abstain significant vs NSR-Abstain, collapse step |
+| `tables/table2_per_bin` | Table 2: in-domain A / H / Ab per bin (same marks) |
+| `tables/tableA*` | Appendix: OOD per bin, format failures, pass@k / maj@k, penalized scores, collapse, data composition, grader audit, α crossings, NSR-Abstain vs W-REINFORCE-Abstain (A9, SQ3) |
 | `report.md`, `tables/bootstrap.csv`, `fig*.csv`, `crossings.json` | Everything on one page; every bootstrap CI; the plotted numbers |
 
 Figures come as `.png` and `.pdf`; tables as `.tex` (booktabs + graphicx) and `.md`. Several seeds: `--grpo grpo_s1,grpo_s2,grpo_s3`

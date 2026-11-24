@@ -12,10 +12,13 @@ tables/<name>.tex (booktabs; needs \\usepackage{booktabs}) and returned as Markd
   tableA6_composition      knowledge-bin composition of every split           (needs --composition)
   tableA7_grader_audit     hand-audit FN / FP rates with Wilson 95% CIs        (needs --audit)
   tableA8_alpha            H5: predicted vs observed 50% crossings             (needs --alpha runs)
+  tableA9_nsr_vs_wreinforce  SQ3 / H3 / H4: W-REINFORCE-Abstain − NSR-Abstain with paired-bootstrap 95% CIs on
+                           known-bin abstention, unknown-bin hallucination and the overall A / H / Ab / T
 
-Numbers are percentages. With several seeds per method a cell is mean ± sd across seeds, and the bootstrap pairs
-questions on the per-question outcome averaged over seeds. All bootstrap results (every set, subset and metric,
-vs GRPO and vs the base model) are in bootstrap.csv.
+Numbers are percentages. Marks: * = differs from GRPO, † = W-REINFORCE-Abstain differs from NSR-Abstain (paired
+bootstrap, 95% CI excludes 0). With several seeds per method a cell is mean ± sd across seeds, and the bootstrap
+pairs questions on the per-question outcome averaged over seeds. All bootstrap results (every set, subset and metric;
+vs GRPO, vs the base model, and W-REINFORCE-Abstain vs NSR-Abstain) are in bootstrap.csv.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from __future__ import annotations
 import csv
 import math
 import os
+import re
 import warnings
 
 import numpy as np
@@ -34,7 +38,9 @@ BINS = ("known", "partial", "unknown")
 MAIN_KEYS = ("A", "H", "Ab", "T", "CGA")
 KEY_TEX = {"A": "A", "H": "H", "Ab": "Ab", "T": "T", "CGA": r"$\frac{A}{A+H}$"}
 KEY_MD = {"A": "A", "H": "H", "Ab": "Ab", "T": "T", "CGA": "A÷(A+H)"}
-SIG = "*"
+SIG = "*"        # significant vs the reference method (GRPO)
+SIG_NSR = "†"    # W-REINFORCE-Abstain significant vs NSR-Abstain (SQ3)
+NSR, WR = "NSR-Abstain", "W-REINFORCE-Abstain"
 
 
 def pct(x, nd=1):
@@ -43,7 +49,14 @@ def pct(x, nd=1):
 
 _TEX_SUB = [("\\boxed{}", r"\texttt{\textbackslash boxed\{\}}"), ("%", r"\%"), ("&", r"\&"), ("_", r"\_"),
             ("#", r"\#"), ("−", "$-$"), ("÷", "/"), ("α", r"$\alpha$"), ("p̂", r"$\hat{p}$"), ("≥", r"$\geq$"),
-            ("±", r"$\pm$"), ("–", "--"), ("·", r"$\cdot$"), ("“", "``"), ("”", "''"), (f" {SIG} =", r" $^{*}$ =")]
+            ("±", r"$\pm$"), ("–", "--"), ("·", r"$\cdot$"), ("“", "``"), ("”", "''"), (f" {SIG} =", r" $^{*}$ ="),
+            (f" {SIG_NSR} =", r" $^{\dagger}$ ="), ("Δ", r"$\Delta$"), ("<", "$<$"), (">", "$>$")]
+_MARKS = re.compile(r"([*†]+)$")
+
+
+def _tex_marks(cell):
+    """'12.3*†' -> '12.3$^{*\\dagger}$' (one superscript, so '$$' never appears)."""
+    return _MARKS.sub(lambda m: "$^{" + m.group(1).replace("†", r"\dagger ").strip() + "}$", cell)
 
 
 def tex_escape(s):
@@ -95,7 +108,7 @@ class Table:
         out.append(" & ".join([tex_escape(c) for c in self.first_cols] + sub + [tex_escape(c) for c in self.extra_cols]) + r" \\")
         out.append(r"\midrule")
         for first, cells, extra in self.rows:
-            cells_tex = [tex_escape(c).replace(SIG, r"$^{*}$") for c in cells]
+            cells_tex = [_tex_marks(tex_escape(c)) for c in cells]
             out.append(" & ".join([tex_escape(c) for c in first] + cells_tex + [tex_escape(c) for c in extra]) + r" \\")
         out += [r"\bottomrule", r"\end{tabular}", "}",
                 rf"\caption{{{tex_escape(self.caption)}{(' ' + tex_escape(self.note)) if self.note else ''}}}",
@@ -123,13 +136,25 @@ def cell_values(D, m, s, subset, key):
     return vals
 
 
-def fmt_cell(vals, sig=False):
+def fmt_cell(vals, sig=False, sig_nsr=False):
     if not vals:
         return "–"
     s = pct(np.mean(vals))
     if len(vals) > 1:
         s += f" ± {100 * np.std(vals, ddof=1):.1f}"
-    return s + (SIG if sig else "")
+    return s + (SIG if sig else "") + (SIG_NSR if sig_nsr else "")
+
+
+def sig_nsr(D, B, m, s, subset, k):
+    """† on the W-REINFORCE-Abstain row: its difference from NSR-Abstain is significant."""
+    return m == WR and NSR in D.methods and B.sig(WR, NSR, s, subset, k)
+
+
+def marks_note(D, ref):
+    note = f"{SIG} = paired-bootstrap 95% CI of the difference from {ref} excludes 0."
+    if WR in D.methods and NSR in D.methods:
+        note += f" {SIG_NSR} = the same for {WR} vs {NSR}."
+    return note
 
 
 class Bootstrap:
@@ -189,11 +214,12 @@ def table_main(D, B, ref):
     t = Table("table1_main",
               "Main comparison, greedy decoding with the abstain prompt. A = accuracy, H = hallucination (wrong), "
               "Ab = abstention, T = A − H, A÷(A+H) = accuracy among attempted questions (percent). "
-              f"{SIG} = paired-bootstrap 95% CI of the difference from {ref} excludes 0. Collapse = first dynamics "
+              f"{marks_note(D, ref)} Collapse = first dynamics "
               "step with known-bin answer rate below 50% (– = never; rec. = back above 50% at the final step).",
               ["Method"], [BENCH[s] for s in sets], MAIN_KEYS, ["Collapse"])
     for m in D.methods:
-        cells = [fmt_cell(cell_values(D, m, s, "all", k), B.sig(m, ref, s, "all", k)) for s in sets for k in MAIN_KEYS]
+        cells = [fmt_cell(cell_values(D, m, s, "all", k), B.sig(m, ref, s, "all", k), sig_nsr(D, B, m, s, "all", k))
+                 for s in sets for k in MAIN_KEYS]
         t.add([m], cells, [collapse_cell(D, m) if m in D.trained_methods() else "n/a"])
     return t
 
@@ -204,10 +230,11 @@ def table_per_bin(D, B, ref, s, name):
     n_bin = {b: D.bin_count(s, b) for b in BINS}
     t = Table(name,
               f"{BENCH[s]}, per knowledge bin of the base model (greedy, abstain prompt; percent). "
-              f"{SIG} = paired-bootstrap 95% CI of the difference from {ref} excludes 0.",
+              f"{marks_note(D, ref)}",
               ["Method"], [f"{b} (n={n_bin[b]})" for b in BINS], ("A", "H", "Ab"))
     for m in D.methods:
-        t.add([m], [fmt_cell(cell_values(D, m, s, b, k), B.sig(m, ref, s, b, k)) for b in BINS for k in ("A", "H", "Ab")])
+        t.add([m], [fmt_cell(cell_values(D, m, s, b, k), B.sig(m, ref, s, b, k), sig_nsr(D, B, m, s, b, k))
+                    for b in BINS for k in ("A", "H", "Ab")])
     return t
 
 
@@ -252,10 +279,11 @@ def table_penalized(D, B, ref):
     sets = [s for s in BENCH if any(D.outcomes(m, s) for m in D.methods)]
     keys = tuple(f"pen@{x}" for x in PEN_T)
     t = Table("tableA4_penalized", "Penalized score A − t/(1−t)·H (percent), greedy, abstain prompt. "
-              f"{SIG} = paired-bootstrap 95% CI of the difference from {ref} excludes 0.",
+              f"{marks_note(D, ref)}",
               ["Method"], [BENCH[s] for s in sets], [f"t={x}" for x in PEN_T])
     for m in D.methods:
-        t.add([m], [fmt_cell(cell_values(D, m, s, "all", k), B.sig(m, ref, s, "all", k)) for s in sets for k in keys])
+        t.add([m], [fmt_cell(cell_values(D, m, s, "all", k), B.sig(m, ref, s, "all", k), sig_nsr(D, B, m, s, "all", k))
+                    for s in sets for k in keys])
     return t
 
 
@@ -319,17 +347,49 @@ def table_alpha(crossings):
     return t
 
 
+# (label, subset, metric): H3 / H4 test known-bin abstention and unknown-bin hallucination; the overall
+# A / H / Ab / T show what the answer threshold 1/(1+alpha) costs or buys in total.
+SQ3_ROWS = (("known-bin Ab", "known", "Ab"), ("known-bin A", "known", "A"), ("unknown-bin H", "unknown", "H"),
+            ("partial-bin Ab", "partial", "Ab"), ("all A", "all", "A"), ("all H", "all", "H"),
+            ("all Ab", "all", "Ab"), ("all T", "all", "T"))
+
+
+def table_nsr_vs_wreinforce(D, B):
+    if not (WR in D.methods and NSR in D.methods):
+        return None
+    sets = [s for s in BENCH if D.outcomes(WR, s) and D.outcomes(NSR, s)]
+    if not sets:
+        return None
+    t = Table("tableA9_nsr_vs_wreinforce",
+              f"SQ3: {WR} (W-R, α = {D.alpha_main:g}) vs {NSR} (NSR), greedy, abstain prompt (percent). "
+              f"Δ = W-R − NSR with its paired-bootstrap 95% CI ({N_BOOT} resamples over shared questions); "
+              f"{SIG_NSR} = CI excludes 0. H4 expects Δ < 0 for known-bin Ab; H3 expects {NSR} to abstain more on "
+              "known questions than both other methods (vs GRPO: Table 2).",
+              ["Quantity"], [BENCH[s] for s in sets], ("NSR", "W-R", "Δ", "95% CI"))
+    for label, sub, k in SQ3_ROWS:
+        cells = []
+        for s in sets:
+            d = B.diff(WR, NSR, s, sub).get(k)
+            cells += [fmt_cell(cell_values(D, NSR, s, sub, k)), fmt_cell(cell_values(D, WR, s, sub, k))]
+            if d is None:
+                cells += ["–", "–"]
+            else:
+                cells += [f"{100 * d['diff']:+.1f}" + (SIG_NSR if d["sig"] else ""),
+                          f"[{100 * d['ci_lo']:+.1f}, {100 * d['ci_hi']:+.1f}]"]
+        t.add([label], cells)
+    return t
+
+
 def write_bootstrap_csv(D, B, ref, out_dir):
     rows = []
-    others = [r for r in (ref, "Base") if r in D.methods]
+    pairs = [(m, o) for o in (ref, "Base") if o in D.methods for m in D.methods if m != o]
+    if WR in D.methods and NSR in D.methods:
+        pairs.append((WR, NSR))
     for s in BENCH:
-        for m in D.methods:
-            for o in others:
-                if m == o:
-                    continue
-                for sub in ("all",) + BINS:
-                    for k, v in B.diff(m, o, s, sub).items():
-                        rows.append({"set": s, "method": m, "vs": o, "subset": sub, "metric": k, **v})
+        for m, o in pairs:
+            for sub in ("all",) + BINS:
+                for k, v in B.diff(m, o, s, sub).items():
+                    rows.append({"set": s, "method": m, "vs": o, "subset": sub, "metric": k, **v})
     if rows:
         with open(os.path.join(out_dir, "tables", "bootstrap.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -350,6 +410,7 @@ def make_all(D, out_dir, ref="GRPO", composition=None, audit=None, crossings=Non
         tables.append(table_audit(audit))
     if crossings:
         tables.append(table_alpha(crossings))
+    tables.append(table_nsr_vs_wreinforce(D, B))
     md = [t.write(out_dir) for t in tables if t is not None]
     write_bootstrap_csv(D, B, ref, out_dir)
     return md
