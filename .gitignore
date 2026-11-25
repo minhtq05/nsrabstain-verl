@@ -7,3 +7,5 @@
 gaivi_scripts.md
 __pycache__/
 /thoughts
+/eval_out
+/report

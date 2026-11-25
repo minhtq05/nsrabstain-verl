@@ -12,6 +12,8 @@
 #   <set>.forced_n<N>.jsonl     N samples at T=1.0, forced-answer prompt (pass@k, Fig. 3 top)    [SAMPLED=1]
 #   <set>.abstain_n<N>.jsonl    N samples at T=1.0, abstain prompt (maj@k, Fig. 3 bottom)         [SAMPLED=1]
 #   dynamics.csv, collapse.json from <run>/val_generations; train_metrics.csv from <run>/logs (Fig. 1, Fig. 4)
+#   dynamics_check.jsonl, merge_check.json   hf_final on the dynamics set (T=1, n=8) vs the last in-training
+#                               dynamics point; a mismatch stops before EVAL_DONE and pruning  [MERGE_CHECK=1]
 #   summary.json                every number above, also logged to the run's MLflow run (eval/* metrics)
 #   EVAL_DONE                   written once every output is complete
 #
@@ -93,8 +95,17 @@ print("[run_eval] outputs complete" if not bad else "[run_eval] INCOMPLETE:\n  "
 sys.exit(1 if bad else 0)
 EOF
 
+MERGE_OK=1
 if [ -n "$RUN_DIR" ]; then
     python "$NSR_CODE/eval/analyze.py" collect --run_dir "$RUN_DIR" --out_dir "$OUT" --label "$EXP"
+    # Merge check (DEVIATIONS 4.9): hf_final sampled on the dynamics set with the in-training validation settings
+    # must reproduce the last dynamics point. MERGE_CHECK=0 skips it (e.g. hf_final already pruned).
+    if [ "${MERGE_CHECK:-1}" = "1" ]; then
+        gen "$OUT/dynamics_check.jsonl" --data "$NSR_FINAL/dynamics.parquet" --prompt abstain --n "${VAL_N:-8}" \
+            --temperature 1.0 --keep_responses 0
+        python "$NSR_CODE/eval/check_merge.py" dynamics --samples "$OUT/dynamics_check.jsonl" \
+            --dynamics "$OUT/dynamics.csv" --out "$OUT/merge_check.json" || MERGE_OK=0
+    fi
     ID_FILE="$RUN_DIR/mlflow_run_id"
 else
     ID_FILE="$OUT/mlflow_run_id"   # the base model gets its own MLflow run
@@ -104,6 +115,11 @@ if [ "$MLFLOW_EVAL" = "1" ] && python -c "import mlflow" 2>/dev/null; then
     MLFLOW_ARGS=(--mlflow_run_id_file "$ID_FILE" --mlflow_run_name "$EXP")
 fi
 python "$NSR_CODE/eval/analyze.py" summary --eval_dir "$OUT" "${MLFLOW_ARGS[@]}"
+if [ "$MERGE_OK" != "1" ]; then
+    echo "ERROR: merge check failed ($OUT/merge_check.json): the evaluated hf_final is not the trained policy." \
+         "Not writing EVAL_DONE and not pruning; re-merge from the checkpoint and re-run with FORCE=1."
+    exit 1
+fi
 date > "$OUT/EVAL_DONE"
 echo "[run_eval] $EXP evaluated -> $OUT"
 

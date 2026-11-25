@@ -239,8 +239,20 @@ fi
 FINAL="$CKPT_DIR/global_step_${STEPS}/actor"
 if [ -d "$FINAL" ]; then
     if [ "$MERGE_FINAL" = "1" ] && [ ! -f "$EXP_DIR/hf_final/config.json" ]; then
-        echo "[train] merging $FINAL -> $EXP_DIR/hf_final" | tee -a "$LOG"
-        python -m verl.model_merger merge --backend fsdp --local_dir "$FINAL" --target_dir "$EXP_DIR/hf_final" 2>&1 | tee -a "$LOG"
+        # fp16 merge = exactly the weights vLLM sampled from during training (fp32 master -> fp16); the upstream
+        # bf16 default rounds away most lr-1e-6 updates (DEVIATIONS 4.9). fp32 runs keep fp32.
+        MERGE_DTYPE=float16; [ "$PRECISION" = "fp32" ] && MERGE_DTYPE=float32
+        echo "[train] merging $FINAL -> $EXP_DIR/hf_final (dtype $MERGE_DTYPE)" | tee -a "$LOG"
+        set +e
+        python -m verl.model_merger merge --backend fsdp --dtype "$MERGE_DTYPE" \
+            --local_dir "$FINAL" --target_dir "$EXP_DIR/hf_final" 2>&1 | tee -a "$LOG"
+        MRC=${PIPESTATUS[0]}
+        set -e
+        if [ "$MRC" -ne 0 ] || [ ! -f "$EXP_DIR/hf_final/config.json" ]; then
+            echo "ERROR: merge failed (exit $MRC); not marking $EXP_NAME DONE" | tee -a "$LOG"
+            rm -rf "$EXP_DIR/hf_final"
+            exit 1
+        fi
     fi
     date > "$EXP_DIR/DONE"
     echo "[train] $EXP_NAME finished. HF model: $EXP_DIR/hf_final" | tee -a "$LOG"

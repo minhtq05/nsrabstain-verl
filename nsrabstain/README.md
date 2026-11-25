@@ -15,6 +15,7 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `eval/instruction_check.py` | Instruction-following check on N raw TriviaQA-train questions (no pools/splits). Run with `slurm/probe_dev.sbatch`. |
 | `eval/audit.py` | Grader hand-audit: `sample` writes the CSV, `score` computes FN/FP rates. |
 | `eval/run_eval.sh` | Evaluation of one run (or `base`): greedy + sampled generations, `collect`, `summary` (→ MLflow), optional pruning. Called by `train.sh` after training. |
+| `eval/check_merge.py` | `dynamics`: does `hf_final` reproduce the last in-training dynamics point (run by `run_eval.sh`; a mismatch blocks `EVAL_DONE` and pruning). `weights`: merged dtype, non-finite values, share of the update a bf16 merge would erase. |
 | `eval/analyze.py` | `table` (main metrics, per bin, paired bootstrap, seeds), `dynamics` (key figure + collapse), `alpha` (H5), `trainlog`, `collect` (dynamics + train metrics into the eval dir), `summary` (per-run `summary.json`, pass@k, maj@k). |
 | `eval/report.py` | Paper figures and tables from the eval dirs (`make_figs.py`: Fig. 1–4; `make_tables.py`: Tables 1–2 + appendix, Markdown and LaTeX). |
 | `train/train.sh` | Training script derived from `03_verl_grpo_smoke.sh`. `METHOD=grpo\|nsr\|wreinforce`; set `DRY_RUN=1` to print the overrides. |
@@ -25,8 +26,9 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 1. Copy the changed verl files into the cluster clone `/data/quangminh/verl_test/verl` (whole files;
    `git -C verl status` lists them):
    `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`, `verl/trainer/config/algorithm.py`,
-   `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`, `verl/workers/actor/dp_actor.py`, and
-   `verl/utils/tracking.py` (MLflow).
+   `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`, `verl/workers/actor/dp_actor.py`,
+   `verl/workers/fsdp_workers.py` (fp16 loss-scaler checkpointing), `verl/model_merger/{base,fsdp}_model_merger.py`
+   (`--dtype float16` merge, DEVIATIONS 4.9) and `verl/utils/tracking.py` (MLflow).
    `dp_actor.py` already contains the autocast + fp16 changes, byte-identical to what
    `gaivi_scripts/patch_verl_autocast.py` + `patch_verl_fp16.py` produce on v0.5.0, so the patch scripts report
    "already applied" on it and are no longer needed.
@@ -46,8 +48,10 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
    a path under `/data/quangminh/conda_envs/verl050-py310/`.
    If that cannot resolve, train with `LOGGER='["console"]'`; the console log alone feeds every figure.
 
-Every job runs `check_verl_patched` first and stops if the port or the fp16 patch is missing.
+Every job runs `check_verl_patched` first and stops if the port, the fp16 patch, the loss-scaler checkpointing or the
+fp16 merger is missing.
 Outputs go to `/data/quangminh/nsrabstain/{data,runs,eval,checks}`. Override paths with `NSR_ROOT=...`.
+Temp files (`TMPDIR`, Ray's `RAY_TMPDIR`) go to a job-private `/tmp/<netid>_<job id>` on the node, removed when the job exits.
 
 ## Run order (proposal checklist)
 | Step | Command | Check |

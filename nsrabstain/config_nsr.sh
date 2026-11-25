@@ -48,14 +48,19 @@ num_gpus() { python -c 'import torch; print(torch.cuda.device_count())'; }
 
 # Abort unless the cluster's verl clone has the nsrabstain port (and the fp16 patch).
 check_verl_patched() {
-    python - <<'EOF' || { echo "ERROR: verl lacks the nsrabstain changes or the fp16 code -- copy the edited verl files (verl/trainer/..., verl/workers/actor/dp_actor.py) into \$VERL_DIR" >&2; return 1; }
+    python - <<'EOF' || { echo "ERROR: verl lacks the nsrabstain changes or the fp16 code -- copy the edited verl files (verl/trainer/..., verl/workers/actor/dp_actor.py, verl/workers/fsdp_workers.py, verl/model_merger/{base,fsdp}_model_merger.py) into \$VERL_DIR" >&2; return 1; }
 import inspect, sys
 from verl.trainer.ppo import core_algos
 from verl.workers.actor import dp_actor
+from verl.workers import fsdp_workers
+from verl.model_merger import base_model_merger, fsdp_model_merger
 ok = hasattr(core_algos, "compute_psr_nsr_outcome_advantage")
 fp16 = "_optimizer_step_fp16" in inspect.getsource(dp_actor)
-print(f"[check] nsrabstain port: {ok}  fp16 patch: {fp16}")
-sys.exit(0 if ok and fp16 else 1)
+scaler_ckpt = "_save_fp16_loss_scaler" in inspect.getsource(fsdp_workers)
+merger = "dtype" in base_model_merger.ModelMergerConfig.__dataclass_fields__ and \
+    ".bfloat16()" not in inspect.getsource(fsdp_model_merger)
+print(f"[check] nsrabstain port: {ok}  fp16 patch: {fp16}  loss-scaler ckpt: {scaler_ckpt}  fp16 merger: {merger}")
+sys.exit(0 if ok and fp16 and scaler_ckpt and merger else 1)
 EOF
 }
 
