@@ -23,16 +23,23 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
 
 ## Setup (once)
-1. Copy the changed verl files into the cluster clone `/data/quangminh/verl_test/verl` (whole files;
-   `git -C verl status` lists them):
-   `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`, `verl/trainer/config/algorithm.py`,
-   `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`, `verl/workers/actor/dp_actor.py`,
-   `verl/workers/fsdp_workers.py` (fp16 loss-scaler checkpointing), `verl/model_merger/{base,fsdp}_model_merger.py`
-   (`--dtype float16` merge, DEVIATIONS 4.9) and `verl/utils/tracking.py` (MLflow).
+1. Sync the local verl edits to the cluster clone `/data/quangminh/verl_test/verl` with rsync. Both clones are
+   verl v0.5.0, and the local `verl/` is not in this repo's git, so rsync sends the files that differ from v0.5.0
+   (the list comes from `git -C verl diff --name-only HEAD`). Run from the repo root on the Mac, after every verl edit:
+   ```bash
+   git -C verl diff --name-only HEAD | rsync -av --files-from=- verl/ quangminh@gaivi.cse.usf.edu:/data/quangminh/verl_test/verl/
+   ```
+   Add `-n` for a dry run. Files currently synced: `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`,
+   `verl/trainer/config/algorithm.py`, `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`,
+   `verl/workers/actor/dp_actor.py`, `verl/workers/fsdp_workers.py` (fp16 loss-scaler checkpointing),
+   `verl/model_merger/{base,fsdp}_model_merger.py` (`--dtype float16` merge, DEVIATIONS 4.9) and
+   `verl/utils/tracking.py` (MLflow).
    `dp_actor.py` already contains the autocast + fp16 changes, byte-identical to what
    `gaivi_scripts/patch_verl_autocast.py` + `patch_verl_fp16.py` produce on v0.5.0, so the patch scripts report
    "already applied" on it and are no longer needed.
-2. Code layout on GAIVI: `~/nsrabstain-verl/nsrabstain/` and `~/nsrabstain-verl/gaivi_scripts/` (side by side).
+2. The code is on GitHub (`minhtq05/nsrabstain-verl`), cloned on GAIVI at `~/nsrabstain-verl/`; update it with
+   `git -C ~/nsrabstain-verl pull`. Layout: `~/nsrabstain-verl/nsrabstain/` and `~/nsrabstain-verl/gaivi_scripts/`
+   (side by side). `gaivi_scripts/` is in `.gitignore`, so `git pull` does not update it.
    The jobs default to `NSR_CODE=~/nsrabstain-verl/nsrabstain` and find `gaivi_scripts/` next to it; override with
    `NSR_CODE=...` / `GAIVI_SCRIPTS=...` if you move them.
 
@@ -81,7 +88,7 @@ one run per experiment name; resumed jobs continue the same run (`<run>/mlflow_r
 `eval/<set>/<bin>/{A,H,Ab,T,CGA}`, `eval/<set>/format/*`, `eval/<set>/forced_pass_at_<k>`, `eval/<set>/abstain_maj_at_<k>/*` and
 `dynamics/*`, plus `summary.json` as an artifact. Browse it on the Mac:
 ```bash
-rsync -a gaivi:/data/quangminh/nsrabstain/mlflow/ ./mlflow/
+rsync -a quangminh@gaivi.cse.usf.edu:/data/quangminh/nsrabstain/mlflow/ ./mlflow/
 mlflow ui --backend-store-uri sqlite:///$PWD/mlflow/mlflow.db       # http://127.0.0.1:5000
 ```
 (Artifacts are listed with their GAIVI paths; the metrics need only the `.db` file.) Disable with `LOGGER='["console"]'`.
@@ -90,7 +97,7 @@ mlflow ui --backend-store-uri sqlite:///$PWD/mlflow/mlflow.db       # http://127
 Each `eval/<exp>/` directory is self-contained (it already holds the dynamics and training curves), so it survives
 checkpoint pruning and is all the report needs:
 ```bash
-rsync -a --exclude '*.shard*' gaivi:/data/quangminh/nsrabstain/eval/ ./eval_out/
+rsync -a --exclude '*.shard*' quangminh@gaivi.cse.usf.edu:/data/quangminh/nsrabstain/eval/ ./eval_out/
 python eval/report.py --eval_root ./eval_out --out_dir ./report \
     --base base --grpo grpo_s1 --nsr nsr_s1 --wreinforce wreinforce_a0.1_s1 \
     --alpha 0.05=wreinforce_a0.05_s1 --alpha 0.25=wreinforce_a0.25_s1 \
