@@ -60,6 +60,22 @@ class Data:
     def trained_methods(self):
         return [m for m in self.methods if m != "Base"]
 
+    def sweep_methods(self):
+        """Trained methods for the figures, with W-REINFORCE-Abstain replaced by one ("alpha", a) entry per alpha
+        of the sweep (sorted). Without --alpha this is trained_methods()."""
+        out, sweep = [], [("alpha", a) for a in sorted(self.alpha)]
+        for m in self.trained_methods():
+            if m == "W-REINFORCE-Abstain" and sweep:
+                out += sweep
+                sweep = []
+            else:
+                out.append(m)
+        return out + sweep    # sweep given without --wreinforce: append it at the end
+
+    def fig_methods(self):
+        """Base (if given) followed by sweep_methods()."""
+        return (["Base"] if "Base" in self.methods else []) + self.sweep_methods()
+
     def run_names(self, m):
         return self.alpha[m[1]] if isinstance(m, tuple) else self.runs.get(m, [])
 

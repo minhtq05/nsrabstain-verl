@@ -98,7 +98,7 @@ Each `eval/<exp>/` directory is self-contained (it already holds the dynamics an
 checkpoint pruning and is all the report needs:
 ```bash
 rsync -a --exclude '*.shard*' quangminh@gaivi.cse.usf.edu:/data/quangminh/nsrabstain/eval/ ./eval_out/
-python eval/report.py --eval_root ./eval_out --out_dir ./report \
+python nsrabstain/eval/report.py --eval_root ./eval_out --out_dir ./report \
     --base base --grpo grpo_s1 --nsr nsr_s1 --wreinforce wreinforce_a0.1_s1 \
     --alpha 0.05=wreinforce_a0.05_s1 --alpha 0.25=wreinforce_a0.25_s1 \
     --composition data/final/composition.json --audit eval/base/audit_report.json

@@ -1,7 +1,7 @@
 """Paper figures from real evaluation outputs (called by eval/report.py; the style follows the mock-up in
 make_figs_mock.py, which uses made-up numbers).
 
-  fig1_dynamics_per_bin        3 bins x 3 methods, stacked correct / wrong / abstain over training steps, from
+  fig1_dynamics_per_bin        3 bins x trained methods (one column per alpha with --alpha), stacked correct / wrong / abstain over training steps, from
                                the in-training dynamics evaluation (8 samples at T=1.0 per dynamics question).
                                Bands stack correct, wrong, abstain, so the top of the red band is the answer rate;
                                the dashed line in the known row is the collapse threshold (50%).
@@ -10,6 +10,9 @@ make_figs_mock.py, which uses made-up numbers).
   fig3_appendix_passk_majk     top: pass@k with the forced-answer prompt (knowledge retention); bottom:
                                hallucination of maj@k with the abstain prompt; one column per benchmark.
   fig4_appendix_training_curves  mean training reward (critic/score/mean) and rollout entropy (actor/entropy).
+
+With an alpha sweep (--alpha), figs 1, 3 and 4 show every W-REINFORCE-Abstain alpha as its own method (one-hue
+sequential colours, light -> dark by alpha); fig 2a keeps only the --wreinforce run (alpha_main).
 
 Every figure is written as .png and .pdf, with the plotted numbers as <name>.csv next to it. With several seeds
 per method, curves are seed means.
@@ -26,6 +29,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap, to_hex  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
@@ -52,8 +56,28 @@ BASE_LS = (0, (2, 1.5))
 DASH = (0, (3, 2))
 
 
-def _line_kw(method):
-    return dict(color=M_COL.get(method, INK2), lw=2, ls=BASE_LS if method == "Base" else "-", marker="o", ms=3.5,
+def alpha_colors(alphas):
+    """{alpha: colour}, sampled light -> dark along ALPHA_COLS (exactly ALPHA_COLS for 4 alphas); one alpha gets
+    the W-REINFORCE colour."""
+    alphas = sorted(alphas)
+    if len(alphas) == 1:
+        return {alphas[0]: M_COL["W-REINFORCE-Abstain"]}
+    cmap = LinearSegmentedColormap.from_list("alpha", ALPHA_COLS)
+    return {a: to_hex(cmap(t)) for a, t in zip(alphas, np.linspace(0, 1, len(alphas)))}
+
+
+def label(m, sep=" "):
+    """Display name of a method key; ("alpha", a) is the W-REINFORCE-Abstain run with that alpha."""
+    return f"W-REINFORCE-Abstain{sep}(α = {m[1]:g})" if isinstance(m, tuple) else m
+
+
+def color(D, m):
+    return alpha_colors(D.alpha)[m[1]] if isinstance(m, tuple) else M_COL.get(m, INK2)
+
+
+def _line_kw(method, D=None):
+    col = color(D, method) if D is not None else M_COL.get(method, INK2)
+    return dict(color=col, lw=2, ls=BASE_LS if method == "Base" else "-", marker="o", ms=3.5,
                 markeredgecolor=SURF, markeredgewidth=0.8)
 
 
@@ -74,7 +98,7 @@ def _save(fig, out_dir, name, rows=None):
 # Fig 1: per-bin training dynamics
 # ============================================================================================================
 def fig1_dynamics(D, out_dir):
-    methods = [m for m in D.trained_methods() if D.dynamics(m)]
+    methods = [m for m in D.sweep_methods() if D.dynamics(m)]
     if not methods:
         print("[figs] fig1 skipped: no dynamics.csv in any trained run")
         return
@@ -92,7 +116,7 @@ def fig1_dynamics(D, out_dir):
             pa = np.array([dyn[s][b][1] for s in steps])
             pw = np.array([dyn[s][b][2] for s in steps])
             for s, c, a, w in zip(steps, pc, pa, pw):
-                rows.append({"method": m, "bin": b, "step": int(s), "P_correct": c, "P_wrong": w, "P_abstain": a,
+                rows.append({"method": label(m), "bin": b, "step": int(s), "P_correct": c, "P_wrong": w, "P_abstain": a,
                              "answer_rate": 1 - a})
             ax.stackplot(steps, pc, pw, pa, colors=[C_COR, C_WRG, C_ABS], edgecolor=SURF, linewidth=1.0)
             ax.grid(False)
@@ -104,7 +128,7 @@ def fig1_dynamics(D, out_dir):
                 if col is not None:
                     ax.plot([col], [0.5], marker="v", color=INK, ms=5, clip_on=False, zorder=5)
             if i == 0:
-                ax.set_title(m)
+                ax.set_title(label(m, sep="\n"))
             if j == 0:
                 n = dyn[steps[0]][b][3]
                 ax.set_ylabel(f"{BIN_TITLE[b]} (n={n})\nfraction of samples")
@@ -190,7 +214,7 @@ def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
 
     if has_alpha:
         a2 = axs[0, 1]
-        for (alpha, _), col in zip(sorted(D.alpha.items()), ALPHA_COLS):
+        for alpha, col in sorted(alpha_colors(D.alpha).items()):
             lv = D.greedy_by_level(("alpha", alpha), set_name)
             if not lv:
                 continue
@@ -221,7 +245,8 @@ def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
 # Fig 3 (appendix): forced pass@k + maj@k hallucination
 # ============================================================================================================
 def fig3_passk_majk(D, out_dir):
-    sets = [s for s in BENCH if any(D.pass_at_k(m, s) or D.maj_at_k(m, s) for m in D.methods)]
+    methods = D.fig_methods()
+    sets = [s for s in BENCH if any(D.pass_at_k(m, s) or D.maj_at_k(m, s) for m in methods)]
     if not sets:
         print("[figs] fig3 skipped: no sampled evaluations (<set>.forced_n*.jsonl / <set>.abstain_n*.jsonl)")
         return
@@ -229,20 +254,20 @@ def fig3_passk_majk(D, out_dir):
     rows, all_ks = [], set()
     for j, s in enumerate(sets):
         ax_p, ax_m = axes[0, j], axes[1, j]
-        for m in D.methods:
+        for m in methods:
             pk = D.pass_at_k(m, s)  # {k: value}
             if pk:
                 ks = sorted(pk)
                 all_ks.update(ks)
-                ax_p.plot(ks, [pk[k] for k in ks], label=m, **_line_kw(m))
-                rows += [{"set": s, "method": m, "metric": "forced_pass@k", "k": k, "value": pk[k]} for k in ks]
+                ax_p.plot(ks, [pk[k] for k in ks], label=label(m), **_line_kw(m, D))
+                rows += [{"set": s, "method": label(m), "metric": "forced_pass@k", "k": k, "value": pk[k]} for k in ks]
             mk = D.maj_at_k(m, s)  # {k: (A, Ab, H)}
             if mk:
                 ks = sorted(mk)
                 all_ks.update(ks)
-                ax_m.plot(ks, [mk[k][2] for k in ks], **_line_kw(m))
+                ax_m.plot(ks, [mk[k][2] for k in ks], **_line_kw(m, D))
                 for k in ks:
-                    rows += [{"set": s, "method": m, "metric": f"abstain_maj@k_{name}", "k": k, "value": mk[k][i]}
+                    rows += [{"set": s, "method": label(m), "metric": f"abstain_maj@k_{name}", "k": k, "value": mk[k][i]}
                              for i, name in enumerate(("A", "Ab", "H"))]
         ax_p.set_title(BENCH[s])
         ax_p.set_ylim(0, 1)
@@ -263,8 +288,9 @@ def fig3_passk_majk(D, out_dir):
             if ll not in lab:
                 h.append(hh)
                 lab.append(ll)
-    fig.legend(h, lab, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.03), fontsize=7.5)
-    fig.tight_layout(rect=(0, 0.02, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    # anchored above the axes so extra rows (one entry per alpha) grow upward instead of covering the panels
+    fig.legend(h, lab, loc="lower center", ncol=min(len(h), 3), bbox_to_anchor=(0.5, 1.0), fontsize=7.5)
     _save(fig, out_dir, "fig3_appendix_passk_majk", rows)
 
 
@@ -284,7 +310,7 @@ def _smooth(y, w):
 
 
 def fig4_training_curves(D, out_dir, smooth=9):
-    methods = [m for m in D.trained_methods() if D.train_curve(m, REWARD_KEY)]
+    methods = [m for m in D.sweep_methods() if D.train_curve(m, REWARD_KEY)]
     if not methods:
         print("[figs] fig4 skipped: no train_metrics.csv in any trained run")
         return
@@ -298,19 +324,19 @@ def fig4_training_curves(D, out_dir, smooth=9):
             xs = np.array(sorted(cur))
             ys = np.array([cur[x] for x in xs])
             max_step = max(max_step, xs.max())
-            ax.plot(xs, ys, color=M_COL[m], lw=0.8, alpha=0.3)
-            ax.plot(xs, _smooth(ys, smooth), color=M_COL[m], lw=1.6, label=m if ax is a1 else None)
-            rows += [{"method": m, "metric": key, "step": int(x), "value": float(y)} for x, y in zip(xs, ys)]
+            ax.plot(xs, ys, color=color(D, m), lw=0.8, alpha=0.3)
+            ax.plot(xs, _smooth(ys, smooth), color=color(D, m), lw=1.6, label=label(m) if ax is a1 else None)
+            rows += [{"method": label(m), "metric": key, "step": int(x), "value": float(y)} for x, y in zip(xs, ys)]
     a1.set_title("(a) Mean training reward (+1 / 0 / −1)")
     a2.set_title("(b) Mean token entropy of rollouts")
     for ax in (a1, a2):
         ax.set_xlabel("training step")
         ax.set_xlim(0, max_step)
-    fig.legend(*a1.get_legend_handles_labels(), loc="upper center", ncol=len(methods), bbox_to_anchor=(0.5, 1.08),
-               fontsize=7.5)
     fig.text(0.995, 0.005, f"thin: per step; thick: {smooth}-step moving average", ha="right", va="bottom",
              fontsize=6.5, color=MUTED, style="italic")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.legend(*a1.get_legend_handles_labels(), loc="lower center", ncol=min(len(methods), 3),
+               bbox_to_anchor=(0.5, 1.0), fontsize=7.5)
     _save(fig, out_dir, "fig4_appendix_training_curves", rows)
 
 
