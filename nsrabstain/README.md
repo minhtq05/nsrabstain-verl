@@ -120,12 +120,13 @@ python nsrabstain/eval/report.py --eval_root ./eval_out --out_dir ./report \
 | `fig2_answer_rate_vs_phat` | Figure 2: greedy in-domain answer rate at the 17 p̂ levels; (a) base + 3 methods with predicted thresholds, (b) α sweep (only with `--alpha`) |
 | `fig3_appendix_passk_majk` | Appendix: forced-prompt pass@k (top), hallucination of abstain-prompt maj@k (bottom), one column per benchmark |
 | `fig4_appendix_training_curves` | Appendix: mean training reward and rollout entropy |
+| `fig5_rollout_outcomes` | Every step: training rollouts correct / wrong / abstain (stacked), and the share truncated at 64 tokens / without a box; shows the collapse cascade that Fig. 1 (every 25 steps) draws as one segment |
 | `tables/table1_main` | Table 1: A / H / Ab / T / A÷(A+H) on 3 benchmarks, * = significant vs GRPO, † = W-REINFORCE-Abstain significant vs NSR-Abstain, collapse step |
 | `tables/table2_per_bin` | Table 2: in-domain A / H / Ab per bin (same marks) |
 | `tables/tableA*` | Appendix: OOD per bin, format failures, pass@k / maj@k, penalized scores, collapse, data composition, grader audit, α crossings, NSR-Abstain vs W-REINFORCE-Abstain (A9, SQ3) |
 | `report.md`, `tables/bootstrap.csv`, `fig*.csv`, `crossings.json` | Everything on one page; every bootstrap CI; the plotted numbers |
 
-Figures come as `.png` and `.pdf`; tables as `.tex` (booktabs + graphicx) and `.md`. Several seeds: `--grpo grpo_s1,grpo_s2,grpo_s3`
+`report.py` prints warnings (also at the top of `report.md`) for trained runs without a passing `merge_check.json` and for runs evaluated on other test questions than the first trained run. Figures come as `.png` and `.pdf`; tables as `.tex` (booktabs + graphicx) and `.md`. Several seeds: `--grpo grpo_s1,grpo_s2,grpo_s3`
 (seed means in figures, mean ± sd in tables). Missing inputs only drop the figure/table that needs them.
 
 The older per-command analyses still work:

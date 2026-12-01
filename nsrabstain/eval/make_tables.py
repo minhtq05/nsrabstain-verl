@@ -343,7 +343,8 @@ def table_alpha(crossings):
               f"Crossings ordered by α (decreasing): {'yes' if ordered else 'no'}.", ["α"], [],
               ("predicted 1/(1+α)", "observed crossing"))
     for a, obs in items:
-        t.add([f"{a:g}"], [f"{1 / (1 + a):.3f}", "none" if math.isnan(obs) else f"{obs:.3f}"])
+        from make_figs import crossing_text
+        t.add([f"{a:g}"], [f"{1 / (1 + a):.3f}", crossing_text(obs, nd=3)])
     return t
 
 

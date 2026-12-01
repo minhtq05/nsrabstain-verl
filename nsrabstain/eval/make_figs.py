@@ -10,6 +10,9 @@ make_figs_mock.py, which uses made-up numbers).
   fig3_appendix_passk_majk     top: pass@k with the forced-answer prompt (knowledge retention); bottom:
                                hallucination of maj@k with the abstain prompt; one column per benchmark.
   fig4_appendix_training_curves  mean training reward (critic/score/mean) and rollout entropy (actor/entropy).
+  fig5_rollout_outcomes        every step: share of training rollouts correct / wrong / abstain (stacked), and the
+                               share truncated at the token limit / without a boxed answer. Shows the collapse
+                               cascade that fig 1 (one point per 25 steps) draws as a single segment.
 
 With an alpha sweep (--alpha), figs 1, 3 and 4 show every W-REINFORCE-Abstain alpha as its own method (one-hue
 sequential colours, light -> dark by alpha); fig 2a keeps only the --wreinforce run (alpha_main).
@@ -166,6 +169,16 @@ def crossing(xs, ys, level=0.5):
     return _crossing(list(xs), list(ys), level)
 
 
+def crossing_text(v, nd=2):
+    """Display a crossing: nan = the answer rate never reaches 50% (e.g. a collapsed model); a value at the lowest
+    level (0) = it is already >= 50% at p-hat = 0, so there is no threshold inside [0, 1]."""
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return "never ≥ 50%"
+    if v <= 0:
+        return "always ≥ 50%"
+    return f"{v:.{nd}f}"
+
+
 def answer_rate_crossings(D, set_name="test_triviaqa"):
     """{method or "alpha=<a>": base p-hat where the greedy answer rate first rises through 50%} (H5)."""
     out = {}
@@ -223,7 +236,7 @@ def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
             t = 1 / (1 + alpha)
             obs = crossing(xs, ys)
             crossings[f"alpha={alpha}"] = obs
-            obs_txt = "none" if np.isnan(obs) else f"{obs:.2f}"
+            obs_txt = crossing_text(obs)
             a2.plot(xs, ys, color=col, lw=2, marker="o", ms=3.5, markeredgecolor=SURF, markeredgewidth=0.8,
                     label=fr"$\alpha$ = {alpha:g}  (pred. {t:.2f}, obs. {obs_txt})")
             a2.axvline(t, color=col, lw=1, ls=DASH)
@@ -340,9 +353,76 @@ def fig4_training_curves(D, out_dir, smooth=9):
     _save(fig, out_dir, "fig4_appendix_training_curves", rows)
 
 
+# ============================================================================================================
+# Fig 5: per-step outcomes of the training rollouts (the collapse cascade at full resolution)
+# ============================================================================================================
+ROLLOUT_KEYS = (("critic/rewards/correct", "correct", C_COR), ("critic/rewards/wrong", "wrong", C_WRG),
+                ("critic/rewards/abstain", "abstain", C_ABS))
+TRUNC_KEY, NOBOX_KEY = "response_length/clip_ratio", "critic/rewards/no_box"
+
+
+def fig5_rollout_outcomes(D, out_dir):
+    """Top: share of the step's training rollouts (TRAIN_BS x ROLLOUT_N, all bins) that are correct / wrong /
+    abstain, every step. Fig 1 samples the dynamics set only every 25 steps, so it draws a collapse as one straight
+    segment; this shows its onset and speed. Bottom: share of rollouts cut off at the token limit and share without
+    a single closed box (graded wrong, so a subset of the red band)."""
+    methods = [m for m in D.sweep_methods() if all(D.train_curve(m, k) for k, _, _ in ROLLOUT_KEYS)]
+    if not methods:
+        print("[figs] fig5 skipped: no critic/rewards/{correct,wrong,abstain} in any train_metrics.csv")
+        return
+    fig, axes = plt.subplots(2, len(methods), figsize=(2.3 * len(methods), 3.9), sharex=True, squeeze=False,
+                             gridspec_kw={"height_ratios": (2, 1)})
+    rows, max_step = [], 0
+    for j, m in enumerate(methods):
+        cur = {k: D.train_curve(m, k) for k, _, _ in ROLLOUT_KEYS}
+        steps = sorted(set.intersection(*(set(c) for c in cur.values())))
+        max_step = max(max_step, steps[-1])
+        ys = [np.array([cur[k][s] for s in steps]) for k, _, _ in ROLLOUT_KEYS]
+        ax = axes[0, j]
+        ax.stackplot(steps, *ys, colors=[c for _, _, c in ROLLOUT_KEYS], linewidth=0)
+        ax.grid(False)
+        ax.set_ylim(0, 1)
+        ax.set_yticks([0, 0.5, 1])
+        ax.set_title(label(m, sep="\n"))
+        col = D.collapse_step(m)
+        if col is not None:   # first dynamics point with known-bin answer rate < 50% (Fig 1's marker)
+            ax.plot([col], [1.0], marker="v", color=INK, ms=5, clip_on=False, zorder=5)
+        for s, c, w, a in zip(steps, *ys):
+            rows.append({"method": label(m), "step": int(s), "P_correct": float(c), "P_wrong": float(w),
+                         "P_abstain": float(a)})
+        ax = axes[1, j]
+        for key, name, c, ls in ((TRUNC_KEY, "truncated", INK2, "-"), (NOBOX_KEY, "no box", C_WRG, DASH)):
+            cv = D.train_curve(m, key)
+            if cv:
+                xs = sorted(cv)
+                ax.plot(xs, [cv[x] for x in xs], color=c, lw=1.2, ls=ls, label=name)
+                for x in xs:
+                    rows.append({"method": label(m), "step": int(x), f"P_{name.replace(' ', '_')}": cv[x]})
+        ax.set_ylim(0, 1.02)
+        ax.set_yticks([0, 0.5, 1])
+        ax.set_xlabel("training step")
+        if j == 0:
+            axes[0, j].set_ylabel("training rollouts\n(fraction)")
+            ax.set_ylabel("format\n(fraction)")
+    for ax in axes.flat:
+        ax.set_xlim(0, max_step)
+    handles = [Patch(color=c, label=n) for _, n, c in ROLLOUT_KEYS]
+    handles += [Line2D([], [], color=INK2, lw=1.2, label="truncated at max length"),
+                Line2D([], [], color=C_WRG, lw=1.2, ls=DASH, label="no boxed answer")]
+    if any(D.collapse_step(m) is not None for m in methods):
+        handles.append(Line2D([], [], marker="v", color=INK, ls="", ms=5, label="collapse (Fig. 1)"))
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.legend(handles=handles, loc="lower center", ncol=min(len(handles), 3), bbox_to_anchor=(0.5, 1.0),
+               fontsize=7.5)
+    # rows mix outcome and format records; write them with a common header
+    keys = ["method", "step", "P_correct", "P_wrong", "P_abstain", "P_truncated", "P_no_box"]
+    _save(fig, out_dir, "fig5_rollout_outcomes", [{k: r.get(k, "") for k in keys} for r in rows])
+
+
 def make_all(D, out_dir):
     fig1_dynamics(D, out_dir)
     crossings = fig2_answer_rate(D, out_dir)
     fig3_passk_majk(D, out_dir)
     fig4_training_curves(D, out_dir)
+    fig5_rollout_outcomes(D, out_dir)
     return crossings

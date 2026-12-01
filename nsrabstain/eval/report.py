@@ -88,6 +88,40 @@ class Data:
             out.append(d)
         return out
 
+    # ---- sanity checks of the offline evaluation
+    def merge_problems(self):
+        """[(method label, run dir, reason)] for trained runs whose offline eval is not verified to be the trained
+        policy: merge_check.json (eval/check_merge.py dynamics, written by run_eval.sh) missing or failed."""
+        out = []
+        for m in self.sweep_methods():
+            for d in self.dirs(m):
+                p = os.path.join(d, "merge_check.json")
+                if not os.path.exists(p):
+                    out.append((m, d, "merge_check.json missing"))
+                elif not json.load(open(p)).get("ok"):
+                    out.append((m, d, "merge check FAILED"))
+        return out
+
+    def question_set_problems(self, s="test_triviaqa"):
+        """[(method label, run dir, n shared, n)] for runs whose greedy <s>.jsonl covers other questions than the
+        first trained run's (e.g. a base eval made on an older split); bins / p-hat must also agree on shared
+        questions. Each run directory is checked once."""
+        ref, out, seen = None, [], set()
+        for m in self.sweep_methods() + [m for m in self.methods if m not in self.sweep_methods()]:  # base last
+            for d in self.dirs(m):
+                recs = self._greedy(d, s)
+                if not recs or os.path.realpath(d) in seen:
+                    continue
+                seen.add(os.path.realpath(d))
+                key = {q: (r["bin"], round(r["p_hat"], 4)) for q, r in recs.items()}
+                if ref is None:
+                    ref = key
+                    continue
+                same = sum(1 for q, v in key.items() if ref.get(q) == v)
+                if same != len(key) or len(key) != len(ref):
+                    out.append((m, d, same, len(key)))
+        return out
+
     # ---- greedy evaluation
     @lru_cache(maxsize=None)
     def _greedy(self, d, s):
@@ -262,6 +296,18 @@ def main():
     import make_figs
     import make_tables
 
+    # Offline-eval outputs (Fig 2, Fig 3, every table) are only meaningful when hf_final is the trained policy and
+    # every run was evaluated on the same questions. Fig 1, 4 and 5 come from training and are not affected.
+    warnings = []
+    for m, d, why in D.merge_problems():
+        warnings.append(f"{make_figs.label(m)} ({d}): {why}. Its offline eval may not be the trained policy "
+                        "(DEVIATIONS 4.9); Fig 2, Fig 3 and the tables are unreliable for this run.")
+    for m, d, same, n in D.question_set_problems():
+        warnings.append(f"{make_figs.label(m)} ({d}): only {same} of its {n} test_triviaqa questions match the first "
+                        "run's (qid, bin, p̂); re-evaluate it on the current split before comparing.")
+    for w in warnings:
+        print(f"[report] WARNING: {w}")
+
     crossings = make_figs.answer_rate_crossings(D)
     if args.only != "tables":
         make_figs.make_all(D, args.out_dir)
@@ -276,7 +322,10 @@ def main():
              "Runs: " + "; ".join(f"{m} = {', '.join(r)}" for m, r in runs.items())
              + ("; α sweep: " + ", ".join(f"{a:g} = {','.join(r)}" for a, r in sorted(alpha.items())) if alpha else ""),
              ""]
+    if warnings:
+        lines += ["> **Warnings**", ">"] + [f"> - {w}" for w in warnings] + [""]
     for name, title in (("fig1_dynamics_per_bin", "Figure 1. Per-bin training dynamics"),
+                        ("fig5_rollout_outcomes", "Figure 5. Training-rollout outcomes per step"),
                         ("fig2_answer_rate_vs_phat", "Figure 2. Answer rate vs base p̂"),
                         ("fig3_appendix_passk_majk", "Appendix. Forced pass@k and maj@k hallucination"),
                         ("fig4_appendix_training_curves", "Appendix. Training reward and entropy")):
@@ -284,7 +333,7 @@ def main():
             lines += [f"## {title}", "", f"![{title}]({name}.png)", ""]
     if crossings:
         lines += ["50% answer-rate crossings (base p̂): "
-                  + ", ".join(f"{k}: {'none' if np.isnan(v) else f'{v:.3f}'}" for k, v in crossings.items()), ""]
+                  + ", ".join(f"{k}: {make_figs.crossing_text(v, nd=3)}" for k, v in crossings.items()), ""]
     if md_tables:
         lines += ["## Tables", ""] + [t + "\n" for t in md_tables]
     with open(os.path.join(args.out_dir, "report.md"), "w") as f:
