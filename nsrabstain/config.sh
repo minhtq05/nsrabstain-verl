@@ -11,7 +11,11 @@ export CONDA_ENV_PREFIX="${CONDA_ENV_PREFIX:-${BASE_DIR}/conda_envs/verl050-py31
 export CONDA_SH="${CONDA_SH:-/apps/anaconda3/etc/profile.d/conda.sh}"
 
 export VERL_TAG="${VERL_TAG:-v0.5.0}"
-export VERL_DIR="${VERL_DIR:-${PROJECT_DIR}/verl}"
+# The verl v0.5.0 clone that is pip-installed in editable mode (`python -m pip show verl` -> "Editable project
+# location"): the verl/ folder next to nsrabstain/ in the repo clone, i.e. ~/nsrabstain-verl/verl on GAIVI. It is not
+# tracked by git; the edited files reach it by rsync (README, Setup step 1). check_verl_patched (config_nsr.sh) stops a
+# job when Python imports verl from anywhere else.
+export VERL_DIR="${VERL_DIR:-$(dirname "${NSR_CODE:-$HOME/nsrabstain-verl/nsrabstain}")/verl}"
 
 export MODEL_ID="${MODEL_ID:-Qwen/Qwen2.5-1.5B-Instruct}"
 export MODEL_DIR="${MODEL_DIR:-${BASE_DIR}/models/Qwen2.5-1.5B-Instruct}"

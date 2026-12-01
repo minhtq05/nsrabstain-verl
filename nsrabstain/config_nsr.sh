@@ -46,10 +46,21 @@ setup_job_tmp() {
 
 num_gpus() { python -c 'import torch; print(torch.cuda.device_count())'; }
 
-# Abort unless the cluster's verl clone has the nsrabstain port (and the fp16 patch).
+# Abort unless Python imports verl from $VERL_DIR and that clone has the nsrabstain port, the fp16 patch, the
+# loss-scaler checkpointing and the fp16 merger. Needs the conda env active (activate_env).
 check_verl_patched() {
-    python - <<'EOF' || { echo "ERROR: verl lacks the nsrabstain changes or the fp16 code -- copy the edited verl files (verl/trainer/..., verl/workers/actor/dp_actor.py, verl/workers/fsdp_workers.py, verl/model_merger/{base,fsdp}_model_merger.py) into \$VERL_DIR" >&2; return 1; }
-import inspect, sys
+    python - <<'EOF' || { echo "ERROR: verl check failed (see above). Activate the env (activate_env) and rsync the edited verl files into $VERL_DIR (README, Setup step 1)" >&2; return 1; }
+import inspect, os, sys
+try:
+    import verl
+except ImportError as e:
+    sys.exit(f"[check] cannot import verl with {sys.executable}: {e}")
+imported = os.path.realpath(os.path.dirname(os.path.dirname(verl.__file__)))
+expected = os.path.realpath(os.environ["VERL_DIR"])
+print(f"[check] verl imported from {imported}")
+if imported != expected:
+    sys.exit(f"[check] expected VERL_DIR={expected}: the edited files would not be used "
+             "(fix the editable install with `python -m pip install --no-deps -e $VERL_DIR`, or set VERL_DIR)")
 from verl.trainer.ppo import core_algos
 from verl.workers.actor import dp_actor
 from verl.workers import fsdp_workers

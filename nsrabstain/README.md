@@ -23,13 +23,24 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
 
 ## Setup (once)
-1. Sync the local verl edits to the cluster clone `/data/quangminh/verl_test/verl` with rsync. Both clones are
-   verl v0.5.0, and the local `verl/` is not in this repo's git, so rsync sends the files that differ from v0.5.0
-   (the list comes from `git -C verl diff --name-only HEAD`). Run from the repo root on the Mac, after every verl edit:
+1. Sync the local verl edits to the cluster clone `~/nsrabstain-verl/verl` (= `/home/q/quangminh/nsrabstain-verl/verl`)
+   with rsync. That folder is the one installed in editable mode in the conda env (`python -m pip show verl` →
+   "Editable project location"), so it is the verl the jobs import; `VERL_DIR` in `config.sh` defaults to it. The old
+   clone `/data/quangminh/verl_test/verl` from `gaivi_scripts/` is not imported, so files synced there are ignored.
+   Both clones are verl v0.5.0, and `verl/` is not in this repo's git (`git pull` never updates it), so rsync sends the
+   files that differ from v0.5.0 (the list comes from `git -C verl diff --name-only HEAD`). Run from the repo root on
+   the Mac, after every verl edit:
    ```bash
-   git -C verl diff --name-only HEAD | rsync -av --files-from=- verl/ quangminh@gaivi.cse.usf.edu:/data/quangminh/verl_test/verl/
+   git -C verl diff --name-only HEAD | rsync -avc --files-from=- verl/ quangminh@gaivi.cse.usf.edu:/home/q/quangminh/nsrabstain-verl/verl/
    ```
-   Add `-n` for a dry run. Files currently synced: `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`,
+   Add `-n` for a dry run (it lists the files whose content differs on GAIVI). Then check on GAIVI that the jobs
+   will see them:
+   ```bash
+   source ~/nsrabstain-verl/nsrabstain/config_nsr.sh && activate_env && check_verl_patched
+   # [check] verl imported from /home/q/quangminh/nsrabstain-verl/verl
+   # [check] nsrabstain port: True  fp16 patch: True  loss-scaler ckpt: True  fp16 merger: True
+   ```
+   Files currently synced: `verl/trainer/ppo/{core_algos,ray_trainer,metric_utils}.py`,
    `verl/trainer/config/algorithm.py`, `verl/trainer/config/{ppo_trainer,_generated_ppo_trainer}.yaml`,
    `verl/workers/actor/dp_actor.py`, `verl/workers/fsdp_workers.py` (fp16 loss-scaler checkpointing),
    `verl/model_merger/{base,fsdp}_model_merger.py` (`--dtype float16` merge, DEVIATIONS 4.9) and
