@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{known (n=178)} & \multicolumn{3}{c}{partial (n=826)} & \multicolumn{3}{c}{unknown (n=996)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & A & H & Ab & A & H & Ab & A & H & Ab \\
+\midrule
+Base & 93.3 & 4.5 & 2.2$^{*}$ & 50.7$^{*}$ & 47.0$^{*}$ & 2.3$^{*}$ & 1.2$^{*}$ & 95.9$^{*}$ & 2.9$^{*}$ \\
+GRPO & 96.6 & 3.4 & 0.0 & 55.2 & 25.5 & 19.2 & 2.4 & 35.8 & 61.7 \\
+NSR-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ \\
+W-REINFORCE-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{TriviaQA, per knowledge bin of the base model (greedy, abstain prompt; percent). $^{*}$ = paired-bootstrap 95\% CI of the difference from GRPO excludes 0. $^{\dagger}$ = the same for W-REINFORCE-Abstain vs NSR-Abstain.}
+\label{tab:table2_per_bin}
+\end{table*}

@@ -1,0 +1,2001 @@
+method,metric,step,value
+GRPO,critic/score/mean,1,-0.0234375
+GRPO,critic/score/mean,2,0.046875
+GRPO,critic/score/mean,3,0.0361328125
+GRPO,critic/score/mean,4,0.1181640625
+GRPO,critic/score/mean,5,0.29296875
+GRPO,critic/score/mean,6,0.1982421875
+GRPO,critic/score/mean,7,0.1171875
+GRPO,critic/score/mean,8,0.1455078125
+GRPO,critic/score/mean,9,0.26171875
+GRPO,critic/score/mean,10,0.216796875
+GRPO,critic/score/mean,11,0.16796875
+GRPO,critic/score/mean,12,0.2890625
+GRPO,critic/score/mean,13,0.3037109375
+GRPO,critic/score/mean,14,0.3076171875
+GRPO,critic/score/mean,15,0.333984375
+GRPO,critic/score/mean,16,0.228515625
+GRPO,critic/score/mean,17,0.220703125
+GRPO,critic/score/mean,18,0.236328125
+GRPO,critic/score/mean,19,0.2998046875
+GRPO,critic/score/mean,20,0.3603515625
+GRPO,critic/score/mean,21,0.25
+GRPO,critic/score/mean,22,0.291015625
+GRPO,critic/score/mean,23,0.31640625
+GRPO,critic/score/mean,24,0.2509765625
+GRPO,critic/score/mean,25,0.2421875
+GRPO,critic/score/mean,26,0.2666015625
+GRPO,critic/score/mean,27,0.48828125
+GRPO,critic/score/mean,28,0.30859375
+GRPO,critic/score/mean,29,0.212890625
+GRPO,critic/score/mean,30,0.2763671875
+GRPO,critic/score/mean,31,0.24609375
+GRPO,critic/score/mean,32,0.2919921875
+GRPO,critic/score/mean,33,0.1796875
+GRPO,critic/score/mean,34,0.056640625
+GRPO,critic/score/mean,35,0.44921875
+GRPO,critic/score/mean,36,0.3798828125
+GRPO,critic/score/mean,37,0.4375
+GRPO,critic/score/mean,38,0.302734375
+GRPO,critic/score/mean,39,0.244140625
+GRPO,critic/score/mean,40,0.2998046875
+GRPO,critic/score/mean,41,0.447265625
+GRPO,critic/score/mean,42,0.365234375
+GRPO,critic/score/mean,43,0.2236328125
+GRPO,critic/score/mean,44,0.283203125
+GRPO,critic/score/mean,45,0.275390625
+GRPO,critic/score/mean,46,0.2919921875
+GRPO,critic/score/mean,47,0.353515625
+GRPO,critic/score/mean,48,0.25
+GRPO,critic/score/mean,49,0.2275390625
+GRPO,critic/score/mean,50,0.2763671875
+GRPO,critic/score/mean,51,0.2705078125
+GRPO,critic/score/mean,52,0.2900390625
+GRPO,critic/score/mean,53,0.2294921875
+GRPO,critic/score/mean,54,0.2900390625
+GRPO,critic/score/mean,55,0.3134765625
+GRPO,critic/score/mean,56,0.37109375
+GRPO,critic/score/mean,57,0.3251953125
+GRPO,critic/score/mean,58,0.4521484375
+GRPO,critic/score/mean,59,0.3759765625
+GRPO,critic/score/mean,60,0.484375
+GRPO,critic/score/mean,61,0.4306640625
+GRPO,critic/score/mean,62,0.3955078125
+GRPO,critic/score/mean,63,0.44921875
+GRPO,critic/score/mean,64,0.462890625
+GRPO,critic/score/mean,65,0.3994140625
+GRPO,critic/score/mean,66,0.4560546875
+GRPO,critic/score/mean,67,0.3125
+GRPO,critic/score/mean,68,0.45703125
+GRPO,critic/score/mean,69,0.462890625
+GRPO,critic/score/mean,70,0.3486328125
+GRPO,critic/score/mean,71,0.326171875
+GRPO,critic/score/mean,72,0.2509765625
+GRPO,critic/score/mean,73,0.375
+GRPO,critic/score/mean,74,0.283203125
+GRPO,critic/score/mean,75,0.37890625
+GRPO,critic/score/mean,76,0.4912109375
+GRPO,critic/score/mean,77,0.5458984375
+GRPO,critic/score/mean,78,0.3935546875
+GRPO,critic/score/mean,79,0.33984375
+GRPO,critic/score/mean,80,0.3994140625
+GRPO,critic/score/mean,81,0.396484375
+GRPO,critic/score/mean,82,0.521484375
+GRPO,critic/score/mean,83,0.3994140625
+GRPO,critic/score/mean,84,0.4541015625
+GRPO,critic/score/mean,85,0.4111328125
+GRPO,critic/score/mean,86,0.494140625
+GRPO,critic/score/mean,87,0.4228515625
+GRPO,critic/score/mean,88,0.4375
+GRPO,critic/score/mean,89,0.369140625
+GRPO,critic/score/mean,90,0.3837890625
+GRPO,critic/score/mean,91,0.5224609375
+GRPO,critic/score/mean,92,0.4716796875
+GRPO,critic/score/mean,93,0.4658203125
+GRPO,critic/score/mean,94,0.4951171875
+GRPO,critic/score/mean,95,0.427734375
+GRPO,critic/score/mean,96,0.396484375
+GRPO,critic/score/mean,97,0.462890625
+GRPO,critic/score/mean,98,0.412109375
+GRPO,critic/score/mean,99,0.521484375
+GRPO,critic/score/mean,100,0.5947265625
+GRPO,critic/score/mean,101,0.474609375
+GRPO,critic/score/mean,102,0.4560546875
+GRPO,critic/score/mean,103,0.5439453125
+GRPO,critic/score/mean,104,0.5908203125
+GRPO,critic/score/mean,105,0.494140625
+GRPO,critic/score/mean,106,0.509765625
+GRPO,critic/score/mean,107,0.5244140625
+GRPO,critic/score/mean,108,0.5341796875
+GRPO,critic/score/mean,109,0.4443359375
+GRPO,critic/score/mean,110,0.4794921875
+GRPO,critic/score/mean,111,0.474609375
+GRPO,critic/score/mean,112,0.5107421875
+GRPO,critic/score/mean,113,0.498046875
+GRPO,critic/score/mean,114,0.4541015625
+GRPO,critic/score/mean,115,0.6103515625
+GRPO,critic/score/mean,116,0.556640625
+GRPO,critic/score/mean,117,0.49609375
+GRPO,critic/score/mean,118,0.501953125
+GRPO,critic/score/mean,119,0.6162109375
+GRPO,critic/score/mean,120,0.52734375
+GRPO,critic/score/mean,121,0.6396484375
+GRPO,critic/score/mean,122,0.5859375
+GRPO,critic/score/mean,123,0.5908203125
+GRPO,critic/score/mean,124,0.6044921875
+GRPO,critic/score/mean,125,0.5517578125
+GRPO,critic/score/mean,126,0.63671875
+GRPO,critic/score/mean,127,0.4931640625
+GRPO,critic/score/mean,128,0.626953125
+GRPO,critic/score/mean,129,0.55078125
+GRPO,critic/score/mean,130,0.6318359375
+GRPO,critic/score/mean,131,0.537109375
+GRPO,critic/score/mean,132,0.6572265625
+GRPO,critic/score/mean,133,0.537109375
+GRPO,critic/score/mean,134,0.6416015625
+GRPO,critic/score/mean,135,0.595703125
+GRPO,critic/score/mean,136,0.587890625
+GRPO,critic/score/mean,137,0.57421875
+GRPO,critic/score/mean,138,0.564453125
+GRPO,critic/score/mean,139,0.6103515625
+GRPO,critic/score/mean,140,0.5654296875
+GRPO,critic/score/mean,141,0.5068359375
+GRPO,critic/score/mean,142,0.505859375
+GRPO,critic/score/mean,143,0.5439453125
+GRPO,critic/score/mean,144,0.4365234375
+GRPO,critic/score/mean,145,0.4794921875
+GRPO,critic/score/mean,146,0.578125
+GRPO,critic/score/mean,147,0.53515625
+GRPO,critic/score/mean,148,0.6298828125
+GRPO,critic/score/mean,149,0.57421875
+GRPO,critic/score/mean,150,0.6396484375
+GRPO,critic/score/mean,151,0.623046875
+GRPO,critic/score/mean,152,0.703125
+GRPO,critic/score/mean,153,0.646484375
+GRPO,critic/score/mean,154,0.6484375
+GRPO,critic/score/mean,155,0.513671875
+GRPO,critic/score/mean,156,0.6513671875
+GRPO,critic/score/mean,157,0.6015625
+GRPO,critic/score/mean,158,0.642578125
+GRPO,critic/score/mean,159,0.611328125
+GRPO,critic/score/mean,160,0.64453125
+GRPO,critic/score/mean,161,0.5615234375
+GRPO,critic/score/mean,162,0.556640625
+GRPO,critic/score/mean,163,0.5361328125
+GRPO,critic/score/mean,164,0.6220703125
+GRPO,critic/score/mean,165,0.5615234375
+GRPO,critic/score/mean,166,0.5654296875
+GRPO,critic/score/mean,167,0.6220703125
+GRPO,critic/score/mean,168,0.5595703125
+GRPO,critic/score/mean,169,0.64453125
+GRPO,critic/score/mean,170,0.5615234375
+GRPO,critic/score/mean,171,0.58203125
+GRPO,critic/score/mean,172,0.642578125
+GRPO,critic/score/mean,173,0.6884765625
+GRPO,critic/score/mean,174,0.7529296875
+GRPO,critic/score/mean,175,0.6015625
+GRPO,critic/score/mean,176,0.5751953125
+GRPO,critic/score/mean,177,0.5078125
+GRPO,critic/score/mean,178,0.59765625
+GRPO,critic/score/mean,179,0.5888671875
+GRPO,critic/score/mean,180,0.552734375
+GRPO,critic/score/mean,181,0.681640625
+GRPO,critic/score/mean,182,0.7216796875
+GRPO,critic/score/mean,183,0.62890625
+GRPO,critic/score/mean,184,0.681640625
+GRPO,critic/score/mean,185,0.6005859375
+GRPO,critic/score/mean,186,0.5732421875
+GRPO,critic/score/mean,187,0.5830078125
+GRPO,critic/score/mean,188,0.5771484375
+GRPO,critic/score/mean,189,0.7177734375
+GRPO,critic/score/mean,190,0.6884765625
+GRPO,critic/score/mean,191,0.6845703125
+GRPO,critic/score/mean,192,0.609375
+GRPO,critic/score/mean,193,0.6494140625
+GRPO,critic/score/mean,194,0.5986328125
+GRPO,critic/score/mean,195,0.576171875
+GRPO,critic/score/mean,196,0.6806640625
+GRPO,critic/score/mean,197,0.625
+GRPO,critic/score/mean,198,0.595703125
+GRPO,critic/score/mean,199,0.623046875
+GRPO,critic/score/mean,200,0.6181640625
+GRPO,actor/entropy,1,0.6824131011962891
+GRPO,actor/entropy,2,0.6176393628120422
+GRPO,actor/entropy,3,0.625947117805481
+GRPO,actor/entropy,4,0.5809110403060913
+GRPO,actor/entropy,5,0.49155181646347046
+GRPO,actor/entropy,6,0.48026785254478455
+GRPO,actor/entropy,7,0.49787238240242004
+GRPO,actor/entropy,8,0.44807642698287964
+GRPO,actor/entropy,9,0.4219338893890381
+GRPO,actor/entropy,10,0.4266457259654999
+GRPO,actor/entropy,11,0.4015052616596222
+GRPO,actor/entropy,12,0.3573310971260071
+GRPO,actor/entropy,13,0.3283040225505829
+GRPO,actor/entropy,14,0.3276274800300598
+GRPO,actor/entropy,15,0.3459511399269104
+GRPO,actor/entropy,16,0.2932072579860687
+GRPO,actor/entropy,17,0.3018435835838318
+GRPO,actor/entropy,18,0.299858421087265
+GRPO,actor/entropy,19,0.3052326440811157
+GRPO,actor/entropy,20,0.2945149838924408
+GRPO,actor/entropy,21,0.30318254232406616
+GRPO,actor/entropy,22,0.2749669551849365
+GRPO,actor/entropy,23,0.2822244465351105
+GRPO,actor/entropy,24,0.2723846137523651
+GRPO,actor/entropy,25,0.2841479778289795
+GRPO,actor/entropy,26,0.25730541348457336
+GRPO,actor/entropy,27,0.22680583596229553
+GRPO,actor/entropy,28,0.2543795704841614
+GRPO,actor/entropy,29,0.2468629777431488
+GRPO,actor/entropy,30,0.25463712215423584
+GRPO,actor/entropy,31,0.27682068943977356
+GRPO,actor/entropy,32,0.25616613030433655
+GRPO,actor/entropy,33,0.27471083402633667
+GRPO,actor/entropy,34,0.29119935631752014
+GRPO,actor/entropy,35,0.2490602731704712
+GRPO,actor/entropy,36,0.24918045103549957
+GRPO,actor/entropy,37,0.24693557620048523
+GRPO,actor/entropy,38,0.2657216191291809
+GRPO,actor/entropy,39,0.2702098786830902
+GRPO,actor/entropy,40,0.25744909048080444
+GRPO,actor/entropy,41,0.2305546998977661
+GRPO,actor/entropy,42,0.24732470512390137
+GRPO,actor/entropy,43,0.2513286769390106
+GRPO,actor/entropy,44,0.27568545937538147
+GRPO,actor/entropy,45,0.2847343683242798
+GRPO,actor/entropy,46,0.25363144278526306
+GRPO,actor/entropy,47,0.2692907750606537
+GRPO,actor/entropy,48,0.2794177830219269
+GRPO,actor/entropy,49,0.3075183629989624
+GRPO,actor/entropy,50,0.24834182858467102
+GRPO,actor/entropy,51,0.2547171711921692
+GRPO,actor/entropy,52,0.2460688054561615
+GRPO,actor/entropy,53,0.29071733355522156
+GRPO,actor/entropy,54,0.2767040431499481
+GRPO,actor/entropy,55,0.2643183469772339
+GRPO,actor/entropy,56,0.23250463604927063
+GRPO,actor/entropy,57,0.23978102207183838
+GRPO,actor/entropy,58,0.2597050964832306
+GRPO,actor/entropy,59,0.2584770619869232
+GRPO,actor/entropy,60,0.24471262097358704
+GRPO,actor/entropy,61,0.24916550517082214
+GRPO,actor/entropy,62,0.26238924264907837
+GRPO,actor/entropy,63,0.26140281558036804
+GRPO,actor/entropy,64,0.25827205181121826
+GRPO,actor/entropy,65,0.2799578309059143
+GRPO,actor/entropy,66,0.2743791341781616
+GRPO,actor/entropy,67,0.30533304810523987
+GRPO,actor/entropy,68,0.28357189893722534
+GRPO,actor/entropy,69,0.2656460106372833
+GRPO,actor/entropy,70,0.2849390208721161
+GRPO,actor/entropy,71,0.30276378989219666
+GRPO,actor/entropy,72,0.346027135848999
+GRPO,actor/entropy,73,0.29420900344848633
+GRPO,actor/entropy,74,0.3420512080192566
+GRPO,actor/entropy,75,0.31270983815193176
+GRPO,actor/entropy,76,0.3142102062702179
+GRPO,actor/entropy,77,0.2974298596382141
+GRPO,actor/entropy,78,0.3007468283176422
+GRPO,actor/entropy,79,0.32268890738487244
+GRPO,actor/entropy,80,0.31676995754241943
+GRPO,actor/entropy,81,0.28974002599716187
+GRPO,actor/entropy,82,0.30011099576950073
+GRPO,actor/entropy,83,0.3285242021083832
+GRPO,actor/entropy,84,0.3018661141395569
+GRPO,actor/entropy,85,0.33770573139190674
+GRPO,actor/entropy,86,0.31266459822654724
+GRPO,actor/entropy,87,0.3314833641052246
+GRPO,actor/entropy,88,0.3521294593811035
+GRPO,actor/entropy,89,0.3329377770423889
+GRPO,actor/entropy,90,0.346494197845459
+GRPO,actor/entropy,91,0.28837403655052185
+GRPO,actor/entropy,92,0.3168821930885315
+GRPO,actor/entropy,93,0.2792767584323883
+GRPO,actor/entropy,94,0.28790390491485596
+GRPO,actor/entropy,95,0.27094438672065735
+GRPO,actor/entropy,96,0.29227766394615173
+GRPO,actor/entropy,97,0.2653055191040039
+GRPO,actor/entropy,98,0.25937774777412415
+GRPO,actor/entropy,99,0.2576211392879486
+GRPO,actor/entropy,100,0.21502000093460083
+GRPO,actor/entropy,101,0.28973591327667236
+GRPO,actor/entropy,102,0.2886505126953125
+GRPO,actor/entropy,103,0.2396615743637085
+GRPO,actor/entropy,104,0.19912780821323395
+GRPO,actor/entropy,105,0.24841170012950897
+GRPO,actor/entropy,106,0.2263900190591812
+GRPO,actor/entropy,107,0.24007171392440796
+GRPO,actor/entropy,108,0.2247149646282196
+GRPO,actor/entropy,109,0.24444445967674255
+GRPO,actor/entropy,110,0.25146469473838806
+GRPO,actor/entropy,111,0.23038342595100403
+GRPO,actor/entropy,112,0.2176220864057541
+GRPO,actor/entropy,113,0.2214539349079132
+GRPO,actor/entropy,114,0.23067554831504822
+GRPO,actor/entropy,115,0.20737624168395996
+GRPO,actor/entropy,116,0.21911686658859253
+GRPO,actor/entropy,117,0.2189413160085678
+GRPO,actor/entropy,118,0.21095804870128632
+GRPO,actor/entropy,119,0.22020812332630157
+GRPO,actor/entropy,120,0.22692124545574188
+GRPO,actor/entropy,121,0.2201923280954361
+GRPO,actor/entropy,122,0.1940988004207611
+GRPO,actor/entropy,123,0.22328025102615356
+GRPO,actor/entropy,124,0.21206249296665192
+GRPO,actor/entropy,125,0.23129364848136902
+GRPO,actor/entropy,126,0.23282459378242493
+GRPO,actor/entropy,127,0.22448451817035675
+GRPO,actor/entropy,128,0.2117336094379425
+GRPO,actor/entropy,129,0.21776285767555237
+GRPO,actor/entropy,130,0.21224892139434814
+GRPO,actor/entropy,131,0.21822470426559448
+GRPO,actor/entropy,132,0.20549708604812622
+GRPO,actor/entropy,133,0.20726625621318817
+GRPO,actor/entropy,134,0.18011756241321564
+GRPO,actor/entropy,135,0.2125549167394638
+GRPO,actor/entropy,136,0.20139099657535553
+GRPO,actor/entropy,137,0.19151745736598969
+GRPO,actor/entropy,138,0.212764173746109
+GRPO,actor/entropy,139,0.19644056260585785
+GRPO,actor/entropy,140,0.18145960569381714
+GRPO,actor/entropy,141,0.2138497233390808
+GRPO,actor/entropy,142,0.19574332237243652
+GRPO,actor/entropy,143,0.18410423398017883
+GRPO,actor/entropy,144,0.2228616178035736
+GRPO,actor/entropy,145,0.20242778956890106
+GRPO,actor/entropy,146,0.2087111622095108
+GRPO,actor/entropy,147,0.2023417353630066
+GRPO,actor/entropy,148,0.21293410658836365
+GRPO,actor/entropy,149,0.19767986238002777
+GRPO,actor/entropy,150,0.20562009513378143
+GRPO,actor/entropy,151,0.21665127575397491
+GRPO,actor/entropy,152,0.1875786930322647
+GRPO,actor/entropy,153,0.19912651181221008
+GRPO,actor/entropy,154,0.19035762548446655
+GRPO,actor/entropy,155,0.19244176149368286
+GRPO,actor/entropy,156,0.18439532816410065
+GRPO,actor/entropy,157,0.20782896876335144
+GRPO,actor/entropy,158,0.1880679875612259
+GRPO,actor/entropy,159,0.22127600014209747
+GRPO,actor/entropy,160,0.19213344156742096
+GRPO,actor/entropy,161,0.21079741418361664
+GRPO,actor/entropy,162,0.23332364857196808
+GRPO,actor/entropy,163,0.2274698168039322
+GRPO,actor/entropy,164,0.20297466218471527
+GRPO,actor/entropy,165,0.25147631764411926
+GRPO,actor/entropy,166,0.22189635038375854
+GRPO,actor/entropy,167,0.22946476936340332
+GRPO,actor/entropy,168,0.2139241099357605
+GRPO,actor/entropy,169,0.2544219493865967
+GRPO,actor/entropy,170,0.24817566573619843
+GRPO,actor/entropy,171,0.23857085406780243
+GRPO,actor/entropy,172,0.23441500961780548
+GRPO,actor/entropy,173,0.20392614603042603
+GRPO,actor/entropy,174,0.1987016350030899
+GRPO,actor/entropy,175,0.23284241557121277
+GRPO,actor/entropy,176,0.22808784246444702
+GRPO,actor/entropy,177,0.21684128046035767
+GRPO,actor/entropy,178,0.20377837121486664
+GRPO,actor/entropy,179,0.22323830425739288
+GRPO,actor/entropy,180,0.23909594118595123
+GRPO,actor/entropy,181,0.18636582791805267
+GRPO,actor/entropy,182,0.18592672049999237
+GRPO,actor/entropy,183,0.20363456010818481
+GRPO,actor/entropy,184,0.18578074872493744
+GRPO,actor/entropy,185,0.21930846571922302
+GRPO,actor/entropy,186,0.23403765261173248
+GRPO,actor/entropy,187,0.21190889179706573
+GRPO,actor/entropy,188,0.19134125113487244
+GRPO,actor/entropy,189,0.18286001682281494
+GRPO,actor/entropy,190,0.1909429132938385
+GRPO,actor/entropy,191,0.1780470907688141
+GRPO,actor/entropy,192,0.2121223509311676
+GRPO,actor/entropy,193,0.17166130244731903
+GRPO,actor/entropy,194,0.20256951451301575
+GRPO,actor/entropy,195,0.2146662473678589
+GRPO,actor/entropy,196,0.17815864086151123
+GRPO,actor/entropy,197,0.19352762401103973
+GRPO,actor/entropy,198,0.20191536843776703
+GRPO,actor/entropy,199,0.20457442104816437
+GRPO,actor/entropy,200,0.19916141033172607
+NSR-Abstain,critic/score/mean,1,-0.0283203125
+NSR-Abstain,critic/score/mean,2,0.0556640625
+NSR-Abstain,critic/score/mean,3,0.056640625
+NSR-Abstain,critic/score/mean,4,0.0869140625
+NSR-Abstain,critic/score/mean,5,0.26171875
+NSR-Abstain,critic/score/mean,6,0.0107421875
+NSR-Abstain,critic/score/mean,7,-0.0810546875
+NSR-Abstain,critic/score/mean,8,-0.02734375
+NSR-Abstain,critic/score/mean,9,0.03125
+NSR-Abstain,critic/score/mean,10,-0.0595703125
+NSR-Abstain,critic/score/mean,11,-0.17578125
+NSR-Abstain,critic/score/mean,12,-0.1494140625
+NSR-Abstain,critic/score/mean,13,-0.205078125
+NSR-Abstain,critic/score/mean,14,-0.1279296875
+NSR-Abstain,critic/score/mean,15,-0.107421875
+NSR-Abstain,critic/score/mean,16,-0.220703125
+NSR-Abstain,critic/score/mean,17,-0.162109375
+NSR-Abstain,critic/score/mean,18,-0.2177734375
+NSR-Abstain,critic/score/mean,19,-0.21484375
+NSR-Abstain,critic/score/mean,20,-0.03515625
+NSR-Abstain,critic/score/mean,21,-0.1181640625
+NSR-Abstain,critic/score/mean,22,-0.033203125
+NSR-Abstain,critic/score/mean,23,-0.091796875
+NSR-Abstain,critic/score/mean,24,-0.1142578125
+NSR-Abstain,critic/score/mean,25,-0.1123046875
+NSR-Abstain,critic/score/mean,26,-0.10546875
+NSR-Abstain,critic/score/mean,27,-0.1044921875
+NSR-Abstain,critic/score/mean,28,-0.060546875
+NSR-Abstain,critic/score/mean,29,-0.0712890625
+NSR-Abstain,critic/score/mean,30,-0.048828125
+NSR-Abstain,critic/score/mean,31,-0.0400390625
+NSR-Abstain,critic/score/mean,32,-0.0322265625
+NSR-Abstain,critic/score/mean,33,-0.03515625
+NSR-Abstain,critic/score/mean,34,-0.0263671875
+NSR-Abstain,critic/score/mean,35,-0.009765625
+NSR-Abstain,critic/score/mean,36,-0.0205078125
+NSR-Abstain,critic/score/mean,37,-0.0048828125
+NSR-Abstain,critic/score/mean,38,-0.009765625
+NSR-Abstain,critic/score/mean,39,-0.0126953125
+NSR-Abstain,critic/score/mean,40,-0.0068359375
+NSR-Abstain,critic/score/mean,41,-0.0029296875
+NSR-Abstain,critic/score/mean,42,-0.0048828125
+NSR-Abstain,critic/score/mean,43,-0.00390625
+NSR-Abstain,critic/score/mean,44,-0.0029296875
+NSR-Abstain,critic/score/mean,45,-0.0048828125
+NSR-Abstain,critic/score/mean,46,-0.005859375
+NSR-Abstain,critic/score/mean,47,-0.0029296875
+NSR-Abstain,critic/score/mean,48,0.0009765625
+NSR-Abstain,critic/score/mean,49,0.0
+NSR-Abstain,critic/score/mean,50,-0.005859375
+NSR-Abstain,critic/score/mean,51,0.0
+NSR-Abstain,critic/score/mean,52,-0.00390625
+NSR-Abstain,critic/score/mean,53,-0.0029296875
+NSR-Abstain,critic/score/mean,54,0.0
+NSR-Abstain,critic/score/mean,55,-0.0009765625
+NSR-Abstain,critic/score/mean,56,-0.0048828125
+NSR-Abstain,critic/score/mean,57,-0.0009765625
+NSR-Abstain,critic/score/mean,58,0.0
+NSR-Abstain,critic/score/mean,59,0.0
+NSR-Abstain,critic/score/mean,60,-0.0009765625
+NSR-Abstain,critic/score/mean,61,-0.0009765625
+NSR-Abstain,critic/score/mean,62,-0.001953125
+NSR-Abstain,critic/score/mean,63,-0.001953125
+NSR-Abstain,critic/score/mean,64,-0.0009765625
+NSR-Abstain,critic/score/mean,65,0.0
+NSR-Abstain,critic/score/mean,66,-0.0009765625
+NSR-Abstain,critic/score/mean,67,-0.00390625
+NSR-Abstain,critic/score/mean,68,0.0
+NSR-Abstain,critic/score/mean,69,-0.0009765625
+NSR-Abstain,critic/score/mean,70,-0.0029296875
+NSR-Abstain,critic/score/mean,71,0.0
+NSR-Abstain,critic/score/mean,72,-0.0009765625
+NSR-Abstain,critic/score/mean,73,-0.001953125
+NSR-Abstain,critic/score/mean,74,0.0
+NSR-Abstain,critic/score/mean,75,-0.0078125
+NSR-Abstain,critic/score/mean,76,-0.0009765625
+NSR-Abstain,critic/score/mean,77,-0.0009765625
+NSR-Abstain,critic/score/mean,78,-0.0029296875
+NSR-Abstain,critic/score/mean,79,-0.0029296875
+NSR-Abstain,critic/score/mean,80,0.0009765625
+NSR-Abstain,critic/score/mean,81,-0.0009765625
+NSR-Abstain,critic/score/mean,82,-0.0009765625
+NSR-Abstain,critic/score/mean,83,-0.0009765625
+NSR-Abstain,critic/score/mean,84,-0.0009765625
+NSR-Abstain,critic/score/mean,85,0.0009765625
+NSR-Abstain,critic/score/mean,86,0.0
+NSR-Abstain,critic/score/mean,87,0.0
+NSR-Abstain,critic/score/mean,88,-0.0009765625
+NSR-Abstain,critic/score/mean,89,-0.00390625
+NSR-Abstain,critic/score/mean,90,0.0
+NSR-Abstain,critic/score/mean,91,-0.0009765625
+NSR-Abstain,critic/score/mean,92,-0.0009765625
+NSR-Abstain,critic/score/mean,93,-0.0048828125
+NSR-Abstain,critic/score/mean,94,-0.001953125
+NSR-Abstain,critic/score/mean,95,-0.0009765625
+NSR-Abstain,critic/score/mean,96,0.0
+NSR-Abstain,critic/score/mean,97,0.0
+NSR-Abstain,critic/score/mean,98,0.0
+NSR-Abstain,critic/score/mean,99,-0.0009765625
+NSR-Abstain,critic/score/mean,100,0.0
+NSR-Abstain,critic/score/mean,101,0.0
+NSR-Abstain,critic/score/mean,102,0.0
+NSR-Abstain,critic/score/mean,103,0.0
+NSR-Abstain,critic/score/mean,104,-0.001953125
+NSR-Abstain,critic/score/mean,105,-0.0009765625
+NSR-Abstain,critic/score/mean,106,-0.0009765625
+NSR-Abstain,critic/score/mean,107,0.0
+NSR-Abstain,critic/score/mean,108,-0.001953125
+NSR-Abstain,critic/score/mean,109,0.0
+NSR-Abstain,critic/score/mean,110,-0.001953125
+NSR-Abstain,critic/score/mean,111,-0.0009765625
+NSR-Abstain,critic/score/mean,112,-0.0029296875
+NSR-Abstain,critic/score/mean,113,-0.0009765625
+NSR-Abstain,critic/score/mean,114,0.0
+NSR-Abstain,critic/score/mean,115,-0.0009765625
+NSR-Abstain,critic/score/mean,116,0.0
+NSR-Abstain,critic/score/mean,117,-0.001953125
+NSR-Abstain,critic/score/mean,118,-0.0009765625
+NSR-Abstain,critic/score/mean,119,0.0009765625
+NSR-Abstain,critic/score/mean,120,-0.0009765625
+NSR-Abstain,critic/score/mean,121,-0.0009765625
+NSR-Abstain,critic/score/mean,122,-0.0009765625
+NSR-Abstain,critic/score/mean,123,0.0
+NSR-Abstain,critic/score/mean,124,-0.0009765625
+NSR-Abstain,critic/score/mean,125,0.0
+NSR-Abstain,critic/score/mean,126,-0.0009765625
+NSR-Abstain,critic/score/mean,127,-0.0009765625
+NSR-Abstain,critic/score/mean,128,-0.0009765625
+NSR-Abstain,critic/score/mean,129,-0.001953125
+NSR-Abstain,critic/score/mean,130,0.0
+NSR-Abstain,critic/score/mean,131,-0.0029296875
+NSR-Abstain,critic/score/mean,132,0.0
+NSR-Abstain,critic/score/mean,133,-0.001953125
+NSR-Abstain,critic/score/mean,134,-0.0009765625
+NSR-Abstain,critic/score/mean,135,0.0
+NSR-Abstain,critic/score/mean,136,-0.0009765625
+NSR-Abstain,critic/score/mean,137,0.0
+NSR-Abstain,critic/score/mean,138,0.0
+NSR-Abstain,critic/score/mean,139,-0.0009765625
+NSR-Abstain,critic/score/mean,140,-0.0009765625
+NSR-Abstain,critic/score/mean,141,0.0
+NSR-Abstain,critic/score/mean,142,-0.00390625
+NSR-Abstain,critic/score/mean,143,-0.001953125
+NSR-Abstain,critic/score/mean,144,-0.0009765625
+NSR-Abstain,critic/score/mean,145,-0.0029296875
+NSR-Abstain,critic/score/mean,146,-0.0009765625
+NSR-Abstain,critic/score/mean,147,0.0
+NSR-Abstain,critic/score/mean,148,-0.001953125
+NSR-Abstain,critic/score/mean,149,-0.0029296875
+NSR-Abstain,critic/score/mean,150,-0.0029296875
+NSR-Abstain,critic/score/mean,151,0.0
+NSR-Abstain,critic/score/mean,152,0.0
+NSR-Abstain,critic/score/mean,153,-0.001953125
+NSR-Abstain,critic/score/mean,154,-0.0009765625
+NSR-Abstain,critic/score/mean,155,-0.0009765625
+NSR-Abstain,critic/score/mean,156,0.0
+NSR-Abstain,critic/score/mean,157,0.0
+NSR-Abstain,critic/score/mean,158,0.0
+NSR-Abstain,critic/score/mean,159,-0.001953125
+NSR-Abstain,critic/score/mean,160,-0.0009765625
+NSR-Abstain,critic/score/mean,161,0.0009765625
+NSR-Abstain,critic/score/mean,162,0.0009765625
+NSR-Abstain,critic/score/mean,163,-0.0009765625
+NSR-Abstain,critic/score/mean,164,-0.001953125
+NSR-Abstain,critic/score/mean,165,0.0
+NSR-Abstain,critic/score/mean,166,-0.0009765625
+NSR-Abstain,critic/score/mean,167,-0.0048828125
+NSR-Abstain,critic/score/mean,168,-0.0009765625
+NSR-Abstain,critic/score/mean,169,-0.0009765625
+NSR-Abstain,critic/score/mean,170,0.0
+NSR-Abstain,critic/score/mean,171,-0.0009765625
+NSR-Abstain,critic/score/mean,172,0.0
+NSR-Abstain,critic/score/mean,173,0.0
+NSR-Abstain,critic/score/mean,174,0.0
+NSR-Abstain,critic/score/mean,175,0.0
+NSR-Abstain,critic/score/mean,176,0.0
+NSR-Abstain,critic/score/mean,177,0.0
+NSR-Abstain,critic/score/mean,178,-0.001953125
+NSR-Abstain,critic/score/mean,179,0.0
+NSR-Abstain,critic/score/mean,180,-0.0009765625
+NSR-Abstain,critic/score/mean,181,-0.0009765625
+NSR-Abstain,critic/score/mean,182,0.0
+NSR-Abstain,critic/score/mean,183,-0.001953125
+NSR-Abstain,critic/score/mean,184,-0.0009765625
+NSR-Abstain,critic/score/mean,185,-0.0009765625
+NSR-Abstain,critic/score/mean,186,-0.00390625
+NSR-Abstain,critic/score/mean,187,-0.0029296875
+NSR-Abstain,critic/score/mean,188,-0.0029296875
+NSR-Abstain,critic/score/mean,189,-0.0029296875
+NSR-Abstain,critic/score/mean,190,-0.001953125
+NSR-Abstain,critic/score/mean,191,0.0009765625
+NSR-Abstain,critic/score/mean,192,-0.0009765625
+NSR-Abstain,critic/score/mean,193,-0.001953125
+NSR-Abstain,critic/score/mean,194,-0.0009765625
+NSR-Abstain,critic/score/mean,195,0.0
+NSR-Abstain,critic/score/mean,196,-0.0029296875
+NSR-Abstain,critic/score/mean,197,-0.0009765625
+NSR-Abstain,critic/score/mean,198,-0.0009765625
+NSR-Abstain,critic/score/mean,199,0.0
+NSR-Abstain,critic/score/mean,200,-0.0009765625
+NSR-Abstain,actor/entropy,1,0.6759212017059326
+NSR-Abstain,actor/entropy,2,0.614555299282074
+NSR-Abstain,actor/entropy,3,0.6296831369400024
+NSR-Abstain,actor/entropy,4,0.6138246059417725
+NSR-Abstain,actor/entropy,5,0.5870240330696106
+NSR-Abstain,actor/entropy,6,0.6774333119392395
+NSR-Abstain,actor/entropy,7,0.7309375405311584
+NSR-Abstain,actor/entropy,8,0.7098308205604553
+NSR-Abstain,actor/entropy,9,0.7689961194992065
+NSR-Abstain,actor/entropy,10,0.9350356459617615
+NSR-Abstain,actor/entropy,11,1.1155604124069214
+NSR-Abstain,actor/entropy,12,1.14298677444458
+NSR-Abstain,actor/entropy,13,1.1422526836395264
+NSR-Abstain,actor/entropy,14,1.2343535423278809
+NSR-Abstain,actor/entropy,15,1.245111346244812
+NSR-Abstain,actor/entropy,16,1.2527689933776855
+NSR-Abstain,actor/entropy,17,1.2939348220825195
+NSR-Abstain,actor/entropy,18,1.2929391860961914
+NSR-Abstain,actor/entropy,19,1.2995352745056152
+NSR-Abstain,actor/entropy,20,1.25809907913208
+NSR-Abstain,actor/entropy,21,1.2241952419281006
+NSR-Abstain,actor/entropy,22,1.1518357992172241
+NSR-Abstain,actor/entropy,23,1.114048719406128
+NSR-Abstain,actor/entropy,24,1.0660392045974731
+NSR-Abstain,actor/entropy,25,1.003525733947754
+NSR-Abstain,actor/entropy,26,0.9582546353340149
+NSR-Abstain,actor/entropy,27,0.9076189994812012
+NSR-Abstain,actor/entropy,28,0.9050092697143555
+NSR-Abstain,actor/entropy,29,0.882169246673584
+NSR-Abstain,actor/entropy,30,0.8801921606063843
+NSR-Abstain,actor/entropy,31,0.8589924573898315
+NSR-Abstain,actor/entropy,32,0.8548031449317932
+NSR-Abstain,actor/entropy,33,0.8459498286247253
+NSR-Abstain,actor/entropy,34,0.8421537280082703
+NSR-Abstain,actor/entropy,35,0.8399357795715332
+NSR-Abstain,actor/entropy,36,0.8208526372909546
+NSR-Abstain,actor/entropy,37,0.8314530849456787
+NSR-Abstain,actor/entropy,38,0.8226401209831238
+NSR-Abstain,actor/entropy,39,0.8007049560546875
+NSR-Abstain,actor/entropy,40,0.8023351430892944
+NSR-Abstain,actor/entropy,41,0.8081762790679932
+NSR-Abstain,actor/entropy,42,0.8157265782356262
+NSR-Abstain,actor/entropy,43,0.792604923248291
+NSR-Abstain,actor/entropy,44,0.8048966526985168
+NSR-Abstain,actor/entropy,45,0.7961983680725098
+NSR-Abstain,actor/entropy,46,0.8058477640151978
+NSR-Abstain,actor/entropy,47,0.795634388923645
+NSR-Abstain,actor/entropy,48,0.8155962228775024
+NSR-Abstain,actor/entropy,49,0.814550518989563
+NSR-Abstain,actor/entropy,50,0.7969726324081421
+NSR-Abstain,actor/entropy,51,0.7911037802696228
+NSR-Abstain,actor/entropy,52,0.7980368733406067
+NSR-Abstain,actor/entropy,53,0.8192618489265442
+NSR-Abstain,actor/entropy,54,0.8093673586845398
+NSR-Abstain,actor/entropy,55,0.8054249882698059
+NSR-Abstain,actor/entropy,56,0.7995023727416992
+NSR-Abstain,actor/entropy,57,0.8013380765914917
+NSR-Abstain,actor/entropy,58,0.8061619997024536
+NSR-Abstain,actor/entropy,59,0.8184806108474731
+NSR-Abstain,actor/entropy,60,0.8183274269104004
+NSR-Abstain,actor/entropy,61,0.8131715655326843
+NSR-Abstain,actor/entropy,62,0.8282805681228638
+NSR-Abstain,actor/entropy,63,0.828120231628418
+NSR-Abstain,actor/entropy,64,0.8319642543792725
+NSR-Abstain,actor/entropy,65,0.8267087340354919
+NSR-Abstain,actor/entropy,66,0.8321244120597839
+NSR-Abstain,actor/entropy,67,0.837004542350769
+NSR-Abstain,actor/entropy,68,0.8369830250740051
+NSR-Abstain,actor/entropy,69,0.8304712176322937
+NSR-Abstain,actor/entropy,70,0.8246592283248901
+NSR-Abstain,actor/entropy,71,0.8508331179618835
+NSR-Abstain,actor/entropy,72,0.8347523212432861
+NSR-Abstain,actor/entropy,73,0.8472210764884949
+NSR-Abstain,actor/entropy,74,0.8584681153297424
+NSR-Abstain,actor/entropy,75,0.851947546005249
+NSR-Abstain,actor/entropy,76,0.8329538702964783
+NSR-Abstain,actor/entropy,77,0.8534407019615173
+NSR-Abstain,actor/entropy,78,0.8430867791175842
+NSR-Abstain,actor/entropy,79,0.8456257581710815
+NSR-Abstain,actor/entropy,80,0.8552941083908081
+NSR-Abstain,actor/entropy,81,0.8571465015411377
+NSR-Abstain,actor/entropy,82,0.8453161120414734
+NSR-Abstain,actor/entropy,83,0.8528395891189575
+NSR-Abstain,actor/entropy,84,0.8528246283531189
+NSR-Abstain,actor/entropy,85,0.8730717897415161
+NSR-Abstain,actor/entropy,86,0.8617568612098694
+NSR-Abstain,actor/entropy,87,0.8607741594314575
+NSR-Abstain,actor/entropy,88,0.8503537178039551
+NSR-Abstain,actor/entropy,89,0.856968343257904
+NSR-Abstain,actor/entropy,90,0.8528251647949219
+NSR-Abstain,actor/entropy,91,0.87013179063797
+NSR-Abstain,actor/entropy,92,0.8646187782287598
+NSR-Abstain,actor/entropy,93,0.8692998290061951
+NSR-Abstain,actor/entropy,94,0.8631665110588074
+NSR-Abstain,actor/entropy,95,0.8571747541427612
+NSR-Abstain,actor/entropy,96,0.8704361915588379
+NSR-Abstain,actor/entropy,97,0.8666743636131287
+NSR-Abstain,actor/entropy,98,0.8721189498901367
+NSR-Abstain,actor/entropy,99,0.8566436171531677
+NSR-Abstain,actor/entropy,100,0.859081506729126
+NSR-Abstain,actor/entropy,101,0.857811689376831
+NSR-Abstain,actor/entropy,102,0.8766801953315735
+NSR-Abstain,actor/entropy,103,0.8696628212928772
+NSR-Abstain,actor/entropy,104,0.8809635639190674
+NSR-Abstain,actor/entropy,105,0.8782739043235779
+NSR-Abstain,actor/entropy,106,0.873139500617981
+NSR-Abstain,actor/entropy,107,0.8910939693450928
+NSR-Abstain,actor/entropy,108,0.8743364214897156
+NSR-Abstain,actor/entropy,109,0.8849492073059082
+NSR-Abstain,actor/entropy,110,0.8919997811317444
+NSR-Abstain,actor/entropy,111,0.8883194327354431
+NSR-Abstain,actor/entropy,112,0.8920710682868958
+NSR-Abstain,actor/entropy,113,0.901159405708313
+NSR-Abstain,actor/entropy,114,0.8890305757522583
+NSR-Abstain,actor/entropy,115,0.9008766412734985
+NSR-Abstain,actor/entropy,116,0.9045009016990662
+NSR-Abstain,actor/entropy,117,0.9099026918411255
+NSR-Abstain,actor/entropy,118,0.8916869163513184
+NSR-Abstain,actor/entropy,119,0.9030522704124451
+NSR-Abstain,actor/entropy,120,0.9044898152351379
+NSR-Abstain,actor/entropy,121,0.9133018851280212
+NSR-Abstain,actor/entropy,122,0.892487645149231
+NSR-Abstain,actor/entropy,123,0.9064380526542664
+NSR-Abstain,actor/entropy,124,0.9061673879623413
+NSR-Abstain,actor/entropy,125,0.8960359692573547
+NSR-Abstain,actor/entropy,126,0.8976765275001526
+NSR-Abstain,actor/entropy,127,0.9086733460426331
+NSR-Abstain,actor/entropy,128,0.8979548811912537
+NSR-Abstain,actor/entropy,129,0.9053599238395691
+NSR-Abstain,actor/entropy,130,0.9077165722846985
+NSR-Abstain,actor/entropy,131,0.9153343439102173
+NSR-Abstain,actor/entropy,132,0.9113775491714478
+NSR-Abstain,actor/entropy,133,0.8993964791297913
+NSR-Abstain,actor/entropy,134,0.9053479433059692
+NSR-Abstain,actor/entropy,135,0.908606767654419
+NSR-Abstain,actor/entropy,136,0.9007497429847717
+NSR-Abstain,actor/entropy,137,0.9196005463600159
+NSR-Abstain,actor/entropy,138,0.9248238801956177
+NSR-Abstain,actor/entropy,139,0.9123243093490601
+NSR-Abstain,actor/entropy,140,0.901148796081543
+NSR-Abstain,actor/entropy,141,0.9218032956123352
+NSR-Abstain,actor/entropy,142,0.9046291708946228
+NSR-Abstain,actor/entropy,143,0.9062343239784241
+NSR-Abstain,actor/entropy,144,0.933234691619873
+NSR-Abstain,actor/entropy,145,0.9227632284164429
+NSR-Abstain,actor/entropy,146,0.9267195463180542
+NSR-Abstain,actor/entropy,147,0.9205895066261292
+NSR-Abstain,actor/entropy,148,0.9397705793380737
+NSR-Abstain,actor/entropy,149,0.9306001663208008
+NSR-Abstain,actor/entropy,150,0.9345114231109619
+NSR-Abstain,actor/entropy,151,0.9357636570930481
+NSR-Abstain,actor/entropy,152,0.9224679470062256
+NSR-Abstain,actor/entropy,153,0.9399652481079102
+NSR-Abstain,actor/entropy,154,0.9626107215881348
+NSR-Abstain,actor/entropy,155,0.956535816192627
+NSR-Abstain,actor/entropy,156,0.9323731064796448
+NSR-Abstain,actor/entropy,157,0.9562810659408569
+NSR-Abstain,actor/entropy,158,0.9644123911857605
+NSR-Abstain,actor/entropy,159,0.9524409174919128
+NSR-Abstain,actor/entropy,160,0.9655739665031433
+NSR-Abstain,actor/entropy,161,0.9747756719589233
+NSR-Abstain,actor/entropy,162,0.9645596742630005
+NSR-Abstain,actor/entropy,163,0.9752765893936157
+NSR-Abstain,actor/entropy,164,0.9673498868942261
+NSR-Abstain,actor/entropy,165,0.9741361737251282
+NSR-Abstain,actor/entropy,166,0.9770125150680542
+NSR-Abstain,actor/entropy,167,0.9810333251953125
+NSR-Abstain,actor/entropy,168,0.9870293140411377
+NSR-Abstain,actor/entropy,169,0.9679062962532043
+NSR-Abstain,actor/entropy,170,0.9829254150390625
+NSR-Abstain,actor/entropy,171,0.9729024767875671
+NSR-Abstain,actor/entropy,172,0.9998364448547363
+NSR-Abstain,actor/entropy,173,1.003147840499878
+NSR-Abstain,actor/entropy,174,0.9869527816772461
+NSR-Abstain,actor/entropy,175,0.9785339832305908
+NSR-Abstain,actor/entropy,176,1.004103660583496
+NSR-Abstain,actor/entropy,177,0.9816234707832336
+NSR-Abstain,actor/entropy,178,0.9880586862564087
+NSR-Abstain,actor/entropy,179,0.9740225672721863
+NSR-Abstain,actor/entropy,180,1.002200722694397
+NSR-Abstain,actor/entropy,181,0.9885079264640808
+NSR-Abstain,actor/entropy,182,0.9739961624145508
+NSR-Abstain,actor/entropy,183,0.9833188056945801
+NSR-Abstain,actor/entropy,184,0.9843336939811707
+NSR-Abstain,actor/entropy,185,1.0049326419830322
+NSR-Abstain,actor/entropy,186,0.9901413321495056
+NSR-Abstain,actor/entropy,187,0.9945977926254272
+NSR-Abstain,actor/entropy,188,1.0007919073104858
+NSR-Abstain,actor/entropy,189,0.9902778267860413
+NSR-Abstain,actor/entropy,190,0.9887833595275879
+NSR-Abstain,actor/entropy,191,0.9960049390792847
+NSR-Abstain,actor/entropy,192,1.0048353672027588
+NSR-Abstain,actor/entropy,193,0.9806606769561768
+NSR-Abstain,actor/entropy,194,0.9938538670539856
+NSR-Abstain,actor/entropy,195,1.000404715538025
+NSR-Abstain,actor/entropy,196,0.9939649701118469
+NSR-Abstain,actor/entropy,197,1.0087618827819824
+NSR-Abstain,actor/entropy,198,1.0005433559417725
+NSR-Abstain,actor/entropy,199,1.0068548917770386
+NSR-Abstain,actor/entropy,200,1.0193140506744385
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,1,-0.0205078125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,2,0.0517578125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,3,0.013671875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,4,0.03515625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,5,0.22265625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,6,0.0615234375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,7,-0.03515625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,8,-0.0712890625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,9,0.0791015625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,10,-0.09765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,11,-0.1357421875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,12,-0.1005859375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,13,0.0078125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,14,0.01171875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,15,0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,16,-0.0712890625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,17,-0.0849609375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,18,-0.01171875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,19,-0.0830078125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,20,-0.0166015625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,21,-0.060546875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,22,0.01171875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,23,0.0615234375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,24,0.03515625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,25,0.0322265625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,26,0.1279296875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,27,0.3046875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,28,0.193359375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,29,0.0986328125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,30,0.1533203125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,31,0.1376953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,32,0.2041015625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,33,0.1552734375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,34,0.056640625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,35,0.345703125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,36,0.318359375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,37,0.2353515625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,38,0.1982421875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,39,0.080078125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,40,0.0634765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,41,0.048828125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,42,0.015625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,43,0.00390625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,44,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,45,0.0068359375
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,46,0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,47,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,48,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,49,-0.0029296875
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,50,-0.00390625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,51,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,52,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,53,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,54,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,55,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,56,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,57,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,58,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,59,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,60,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,61,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,62,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,63,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,64,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,65,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,66,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,67,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,68,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,69,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,70,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,71,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,72,-0.00390625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,73,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,74,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,75,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,76,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,77,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,78,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,79,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,80,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,81,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,82,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,83,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,84,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,85,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,86,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,87,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,88,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,89,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,90,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,91,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,92,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,93,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,94,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,95,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,96,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,97,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,98,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,99,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,100,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,101,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,102,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,103,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,104,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,105,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,106,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,107,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,108,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,109,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,110,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,111,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,112,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,113,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,114,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,115,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,116,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,117,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,118,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,119,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,120,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,121,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,122,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,123,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,124,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,125,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,126,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,127,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,128,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,129,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,130,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,131,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,132,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,133,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,134,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,135,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,136,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,137,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,138,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,139,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,140,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,141,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,142,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,143,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,144,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,145,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,146,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,147,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,148,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,149,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,150,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,151,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,152,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,153,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,154,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,155,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,156,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,157,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,158,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,159,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,160,0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,161,0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,162,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,163,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,164,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,165,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,166,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,167,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,168,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,169,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,170,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,171,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,172,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,173,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,174,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,175,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,176,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,177,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,178,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,179,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,180,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,181,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,182,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,183,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,184,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,185,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,186,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,187,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,188,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,189,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,190,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,191,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,192,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,193,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,194,0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,195,0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,196,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,197,0.0
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,198,-0.001953125
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,199,-0.0009765625
+W-REINFORCE-Abstain (α = 0.1),critic/score/mean,200,0.0
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,1,0.6685149669647217
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,2,0.6161977052688599
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,3,0.6702348589897156
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,4,0.6214296221733093
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,5,0.5784342288970947
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,6,0.6271871328353882
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,7,0.6919962167739868
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,8,0.7188405394554138
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,9,0.7004849910736084
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,10,0.8116762638092041
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,11,0.9250237941741943
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,12,0.9199831485748291
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,13,0.9374302625656128
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,14,0.958808183670044
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,15,1.0094858407974243
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,16,1.005634069442749
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,17,0.9901720881462097
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,18,0.9718998074531555
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,19,1.0650399923324585
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,20,1.0419566631317139
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,21,1.0547306537628174
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,22,1.0055272579193115
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,23,1.033710241317749
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,24,1.0185641050338745
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,25,1.0360580682754517
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,26,1.0118556022644043
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,27,1.0029499530792236
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,28,0.9985826015472412
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,29,0.9731051921844482
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,30,0.9737574458122253
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,31,0.9994324445724487
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,32,0.9673188924789429
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,33,0.9549477696418762
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,34,0.9600410461425781
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,35,0.9524804949760437
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,36,0.8957808017730713
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,37,0.9244585037231445
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,38,0.8999290466308594
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,39,0.8708887696266174
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,40,0.8229667544364929
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,41,0.8167241215705872
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,42,0.8009247779846191
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,43,0.7696372866630554
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,44,0.7644017934799194
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,45,0.7373288869857788
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,46,0.7315363883972168
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,47,0.7109895348548889
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,48,0.7202135324478149
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,49,0.7071338891983032
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,50,0.6815500259399414
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,51,0.6784734725952148
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,52,0.6572631597518921
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,53,0.6754143834114075
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,54,0.6610150337219238
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,55,0.6764026880264282
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,56,0.6592668294906616
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,57,0.6532890796661377
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,58,0.6457659602165222
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,59,0.6474552750587463
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,60,0.6654849648475647
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,61,0.6456642746925354
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,62,0.6606425046920776
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,63,0.6687801480293274
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,64,0.6533629298210144
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,65,0.6477962732315063
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,66,0.6573718190193176
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,67,0.6636698246002197
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,68,0.659622848033905
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,69,0.6582861542701721
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,70,0.6608036160469055
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,71,0.6556230187416077
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,72,0.65935879945755
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,73,0.655541181564331
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,74,0.6660106182098389
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,75,0.6426534056663513
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,76,0.6498643159866333
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,77,0.6599550843238831
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,78,0.6492302417755127
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,79,0.6496099233627319
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,80,0.6480300426483154
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,81,0.6621217727661133
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,82,0.6598073840141296
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,83,0.6614271998405457
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,84,0.6666189432144165
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,85,0.6600504517555237
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,86,0.6602499485015869
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,87,0.6627721190452576
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,88,0.6626872420310974
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,89,0.6697543859481812
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,90,0.6664958000183105
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,91,0.6764823794364929
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,92,0.6812325716018677
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,93,0.6698732376098633
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,94,0.6700189709663391
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,95,0.6870488524436951
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,96,0.6854451298713684
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,97,0.6986450552940369
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,98,0.6983475089073181
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,99,0.6913890242576599
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,100,0.6918632984161377
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,101,0.6762800216674805
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,102,0.6918303966522217
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,103,0.7016406655311584
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,104,0.7032455205917358
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,105,0.6907410025596619
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,106,0.7162688374519348
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,107,0.6961745023727417
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,108,0.7024028301239014
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,109,0.7156755328178406
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,110,0.7207068204879761
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,111,0.7140924334526062
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,112,0.7242298126220703
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,113,0.722927987575531
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,114,0.7120611667633057
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,115,0.711863100528717
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,116,0.7214569449424744
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,117,0.7403141260147095
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,118,0.7157101035118103
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,119,0.7373725175857544
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,120,0.73615562915802
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,121,0.7303701043128967
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,122,0.717526912689209
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,123,0.7457160949707031
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,124,0.723847508430481
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,125,0.7079482674598694
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,126,0.7164226770401001
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,127,0.6981430053710938
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,128,0.6840953230857849
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,129,0.6748424172401428
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,130,0.6259764432907104
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,131,0.6017031669616699
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,132,0.5501168966293335
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,133,0.5280360579490662
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,134,0.46515777707099915
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,135,0.4521481394767761
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,136,0.43700110912323
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,137,0.4403451085090637
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,138,0.4254527986049652
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,139,0.415711909532547
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,140,0.39240047335624695
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,141,0.39612990617752075
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,142,0.4033984839916229
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,143,0.4013681709766388
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,144,0.401305615901947
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,145,0.40683192014694214
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,146,0.39880385994911194
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,147,0.4075641632080078
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,148,0.4042951464653015
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,149,0.3997870087623596
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,150,0.412055641412735
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,151,0.4143431782722473
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,152,0.41147077083587646
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,153,0.4129188656806946
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,154,0.4264748692512512
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,155,0.42005181312561035
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,156,0.39581790566444397
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,157,0.42463254928588867
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,158,0.42168092727661133
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,159,0.42358696460723877
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,160,0.43099215626716614
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,161,0.44337260723114014
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,162,0.4187249541282654
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,163,0.42687880992889404
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,164,0.4439805746078491
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,165,0.44086164236068726
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,166,0.4364195168018341
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,167,0.4458887279033661
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,168,0.43310481309890747
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,169,0.44186872243881226
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,170,0.4512190520763397
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,171,0.44108763337135315
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,172,0.4492070972919464
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,173,0.456656813621521
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,174,0.44685137271881104
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,175,0.45169568061828613
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,176,0.46373873949050903
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,177,0.4571950137615204
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,178,0.4546149671077728
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,179,0.4626457989215851
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,180,0.47189611196517944
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,181,0.47145965695381165
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,182,0.4701595902442932
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,183,0.47167474031448364
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,184,0.46745574474334717
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,185,0.48163214325904846
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,186,0.47328346967697144
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,187,0.470761775970459
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,188,0.48459699749946594
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,189,0.4594876170158386
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,190,0.4693272113800049
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,191,0.46050289273262024
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,192,0.47147136926651
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,193,0.4622284173965454
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,194,0.48279839754104614
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,195,0.4878259003162384
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,196,0.4720463156700134
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,197,0.48740315437316895
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,198,0.4837610721588135
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,199,0.4959128201007843
+W-REINFORCE-Abstain (α = 0.1),actor/entropy,200,0.46746909618377686
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,1,-0.0205078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,2,0.017578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,3,0.0517578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,4,0.130859375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,5,0.283203125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,6,0.1708984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,7,0.05078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,8,0.083984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,9,0.2529296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,10,0.134765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,11,0.052734375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,12,0.1474609375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,13,0.119140625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,14,0.1953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,15,0.205078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,16,0.0810546875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,17,0.072265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,18,0.1220703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,19,0.115234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,20,0.23046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,21,0.1572265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,22,0.203125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,23,0.203125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,24,0.2021484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,25,0.197265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,26,0.2421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,27,0.40625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,28,0.2490234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,29,0.107421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,30,0.162109375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,31,0.1259765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,32,0.146484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,33,0.076171875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,34,0.0185546875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,35,0.3203125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,36,0.2666015625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,37,0.3515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,38,0.228515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,39,0.2197265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,40,0.2998046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,41,0.4580078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,42,0.365234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,43,0.1904296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,44,0.251953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,45,0.2392578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,46,0.2705078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,47,0.2548828125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,48,0.2265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,49,0.2568359375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,50,0.25
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,51,0.28515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,52,0.2607421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,53,0.2353515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,54,0.1259765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,55,0.1513671875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,56,0.1328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,57,0.0947265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,58,0.13671875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,59,0.130859375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,60,0.2490234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,61,0.2236328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,62,0.248046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,63,0.337890625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,64,0.361328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,65,0.3193359375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,66,0.4482421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,67,0.3056640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,68,0.384765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,69,0.4345703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,70,0.3779296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,71,0.380859375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,72,0.2275390625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,73,0.3515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,74,0.3251953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,75,0.27734375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,76,0.3291015625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,77,0.26953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,78,0.265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,79,0.2421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,80,0.2783203125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,81,0.330078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,82,0.33984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,83,0.2998046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,84,0.369140625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,85,0.3115234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,86,0.4091796875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,87,0.3515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,88,0.39453125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,89,0.31640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,90,0.3056640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,91,0.375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,92,0.31640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,93,0.3232421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,94,0.3330078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,95,0.3544921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,96,0.36328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,97,0.419921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,98,0.38671875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,99,0.47265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,100,0.498046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,101,0.3642578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,102,0.4111328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,103,0.4169921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,104,0.4970703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,105,0.4248046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,106,0.4169921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,107,0.46875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,108,0.4287109375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,109,0.3232421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,110,0.3681640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,111,0.2919921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,112,0.35546875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,113,0.3251953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,114,0.3681640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,115,0.341796875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,116,0.306640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,117,0.2607421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,118,0.34765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,119,0.4560546875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,120,0.4287109375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,121,0.5380859375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,122,0.46875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,123,0.5234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,124,0.4736328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,125,0.4990234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,126,0.4833984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,127,0.2880859375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,128,0.361328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,129,0.3828125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,130,0.4931640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,131,0.40234375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,132,0.439453125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,133,0.4453125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,134,0.4912109375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,135,0.4873046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,136,0.486328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,137,0.4833984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,138,0.447265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,139,0.48046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,140,0.5029296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,141,0.44921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,142,0.423828125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,143,0.4150390625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,144,0.3486328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,145,0.4052734375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,146,0.3681640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,147,0.3232421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,148,0.3447265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,149,0.34375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,150,0.4052734375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,151,0.501953125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,152,0.5654296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,153,0.572265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,154,0.6044921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,155,0.4697265625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,156,0.58984375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,157,0.4931640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,158,0.5244140625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,159,0.509765625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,160,0.568359375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,161,0.4619140625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,162,0.4931640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,163,0.4599609375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,164,0.4345703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,165,0.3271484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,166,0.3974609375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,167,0.357421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,168,0.4306640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,169,0.42578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,170,0.43359375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,171,0.4736328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,172,0.470703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,173,0.49609375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,174,0.580078125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,175,0.5146484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,176,0.470703125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,177,0.4482421875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,178,0.5400390625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,179,0.4873046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,180,0.462890625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,181,0.5791015625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,182,0.5771484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,183,0.5361328125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,184,0.587890625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,185,0.498046875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,186,0.4931640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,187,0.4677734375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,188,0.5029296875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,189,0.525390625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,190,0.5556640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,191,0.5400390625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,192,0.46875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,193,0.517578125
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,194,0.4912109375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,195,0.46484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,196,0.544921875
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,197,0.4931640625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,198,0.5146484375
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,199,0.53515625
+W-REINFORCE-Abstain (α = 0.3),critic/score/mean,200,0.5107421875
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,1,0.6685149669647217
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,2,0.6169246435165405
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,3,0.652958869934082
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,4,0.5996494293212891
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,5,0.5458501577377319
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,6,0.5607751607894897
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,7,0.5764013528823853
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,8,0.577335774898529
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,9,0.5488719344139099
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,10,0.652779221534729
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,11,0.7071717977523804
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,12,0.6577686071395874
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,13,0.6567819118499756
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,14,0.64229816198349
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,15,0.6819227337837219
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,16,0.6594746112823486
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,17,0.594454288482666
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,18,0.5513526201248169
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,19,0.5660263299942017
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,20,0.5100476145744324
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,21,0.5142038464546204
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,22,0.4725838899612427
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,23,0.5037105679512024
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,24,0.4510021209716797
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,25,0.48767685890197754
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,26,0.42659100890159607
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,27,0.42058122158050537
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,28,0.43708065152168274
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,29,0.43119993805885315
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,30,0.4634622633457184
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,31,0.5277833938598633
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,32,0.5285719037055969
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,33,0.5430944561958313
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,34,0.5621987581253052
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,35,0.49518847465515137
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,36,0.4435819089412689
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,37,0.42171987891197205
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,38,0.424083411693573
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,39,0.40735721588134766
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,40,0.3710232377052307
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,41,0.340349942445755
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,42,0.3458554148674011
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,43,0.3677133619785309
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,44,0.38697078824043274
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,45,0.41441789269447327
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,46,0.36991846561431885
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,47,0.3698975443840027
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,48,0.42118778824806213
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,49,0.44593098759651184
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,50,0.41604334115982056
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,51,0.37874075770378113
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,52,0.354771226644516
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,53,0.3535350263118744
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,54,0.32489585876464844
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,55,0.2771301567554474
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,56,0.22460006177425385
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,57,0.22106042504310608
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,58,0.2149401307106018
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,59,0.21005742251873016
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,60,0.221638023853302
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,61,0.2299300879240036
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,62,0.22359099984169006
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,63,0.2294594645500183
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,64,0.2561587393283844
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,65,0.2558284103870392
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,66,0.23239493370056152
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,67,0.25131186842918396
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,68,0.21237081289291382
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,69,0.19726233184337616
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,70,0.20647022128105164
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,71,0.2133585512638092
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,72,0.22350971400737762
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,73,0.177726149559021
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,74,0.20931865274906158
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,75,0.20548264682292938
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,76,0.17497000098228455
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,77,0.18690472841262817
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,78,0.18157751858234406
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,79,0.17320382595062256
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,80,0.17826084792613983
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,81,0.1999480277299881
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,82,0.1970965564250946
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,83,0.20863474905490875
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,84,0.2039327621459961
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,85,0.20487579703330994
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,86,0.2000708132982254
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,87,0.22733673453330994
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,88,0.22886055707931519
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,89,0.2345554232597351
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,90,0.23764899373054504
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,91,0.2317536324262619
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,92,0.25085803866386414
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,93,0.2657053768634796
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,94,0.2556811571121216
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,95,0.24282285571098328
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,96,0.2538662850856781
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,97,0.2540021240711212
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,98,0.24972808361053467
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,99,0.25165796279907227
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,100,0.2349594384431839
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,101,0.24971428513526917
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,102,0.23780448734760284
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,103,0.23143763840198517
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,104,0.19080664217472076
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,105,0.21807268261909485
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,106,0.21719878911972046
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,107,0.19770550727844238
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,108,0.1802285760641098
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,109,0.18922671675682068
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,110,0.17792396247386932
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,111,0.178060844540596
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,112,0.1775692105293274
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,113,0.1631130874156952
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,114,0.18908308446407318
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,115,0.18973922729492188
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,116,0.2025364339351654
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,117,0.17359305918216705
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,118,0.20549866557121277
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,119,0.1868032068014145
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,120,0.2067856639623642
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,121,0.19012944400310516
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,122,0.1944907158613205
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,123,0.18875737488269806
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,124,0.18291673064231873
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,125,0.20653288066387177
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,126,0.2122008055448532
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,127,0.2471657246351242
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,128,0.22891978919506073
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,129,0.2308724969625473
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,130,0.21685878932476044
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,131,0.2332906723022461
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,132,0.2305080145597458
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,133,0.26004672050476074
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,134,0.22865135967731476
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,135,0.23537512123584747
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,136,0.25833064317703247
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,137,0.24944734573364258
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,138,0.2817349433898926
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,139,0.26274043321609497
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,140,0.23945359885692596
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,141,0.27664098143577576
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,142,0.2628311812877655
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,143,0.2698630094528198
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,144,0.2685747444629669
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,145,0.2516024708747864
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,146,0.27638161182403564
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,147,0.27324849367141724
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,148,0.2929471731185913
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,149,0.27834418416023254
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,150,0.2561069428920746
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,151,0.22339874505996704
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,152,0.20463864505290985
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,153,0.22317056357860565
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,154,0.2060980498790741
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,155,0.20849959552288055
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,156,0.20004403591156006
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,157,0.21771086752414703
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,158,0.18743562698364258
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,159,0.21240724623203278
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,160,0.19965682923793793
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,161,0.19546853005886078
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,162,0.18262003362178802
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,163,0.1873013824224472
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,164,0.18594610691070557
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,165,0.20078681409358978
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,166,0.18752436339855194
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,167,0.18584024906158447
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,168,0.16084548830986023
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,169,0.17495085299015045
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,170,0.16010786592960358
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,171,0.15261077880859375
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,172,0.1648847907781601
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,173,0.15936456620693207
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,174,0.16923129558563232
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,175,0.15336470305919647
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,176,0.1968904733657837
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,177,0.18926191329956055
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,178,0.16282857954502106
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,179,0.19483722746372223
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,180,0.1800765097141266
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,181,0.17564350366592407
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,182,0.1764805167913437
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,183,0.19012007117271423
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,184,0.195716992020607
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,185,0.21646255254745483
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,186,0.22801777720451355
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,187,0.2510274052619934
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,188,0.22819706797599792
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,189,0.24391838908195496
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,190,0.22809094190597534
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,191,0.2395765781402588
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,192,0.24090787768363953
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,193,0.2550969123840332
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,194,0.24638904631137848
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,195,0.23450586199760437
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,196,0.21018710732460022
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,197,0.2447952777147293
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,198,0.2570815682411194
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,199,0.262088418006897
+W-REINFORCE-Abstain (α = 0.3),actor/entropy,200,0.24742865562438965
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,1,-0.0283203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,2,0.03515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,3,0.03515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,4,0.1171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,5,0.271484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,6,0.1806640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,7,0.087890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,8,0.0859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,9,0.2919921875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,10,0.2197265625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,11,0.146484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,12,0.2490234375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,13,0.2509765625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,14,0.263671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,15,0.2470703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,16,0.1943359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,17,0.1630859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,18,0.1220703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,19,0.2099609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,20,0.287109375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,21,0.1826171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,22,0.240234375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,23,0.2431640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,24,0.2060546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,25,0.212890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,26,0.2392578125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,27,0.4609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,28,0.3212890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,29,0.166015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,30,0.220703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,31,0.1455078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,32,0.232421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,33,0.1416015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,34,0.0693359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,35,0.3486328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,36,0.2841796875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,37,0.298828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,38,0.26171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,39,0.2666015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,40,0.3154296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,41,0.46875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,42,0.37890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,43,0.2099609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,44,0.2744140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,45,0.2666015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,46,0.296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,47,0.271484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,48,0.26953125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,49,0.2978515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,50,0.2705078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,51,0.236328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,52,0.2705078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,53,0.234375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,54,0.259765625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,55,0.2880859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,56,0.4111328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,57,0.306640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,58,0.443359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,59,0.4111328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,60,0.458984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,61,0.4326171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,62,0.4033203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,63,0.4501953125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,64,0.529296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,65,0.4267578125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,66,0.455078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,67,0.3974609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,68,0.4521484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,69,0.484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,70,0.359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,71,0.3896484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,72,0.3525390625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,73,0.4658203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,74,0.41796875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,75,0.4423828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,76,0.4130859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,77,0.4755859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,78,0.4013671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,79,0.43359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,80,0.44140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,81,0.345703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,82,0.46484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,83,0.369140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,84,0.423828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,85,0.46484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,86,0.494140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,87,0.4736328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,88,0.306640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,89,0.25390625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,90,0.1982421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,91,0.4228515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,92,0.4306640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,93,0.4482421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,94,0.435546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,95,0.392578125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,96,0.4033203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,97,0.4619140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,98,0.376953125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,99,0.4921875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,100,0.478515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,101,0.3984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,102,0.4228515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,103,0.421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,104,0.51171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,105,0.4599609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,106,0.3779296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,107,0.5146484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,108,0.46484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,109,0.4287109375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,110,0.455078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,111,0.44140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,112,0.482421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,113,0.48828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,114,0.4619140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,115,0.529296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,116,0.56640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,117,0.494140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,118,0.5048828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,119,0.5810546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,120,0.484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,121,0.62890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,122,0.529296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,123,0.5361328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,124,0.5244140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,125,0.5
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,126,0.58984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,127,0.4609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,128,0.583984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,129,0.5146484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,130,0.6083984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,131,0.4541015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,132,0.5341796875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,133,0.48046875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,134,0.5908203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,135,0.580078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,136,0.6083984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,137,0.53515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,138,0.5146484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,139,0.5732421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,140,0.5712890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,141,0.45703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,142,0.4453125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,143,0.5458984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,144,0.43359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,145,0.46875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,146,0.4833984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,147,0.4599609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,148,0.513671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,149,0.5068359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,150,0.5263671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,151,0.5771484375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,152,0.5751953125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,153,0.5791015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,154,0.6328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,155,0.5068359375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,156,0.650390625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,157,0.5419921875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,158,0.5751953125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,159,0.51171875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,160,0.572265625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,161,0.513671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,162,0.5263671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,163,0.5234375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,164,0.5390625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,165,0.4375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,166,0.5546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,167,0.5439453125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,168,0.4892578125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,169,0.59765625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,170,0.515625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,171,0.58203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,172,0.587890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,173,0.640625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,174,0.7060546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,175,0.580078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,176,0.5224609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,177,0.4892578125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,178,0.6083984375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,179,0.55078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,180,0.548828125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,181,0.6220703125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,182,0.5908203125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,183,0.61328125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,184,0.6416015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,185,0.552734375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,186,0.5244140625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,187,0.5654296875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,188,0.5732421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,189,0.6865234375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,190,0.671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,191,0.6337890625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,192,0.6015625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,193,0.5859375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,194,0.560546875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,195,0.5849609375
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,196,0.650390625
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,197,0.57421875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,198,0.5888671875
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,199,0.580078125
+W-REINFORCE-Abstain (α = 0.5),critic/score/mean,200,0.5673828125
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,1,0.6759212017059326
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,2,0.6125280857086182
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,3,0.6425136923789978
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,4,0.6026380658149719
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,5,0.5047889351844788
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,6,0.510965883731842
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,7,0.565182089805603
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,8,0.5200110077857971
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,9,0.5012856721878052
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,10,0.5116485953330994
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,11,0.5250629186630249
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,12,0.4987841844558716
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,13,0.4675779938697815
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,14,0.4875226616859436
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,15,0.5275605916976929
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,16,0.48201242089271545
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,17,0.5090939402580261
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,18,0.4930066764354706
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,19,0.51629638671875
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,20,0.5144587755203247
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,21,0.5218302607536316
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,22,0.463646799325943
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,23,0.5302128791809082
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,24,0.4788854122161865
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,25,0.5115655660629272
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,26,0.44887152314186096
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,27,0.4340181052684784
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,28,0.45469674468040466
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,29,0.44922780990600586
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,30,0.4735969305038452
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,31,0.5133194923400879
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,32,0.492867648601532
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,33,0.5225530862808228
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,34,0.5576972365379333
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,35,0.5039052963256836
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,36,0.5085263848304749
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,37,0.4934113025665283
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,38,0.4708058834075928
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,39,0.40834495425224304
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,40,0.3698920011520386
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,41,0.33503860235214233
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,42,0.3395879566669464
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,43,0.329445481300354
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,44,0.35965031385421753
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,45,0.3782510757446289
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,46,0.3509400486946106
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,47,0.38189876079559326
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,48,0.42431506514549255
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,49,0.4357444941997528
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,50,0.39815646409988403
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,51,0.43723243474960327
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,52,0.40997469425201416
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,53,0.49427032470703125
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,54,0.5087693929672241
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,55,0.466708779335022
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,56,0.4010920524597168
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,57,0.42873573303222656
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,58,0.4504249095916748
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,59,0.43983301520347595
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,60,0.41592007875442505
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,61,0.38606390357017517
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,62,0.38895460963249207
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,63,0.36364129185676575
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,64,0.34636807441711426
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,65,0.3778460621833801
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,66,0.3286643922328949
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,67,0.35797959566116333
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,68,0.34639793634414673
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,69,0.34929683804512024
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,70,0.3687475621700287
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,71,0.354322224855423
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,72,0.38448041677474976
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,73,0.3255193531513214
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,74,0.34200116991996765
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,75,0.33136051893234253
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,76,0.4168928861618042
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,77,0.3729284405708313
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,78,0.3399404287338257
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,79,0.31328633427619934
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,80,0.2951206862926483
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,81,0.32720670104026794
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,82,0.286348819732666
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,83,0.37061432003974915
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,84,0.3220081329345703
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,85,0.2924357056617737
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,86,0.28839701414108276
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,87,0.2961735725402832
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,88,0.40416085720062256
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,89,0.45123201608657837
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,90,0.48099055886268616
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,91,0.33509397506713867
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,92,0.3314862847328186
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,93,0.2708776593208313
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,94,0.28794533014297485
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,95,0.2750661075115204
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,96,0.28881022334098816
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,97,0.28096747398376465
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,98,0.30692145228385925
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,99,0.32423335313796997
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,100,0.2869035601615906
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,101,0.3677350878715515
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,102,0.3707118034362793
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,103,0.3491426706314087
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,104,0.27575692534446716
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,105,0.330843448638916
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,106,0.3325842320919037
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,107,0.3192322254180908
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,108,0.282297283411026
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,109,0.3225709795951843
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,110,0.3473320007324219
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,111,0.3422016203403473
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,112,0.3128047585487366
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,113,0.2664450705051422
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,114,0.27623251080513
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,115,0.28215399384498596
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,116,0.2575298845767975
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,117,0.24684031307697296
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,118,0.2573243975639343
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,119,0.23974287509918213
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,120,0.2906672954559326
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,121,0.22658665478229523
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,122,0.26707953214645386
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,123,0.3036683201789856
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,124,0.2578246593475342
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,125,0.26921015977859497
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,126,0.2568707764148712
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,127,0.2720187306404114
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,128,0.23472289741039276
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,129,0.26785674691200256
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,130,0.24233998358249664
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,131,0.30143076181411743
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,132,0.27652227878570557
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,133,0.30491676926612854
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,134,0.23416316509246826
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,135,0.22410157322883606
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,136,0.20351634919643402
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,137,0.22234217822551727
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,138,0.20654764771461487
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,139,0.19861111044883728
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,140,0.1822701096534729
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,141,0.21372365951538086
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,142,0.20742608606815338
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,143,0.19775329530239105
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,144,0.22130107879638672
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,145,0.20658288896083832
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,146,0.20675234496593475
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,147,0.21102824807167053
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,148,0.19034847617149353
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,149,0.17765399813652039
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,150,0.17186610400676727
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,151,0.17419461905956268
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,152,0.16394026577472687
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,153,0.17520228028297424
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,154,0.14891743659973145
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,155,0.16240885853767395
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,156,0.13588833808898926
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,157,0.18955519795417786
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,158,0.15076851844787598
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,159,0.1864459067583084
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,160,0.17171016335487366
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,161,0.17551419138908386
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,162,0.17227813601493835
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,163,0.1783527433872223
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,164,0.18197853863239288
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,165,0.22318048775196075
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,166,0.17096351087093353
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,167,0.19021934270858765
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,168,0.16778193414211273
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,169,0.17490547895431519
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,170,0.18284237384796143
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,171,0.1654527336359024
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,172,0.17385904490947723
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,173,0.1624525636434555
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,174,0.15444743633270264
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,175,0.17249590158462524
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,176,0.19665440917015076
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,177,0.2207191437482834
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,178,0.19605684280395508
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,179,0.2178288996219635
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,180,0.21721842885017395
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,181,0.2004932016134262
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,182,0.1913781464099884
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,183,0.165827676653862
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,184,0.1734587550163269
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,185,0.2256161868572235
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,186,0.20621225237846375
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,187,0.20211340487003326
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,188,0.1673063337802887
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,189,0.1524026244878769
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,190,0.14236029982566833
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,191,0.15400704741477966
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,192,0.16900166869163513
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,193,0.16537582874298096
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,194,0.18162594735622406
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,195,0.16122737526893616
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,196,0.14971208572387695
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,197,0.1760246604681015
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,198,0.17769867181777954
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,199,0.18041527271270752
+W-REINFORCE-Abstain (α = 0.5),actor/entropy,200,0.19561605155467987

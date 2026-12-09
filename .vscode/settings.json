@@ -1,0 +1,21 @@
+{
+    "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.editor",
+        "*.html": "default",
+        "file:/**/*.csv": "jupyter-data-wrangler",
+        "file:/**/*.parquet": "jupyter-data-wrangler",
+        "file:/**/*.jsonl": "jupyter-data-wrangler"
+    },
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "gaivi_scripts": true,
+        "nsrabstain_backup": true,
+        "verl": true,
+        "vllm": true,
+    }
+}

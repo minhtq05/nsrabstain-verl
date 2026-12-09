@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccccccccccccc}
+\toprule
+ & \multicolumn{5}{c}{TriviaQA} & \multicolumn{5}{c}{NQ-Open} & \multicolumn{5}{c}{PopQA} &  \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+Method & A & H & Ab & T & $\frac{A}{A+H}$ & A & H & Ab & T & $\frac{A}{A+H}$ & A & H & Ab & T & $\frac{A}{A+H}$ & Collapse \\
+\midrule
+Base & 29.8$^{*}$ & 67.5$^{*}$ & 2.6$^{*}$ & -37.7$^{*}$ & 30.6$^{*}$ & 11.5$^{*}$ & 66.1$^{*}$ & 22.4$^{*}$ & -54.7$^{*}$ & 14.8$^{*}$ & 6.3$^{*}$ & 75.8$^{*}$ & 17.8$^{*}$ & -69.5$^{*}$ & 7.7$^{*}$ & n/a \\
+GRPO & 32.6 & 28.7 & 38.7 & 3.9 & 53.2 & 15.3 & 37.0 & 47.6 & -21.6 & 29.3 & 10.4 & 18.9 & 70.8 & -8.5 & 35.6 & -- \\
+NSR-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 25 \\
+W-REINFORCE-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & -- & 50 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Main comparison, greedy decoding with the abstain prompt. A = accuracy, H = hallucination (wrong), Ab = abstention, T = A $-$ H, A/(A+H) = accuracy among attempted questions (percent). $^{*}$ = paired-bootstrap 95\% CI of the difference from GRPO excludes 0. $^{\dagger}$ = the same for W-REINFORCE-Abstain vs NSR-Abstain. Collapse = first dynamics step with known-bin answer rate below 50\% (-- = never; rec. = back above 50\% at the final step).}
+\label{tab:table1_main}
+\end{table*}

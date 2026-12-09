@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccccccccc}
+\toprule
+ & \multicolumn{4}{c}{TriviaQA} & \multicolumn{4}{c}{NQ-Open} & \multicolumn{4}{c}{PopQA} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Quantity & NSR & W-R & $\Delta$ & 95\% CI & NSR & W-R & $\Delta$ & 95\% CI & NSR & W-R & $\Delta$ & 95\% CI \\
+\midrule
+known-bin Ab & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] \\
+known-bin A & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] \\
+unknown-bin H & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] \\
+partial-bin Ab & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] \\
+all A & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] \\
+all H & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] \\
+all Ab & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] & 100.0 & 100.0 & +0.0 & [+0.0, +0.0] \\
+all T & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] & 0.0 & 0.0 & +0.0 & [+0.0, +0.0] \\
+\bottomrule
+\end{tabular}
+}
+\caption{SQ3: W-REINFORCE-Abstain (W-R, $\alpha$ = 0.1) vs NSR-Abstain (NSR), greedy, abstain prompt (percent). $\Delta$ = W-R $-$ NSR with its paired-bootstrap 95\% CI (1000 resamples over shared questions); $^{\dagger}$ = CI excludes 0. H4 expects $\Delta$ $<$ 0 for known-bin Ab; H3 expects NSR-Abstain to abstain more on known questions than both other methods (vs GRPO: Table 2).}
+\label{tab:tableA9_nsr_vs_wreinforce}
+\end{table*}

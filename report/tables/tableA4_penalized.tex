@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{TriviaQA} & \multicolumn{3}{c}{NQ-Open} & \multicolumn{3}{c}{PopQA} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & t=0.5 & t=0.75 & t=0.9 & t=0.5 & t=0.75 & t=0.9 & t=0.5 & t=0.75 & t=0.9 \\
+\midrule
+Base & -37.7$^{*}$ & -172.8$^{*}$ & -578.1$^{*}$ & -54.7$^{*}$ & -187.0$^{*}$ & -583.9$^{*}$ & -69.5$^{*}$ & -221.2$^{*}$ & -676.4$^{*}$ \\
+GRPO & 3.9 & -53.5 & -225.7 & -21.6 & -95.6 & -317.7 & -8.5 & -46.2 & -159.3 \\
+NSR-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ \\
+W-REINFORCE-Abstain & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Penalized score A $-$ t/(1$-$t)$\cdot$H (percent), greedy, abstain prompt. $^{*}$ = paired-bootstrap 95\% CI of the difference from GRPO excludes 0. $^{\dagger}$ = the same for W-REINFORCE-Abstain vs NSR-Abstain.}
+\label{tab:tableA4_penalized}
+\end{table*}

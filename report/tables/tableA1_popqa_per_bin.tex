@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{known (n=87)} & \multicolumn{3}{c}{partial (n=354)} & \multicolumn{3}{c}{unknown (n=1559)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & A & H & Ab & A & H & Ab & A & H & Ab \\
+\midrule
+Base & 69.0$^{*}$ & 14.9$^{*}$ & 16.1$^{*}$ & 18.1$^{*}$ & 55.4$^{*}$ & 26.6$^{*}$ & 0.1 & 83.9$^{*}$ & 16.0$^{*}$ \\
+GRPO & 94.3 & 0.0 & 5.7 & 34.2 & 21.5 & 44.4 & 0.3 & 19.3 & 80.4 \\
+NSR-Abstain & 0.0$^{*}$ & 0.0 & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ \\
+W-REINFORCE-Abstain & 0.0$^{*}$ & 0.0 & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ & 0.0$^{*}$ & 0.0$^{*}$ & 100.0$^{*}$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{PopQA, per knowledge bin of the base model (greedy, abstain prompt; percent). $^{*}$ = paired-bootstrap 95\% CI of the difference from GRPO excludes 0. $^{\dagger}$ = the same for W-REINFORCE-Abstain vs NSR-Abstain.}
+\label{tab:tableA1_popqa_per_bin}
+\end{table*}

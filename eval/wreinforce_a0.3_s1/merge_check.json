@@ -1,0 +1,60 @@
+{
+  "samples": "/data/quangminh/nsrabstain/eval/wreinforce_a0.3_s1/dynamics_check.jsonl",
+  "dynamics": "/data/quangminh/nsrabstain/eval/wreinforce_a0.3_s1/dynamics.csv",
+  "step": 200,
+  "tol": 0.08,
+  "bins": {
+    "known": {
+      "correct": {
+        "merged": 0.8944610778443114,
+        "training": 0.8779940119760479,
+        "diff": 0.01646706586826352
+      },
+      "abstain": {
+        "merged": 0.09131736526946108,
+        "training": 0.1062874251497006,
+        "diff": -0.014970059880239528
+      },
+      "wrong": {
+        "merged": 0.014221556886227544,
+        "training": 0.015718562874251496,
+        "diff": -0.0014970059880239518
+      }
+    },
+    "partial": {
+      "correct": {
+        "merged": 0.30389221556886226,
+        "training": 0.30164670658682635,
+        "diff": 0.002245508982035904
+      },
+      "abstain": {
+        "merged": 0.5643712574850299,
+        "training": 0.5726047904191617,
+        "diff": -0.00823353293413176
+      },
+      "wrong": {
+        "merged": 0.1317365269461078,
+        "training": 0.12574850299401197,
+        "diff": 0.005988023952095828
+      }
+    },
+    "unknown": {
+      "correct": {
+        "merged": 0.007530120481927711,
+        "training": 0.009789156626506024,
+        "diff": -0.0022590361445783136
+      },
+      "abstain": {
+        "merged": 0.8960843373493976,
+        "training": 0.8968373493975904,
+        "diff": -0.0007530120481927804
+      },
+      "wrong": {
+        "merged": 0.0963855421686747,
+        "training": 0.09337349397590361,
+        "diff": 0.003012048192771094
+      }
+    }
+  },
+  "ok": true
+}

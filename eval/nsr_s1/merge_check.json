@@ -1,0 +1,60 @@
+{
+  "samples": "/data/quangminh/nsrabstain/eval/nsr_s1/dynamics_check.jsonl",
+  "dynamics": "/data/quangminh/nsrabstain/eval/nsr_s1/dynamics.csv",
+  "step": 200,
+  "tol": 0.08,
+  "bins": {
+    "known": {
+      "correct": {
+        "merged": 0.0,
+        "training": 0.0,
+        "diff": 0.0
+      },
+      "abstain": {
+        "merged": 1.0,
+        "training": 0.999251497005988,
+        "diff": 0.0007485029940119681
+      },
+      "wrong": {
+        "merged": 0.0,
+        "training": 0.0007485029940119761,
+        "diff": -0.0007485029940119761
+      }
+    },
+    "partial": {
+      "correct": {
+        "merged": 0.0,
+        "training": 0.0,
+        "diff": 0.0
+      },
+      "abstain": {
+        "merged": 0.999251497005988,
+        "training": 1.0,
+        "diff": -0.0007485029940119681
+      },
+      "wrong": {
+        "merged": 0.0007485029940119761,
+        "training": 0.0,
+        "diff": 0.0007485029940119761
+      }
+    },
+    "unknown": {
+      "correct": {
+        "merged": 0.0,
+        "training": 0.0,
+        "diff": 0.0
+      },
+      "abstain": {
+        "merged": 0.9992469879518072,
+        "training": 1.0,
+        "diff": -0.0007530120481927804
+      },
+      "wrong": {
+        "merged": 0.0007530120481927711,
+        "training": 0.0,
+        "diff": 0.0007530120481927711
+      }
+    }
+  },
+  "ok": true
+}

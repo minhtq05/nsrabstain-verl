@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Run & collapsed & first step $<$ 50\% & min known answer rate & final step & final known answer rate & recovered \\
+\midrule
+GRPO (grpo\_s1) & no & -- & 95.6 & 200 & 98.8 & -- \\
+NSR-Abstain (nsr\_s1) & yes & 25 & 0.0 & 200 & 0.1 & no \\
+W-REINFORCE-Abstain (wreinforce\_a0.1\_s1) & yes & 50 & 0.0 & 200 & 0.1 & no \\
+\bottomrule
+\end{tabular}
+}
+\caption{Collapse criterion on the dynamics set's known questions (answer rate = 1 $-$ abstention, 8 samples at T = 1.0 per question, every 25 steps).}
+\label{tab:tableA5_collapse}
+\end{table*}

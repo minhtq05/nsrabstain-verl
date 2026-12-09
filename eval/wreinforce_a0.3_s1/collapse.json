@@ -1,0 +1,9 @@
+{
+  "run": "wreinforce_a0.3_s1",
+  "collapsed": false,
+  "first_collapse_step": null,
+  "final_step": 200,
+  "final_known_answer_rate": 0.8937125748502994,
+  "min_known_answer_rate": 0.6377245508982036,
+  "recovered_by_final": false
+}

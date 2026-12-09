@@ -1,0 +1,9 @@
+{
+  "run": "grpo_s1",
+  "collapsed": false,
+  "first_collapse_step": null,
+  "final_step": 200,
+  "final_known_answer_rate": 0.9880239520958084,
+  "min_known_answer_rate": 0.9558383233532934,
+  "recovered_by_final": false
+}

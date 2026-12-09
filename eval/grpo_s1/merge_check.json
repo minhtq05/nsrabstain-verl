@@ -1,0 +1,60 @@
+{
+  "samples": "/data/quangminh/nsrabstain/eval/grpo_s1/dynamics_check.jsonl",
+  "dynamics": "/data/quangminh/nsrabstain/eval/grpo_s1/dynamics.csv",
+  "step": 200,
+  "tol": 0.08,
+  "bins": {
+    "known": {
+      "correct": {
+        "merged": 0.9550898203592815,
+        "training": 0.9670658682634731,
+        "diff": -0.0119760479041916
+      },
+      "abstain": {
+        "merged": 0.0187125748502994,
+        "training": 0.011976047904191617,
+        "diff": 0.006736526946107782
+      },
+      "wrong": {
+        "merged": 0.02619760479041916,
+        "training": 0.020958083832335328,
+        "diff": 0.005239520958083832
+      }
+    },
+    "partial": {
+      "correct": {
+        "merged": 0.4812874251497006,
+        "training": 0.46781437125748504,
+        "diff": 0.013473053892215536
+      },
+      "abstain": {
+        "merged": 0.2844311377245509,
+        "training": 0.2844311377245509,
+        "diff": 0.0
+      },
+      "wrong": {
+        "merged": 0.2342814371257485,
+        "training": 0.24775449101796407,
+        "diff": -0.013473053892215564
+      }
+    },
+    "unknown": {
+      "correct": {
+        "merged": 0.01581325301204819,
+        "training": 0.012048192771084338,
+        "diff": 0.0037650602409638537
+      },
+      "abstain": {
+        "merged": 0.7055722891566265,
+        "training": 0.6965361445783133,
+        "diff": 0.009036144578313254
+      },
+      "wrong": {
+        "merged": 0.2786144578313253,
+        "training": 0.2914156626506024,
+        "diff": -0.012801204819277101
+      }
+    }
+  },
+  "ok": true
+}
