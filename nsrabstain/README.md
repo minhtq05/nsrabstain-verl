@@ -78,7 +78,7 @@ Temp files (`TMPDIR`, Ray's `RAY_TMPDIR`) go to a job-private `/tmp/<netid>_<job
 | 5 probing | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/probe.sbatch` (add `--export=ALL,UNKNOWN_FRACS="0.2 0.8"` for SQ4; trim via `PARTIAL_PER_LEVEL=340,MIN_MEAN_P_HAT=0.5`, `TRIM=none` disables; rebuild splits only with `SKIP_PROBE=1`) | `data/final/composition.md` (train 7,996, mean p̂ > 0.5; trim line and p̂ histogram; table of probe samples that hit the 64-token limit) |
 | 6 base eval + audit | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/base_eval.sbatch` | Unknown-bin abstain ≥ 2%. Fill `eval/base/audit.csv`, then `python eval/audit.py score --csv audit.csv` (FN and FP < 5%) |
 | 7–8 checks | `sbatch ~/nsrabstain-verl/nsrabstain/slurm/check.sbatch` | unit PASS; smoke PASS ×3 (advantages match rewards); speed: s/step and peak memory |
-| 9 pilot | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`) | The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log |
+| ~~9 pilot~~ | ~~`bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,STEPS=100,EXP_SUFFIX=_pilot --time=01:00:00` (same for `METHOD=nsr`)~~ | ~~The short time limit forces a resume in job 2; per-bin answer rate every 25 steps in the log~~ |
 | 10 main | `bash ~/nsrabstain-verl/nsrabstain/slurm/submit_chain.sh 2 --export=ALL,METHOD=grpo,PRUNE=ckpt` (then `nsr`, then `wreinforce`); 200 steps by default (DEVIATIONS 4.7). The evaluation (step 11) runs at the end of the same job; `PRUNE=ckpt` then deletes `checkpoints/` (DEVIATIONS 5.6) | `runs/<exp>/DONE`, `hf_final/`, `eval/<exp>/EVAL_DONE` |
 | 11 eval | Automatic after training (`EVAL_AFTER=1`). By hand, or for the base model: `sbatch --export=ALL,EXPS="base grpo_s1 nsr_s1 wreinforce_a0.1_s1" ~/nsrabstain-verl/nsrabstain/slurm/eval.sbatch` (add `PRUNE=ckpt\|all` to prune later) | `eval/<exp>/{<set>.jsonl, <set>.forced_n16.jsonl, <set>.abstain_n16.jsonl, summary.json}` |
 | 12 extensions | `METHOD=wreinforce,ALPHA=0.05` / `0.25`; `SEED=2,3` (SQ4 and the Llama replication are dropped, DEVIATIONS 7) | — |
@@ -117,7 +117,7 @@ python nsrabstain/eval/report.py --eval_root ./eval_out --out_dir ./report \
 | Output | Content |
 |---|---|
 | `fig1_dynamics_per_bin` | Figure 1: 3 bins × 3 methods, stacked correct / wrong / abstain over training; dashed collapse line, ▼ first step below 50% |
-| `fig2_answer_rate_vs_phat` | Figure 2: greedy in-domain answer rate at the 17 p̂ levels; (a) base + 3 methods with predicted thresholds, (b) α sweep (only with `--alpha`) |
+| `fig2_answer_rate_vs_phat` | Figure 2: greedy in-domain answer rate at the 17 p̂ levels; (a) base, GRPO, NSR-Abstain and every W-REINFORCE-Abstain α with predicted thresholds, (b) α sweep alone (only with `--alpha`) |
 | `fig3_appendix_passk_majk` | Appendix: forced-prompt pass@k (top), hallucination of abstain-prompt maj@k (bottom), one column per benchmark |
 | `fig4_appendix_training_curves` | Appendix: mean training reward and rollout entropy |
 | `fig5_rollout_outcomes` | Every step: training rollouts correct / wrong / abstain (stacked), and the share truncated at 64 tokens / without a box; shows the collapse cascade that Fig. 1 (every 25 steps) draws as one segment |

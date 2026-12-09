@@ -5,8 +5,9 @@ make_figs_mock.py, which uses made-up numbers).
                                the in-training dynamics evaluation (8 samples at T=1.0 per dynamics question).
                                Bands stack correct, wrong, abstain, so the top of the red band is the answer rate;
                                the dashed line in the known row is the collapse threshold (50%).
-  fig2_answer_rate_vs_phat     greedy in-domain answer rate at each base p-hat level k/16; (a) base + 3 methods
-                               with the predicted thresholds (GRPO 0.5, W-REINFORCE 1/(1+alpha)); (b) alpha sweep.
+  fig2_answer_rate_vs_phat     greedy in-domain answer rate at each base p-hat level k/16; (a) base + GRPO + NSR +
+                               every W-REINFORCE alpha, with the predicted thresholds (GRPO 0.5, W-REINFORCE
+                               1/(1+alpha)); (b) alpha sweep alone.
   fig3_appendix_passk_majk     top: pass@k with the forced-answer prompt (knowledge retention); bottom:
                                hallucination of maj@k with the abstain prompt; one column per benchmark.
   fig4_appendix_training_curves  mean training reward (critic/score/mean) and rollout entropy (actor/entropy).
@@ -15,7 +16,7 @@ make_figs_mock.py, which uses made-up numbers).
                                cascade that fig 1 (one point per 25 steps) draws as a single segment.
 
 With an alpha sweep (--alpha), figs 1, 3 and 4 show every W-REINFORCE-Abstain alpha as its own method (one-hue
-sequential colours, light -> dark by alpha); fig 2a keeps only the --wreinforce run (alpha_main).
+sequential colours, light -> dark by alpha); so does fig 2a, next to base / GRPO / NSR.
 
 Every figure is written as .png and .pdf, with the plotted numbers as <name>.csv next to it. With several seeds
 per method, curves are seed means.
@@ -194,7 +195,8 @@ def answer_rate_crossings(D, set_name="test_triviaqa"):
 
 
 def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
-    methods = [m for m in D.methods if D.greedy_by_level(m, set_name)]
+    # panel (a): base, GRPO, NSR and every W-REINFORCE-Abstain alpha (one line each; just alpha_main without --alpha)
+    methods = [m for m in D.fig_methods() if D.greedy_by_level(m, set_name)]
     if not methods:
         print("[figs] fig2 skipped: no greedy in-domain eval")
         return {}
@@ -207,15 +209,20 @@ def fig2_answer_rate(D, out_dir, set_name="test_triviaqa"):
         lv = D.greedy_by_level(m, set_name)  # {p: (answer_rate, n)}
         xs = sorted(lv)
         ys = [lv[x][0] for x in xs]
-        a1.plot(xs, ys, label=m, **_line_kw(m))
-        crossings[m] = crossing(xs, ys)
-        rows += [{"panel": "a", "series": m, "p_hat": x, "answer_rate": lv[x][0], "n": lv[x][1]} for x in xs]
-    pred = {"GRPO": 0.5}
-    if "W-REINFORCE-Abstain" in methods:
-        pred["W-REINFORCE-Abstain"] = 1 / (1 + D.alpha_main)
-    for m, t in pred.items():
-        if m in methods:
-            a1.axvline(t, color=M_COL[m], lw=1, ls=DASH, alpha=0.9)
+        a1.plot(xs, ys, label=label(m), **_line_kw(m, D))
+        key = f"alpha={m[1]}" if isinstance(m, tuple) else m
+        crossings[key] = crossing(xs, ys)
+        rows += [{"panel": "a", "series": key, "p_hat": x, "answer_rate": lv[x][0], "n": lv[x][1]} for x in xs]
+    for m in methods:  # predicted thresholds: GRPO 0.5, W-REINFORCE 1/(1+alpha)
+        if m == "GRPO":
+            t = 0.5
+        elif isinstance(m, tuple):
+            t = 1 / (1 + m[1])
+        elif m == "W-REINFORCE-Abstain":
+            t = 1 / (1 + D.alpha_main)
+        else:
+            continue
+        a1.axvline(t, color=color(D, m), lw=1, ls=DASH, alpha=0.9)
     a1.axhline(0.5, color=MUTED, lw=0.8)
     a1.set_title("(a) Main methods" if has_alpha else "Answer rate by base-model accuracy")
     a1.set_xlabel(r"base-model accuracy $\hat p$ (forced prompt, 16 samples)")
