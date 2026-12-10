@@ -5,7 +5,9 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 ## Layout
 | Path | What |
 |---|---|
-| `verl/` (edited in place) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. `utils/tracking.py` keeps one MLflow run per experiment across resumed jobs. |
+| `setup_verl.sh` | Rebuilds `verl/` from upstream verl v0.5.0 (commit `8fdc4d3`): clones it, applies the embedded patch (= `git -C verl diff --full-index HEAD`), and checks every edited file byte for byte. See [Reproducing from scratch](#reproducing-from-scratch). |
+| `requirements.txt` | `pip freeze` of the training conda env (Python 3.10, CUDA 12.4 wheels, Linux x86_64). |
+| `verl/` (edited in place, not in git; rebuild with `setup_verl.sh`) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. `utils/tracking.py` keeps one MLflow run per experiment across resumed jobs. |
 | `nsrabstain/nsrqa/grader.py` | TruthRL's ternary reward with the proposal's rule-based `classify`. This file is the verl custom reward (`compute_score`). |
 | `nsrabstain/nsrqa/prompts.py`, `nsrabstain/nsrqa/data_io.py` | Abstain and forced prompts; verl parquet rows; knowledge bins. |
 | `nsrabstain/data/prepare_data.py` | Downloads TriviaQA, NQ-Open and PopQA, then filters (incl. any alias > 3 normalized words) and samples them into question pools. |
@@ -22,8 +24,49 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 | `nsrabstain/slurm/` | One sbatch per checklist step, plus `submit_chain.sh`. |
 | `nsrabstain/tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
 
+## Reproducing from scratch
+`verl/` is not tracked by this repo's git (it is a separate clone of upstream verl), so a fresh clone of this repo
+does not contain it. Two steps recreate the code and the environment the runs used. You need Linux x86_64, an NVIDIA
+GPU with a CUDA 12 driver, conda and git.
+
+1. **verl.** From the repo root:
+   ```bash
+   bash setup_verl.sh            # or: bash setup_verl.sh /path/to/verl
+   ```
+   This clones upstream verl at commit `8fdc4d3f202f41461f4de9f42a637228e342668b` (tag `v0.5.0`) into `verl/`
+   next to `nsrabstain/` (where `VERL_DIR` in `nsrabstain/config.sh` looks), applies this project's changes to the
+   11 files listed under Layout, and checks each edited file against the git blob id recorded in the patch. The result
+   is identical to the `verl/` the experiments ran on. If the folder already exists, it must be a verl clone at that
+   commit. Files already patched are skipped, so re-running is safe. A file that matches neither v0.5.0 nor the
+   patched version stops the script and is never overwritten. Set `VERL_REPO_URL=...` to clone from a mirror.
+2. **Conda env.** `requirements.txt` is the `pip freeze` of the training env
+   (`/data/quangminh/conda_envs/verl050-py310`): Python 3.10, torch 2.6.0 (CUDA 12.4 wheels), vLLM 0.8.3,
+   xformers 0.0.29.post2, transformers 4.51.3, ray 2.47.1, flash-attn 2.7.4.post1 (a prebuilt
+   `cp310 linux_x86_64` wheel URL), MLflow 3.18.0. It also pins verl as `-e git+...verl.git@8fdc4d3#egg=verl`,
+   which would install an **unpatched** verl into `./src/verl`. Leave that line out and install the patched
+   `verl/` from step 1 instead:
+   ```bash
+   conda create -y -p "$CONDA_ENV_PREFIX" -c conda-forge --override-channels python=3.10 pip
+   conda activate "$CONDA_ENV_PREFIX"
+   grep -v 'egg=verl$' requirements.txt > /tmp/requirements-noverl.txt
+   python -m pip install -r /tmp/requirements-noverl.txt
+   python -m pip install --no-deps -e verl            # the patched clone from step 1
+   python -m pip show verl | grep 'Editable project location'   # must print <this repo>/verl
+   ```
+   Pick any `CONDA_ENV_PREFIX`. The job scripts read `CONDA_ENV_PREFIX` and `CONDA_SH` (your conda's
+   `etc/profile.d/conda.sh`) from the environment, and `NSR_CODE` / `BASE_DIR` / `NSR_ROOT` for the code and output
+   paths (defaults are the GAIVI ones in `nsrabstain/config.sh`). Then `check_verl_patched` (below) confirms that
+   Python imports the patched verl.
+
+After editing anything in `verl/`, refresh the patch embedded in `setup_verl.sh` so it keeps matching (run from the
+repo root):
+```bash
+{ sed '/^: <<.__VERL_PATCH__.$/q' setup_verl.sh; git -C verl diff --full-index HEAD; echo __VERL_PATCH__; } > setup_verl.sh.new \
+    && mv setup_verl.sh.new setup_verl.sh && chmod +x setup_verl.sh
+```
+
 ## Setup (once)
-1. Sync the local verl edits to the cluster clone `~/nsrabstain-verl/verl` (= `/home/q/quangminh/nsrabstain-verl/verl`)
+1. Sync the local verl edits to the cluster clone `~/nsrabstain-verl/verl` (= `/home/q/quangminh/nsrabstain-verl/verl`, git commit ID has to be exactly = `8fdc4d3`)
    with rsync. That folder is the one installed in editable mode in the conda env (`python -m pip show verl` →
    "Editable project location"), so it is the verl the jobs import; `VERL_DIR` in `config.sh` defaults to it. The old
    clone `/data/quangminh/verl_test/verl` from `gaivi_scripts/` is not imported, so files synced there are ignored.
@@ -48,13 +91,17 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
    `dp_actor.py` already contains the autocast + fp16 changes, byte-identical to what
    `gaivi_scripts/patch_verl_autocast.py` + `patch_verl_fp16.py` produce on v0.5.0, so the patch scripts report
    "already applied" on it and are no longer needed.
+   Instead of rsync, you can rebuild the cluster clone with `bash ~/nsrabstain-verl/setup_verl.sh` (after
+   `git pull`). It patches a clean v0.5.0 clone, skips files that already match, and refuses to touch files that
+   differ from both versions.
 2. The code is on GitHub (`minhtq05/nsrabstain-verl`), cloned on GAIVI at `~/nsrabstain-verl/`; update it with
    `git -C ~/nsrabstain-verl pull`. Layout: `~/nsrabstain-verl/nsrabstain/` and `~/nsrabstain-verl/gaivi_scripts/`
    (side by side). `gaivi_scripts/` is in `.gitignore`, so `git pull` does not update it.
    The jobs default to `NSR_CODE=~/nsrabstain-verl/nsrabstain` and find `gaivi_scripts/` next to it; override with
    `NSR_CODE=...` / `GAIVI_SCRIPTS=...` if you move them.
 
-3. MLflow in the training env. Install it without letting pip move the packages verl/vLLM depend on:
+3. MLflow in the training env (an env built from `requirements.txt` already has MLflow 3.18.0; skip this step).
+   Install it without letting pip move the packages verl/vLLM depend on:
    ```bash
    conda activate /data/quangminh/conda_envs/verl050-py310
    pip freeze | grep -iE '^(torch|vllm|xformers|numpy|pandas|pyarrow|protobuf|transformers|ray|tensordict)==' > /tmp/pins.txt
