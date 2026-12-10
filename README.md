@@ -5,22 +5,22 @@ Implements the proposal *Does Penalizing Only Wrong Answers Teach LLMs When Not 
 ## Layout
 | Path | What |
 |---|---|
-| `../verl/` (edited in place) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. `utils/tracking.py` keeps one MLflow run per experiment across resumed jobs. |
-| `nsrqa/grader.py` | TruthRL's ternary reward with the proposal's rule-based `classify`. This file is the verl custom reward (`compute_score`). |
-| `nsrqa/prompts.py`, `nsrqa/data_io.py` | Abstain and forced prompts; verl parquet rows; knowledge bins. |
-| `data/prepare_data.py` | Downloads TriviaQA, NQ-Open and PopQA, then filters (incl. any alias > 3 normalized words) and samples them into question pools. |
-| `data/build_splits.py` | Probe results → p̂ → bins → flat train trim (all known, `--partial_per_level 340` partial questions at each p̂ level, random unknown questions while mean p̂ > `--min_mean_p_hat 0.5`: 32k → 7,996, DEVIATIONS 3.10) → train / test / dynamics / OOD parquets, SQ4 mixtures, composition report. |
-| `data/trim_by_phat.py` | Dry-run preview of the train trim on a binned parquet (bin counts, mean p̂ and p̂ histogram before/after). |
-| `eval/generate.py` | vLLM generation + grading (probing, base eval, final eval, audit sample). |
-| `eval/instruction_check.py` | Instruction-following check on N raw TriviaQA-train questions (no pools/splits). Run with `slurm/probe_dev.sbatch`. |
-| `eval/audit.py` | Grader hand-audit: `sample` writes the CSV, `score` computes FN/FP rates. |
-| `eval/run_eval.sh` | Evaluation of one run (or `base`): greedy + sampled generations, `collect`, `summary` (→ MLflow), optional pruning. Called by `train.sh` after training. |
-| `eval/check_merge.py` | `dynamics`: does `hf_final` reproduce the last in-training dynamics point (run by `run_eval.sh`; a mismatch blocks `EVAL_DONE` and pruning). `weights`: merged dtype, non-finite values, share of the update a bf16 merge would erase. |
-| `eval/analyze.py` | `table` (main metrics, per bin, paired bootstrap, seeds), `dynamics` (key figure + collapse), `alpha` (H5), `trainlog`, `collect` (dynamics + train metrics into the eval dir), `summary` (per-run `summary.json`, pass@k, maj@k). |
-| `eval/report.py` | Paper figures and tables from the eval dirs (`make_figs.py`: Fig. 1–4; `make_tables.py`: Tables 1–2 + appendix, Markdown and LaTeX). |
-| `train/train.sh` | Training script derived from `03_verl_grpo_smoke.sh`. `METHOD=grpo\|nsr\|wreinforce`; set `DRY_RUN=1` to print the overrides. |
-| `slurm/` | One sbatch per checklist step, plus `submit_chain.sh`. |
-| `tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
+| `verl/` (edited in place) | The verl v0.5.0 port. `workers/actor/dp_actor.py` carries the GAIVI autocast + fp16 training support (env-gated, see `gaivi_scripts.md`). `core_algos.py` adds the `psr_nsr` estimator (NSR / W-REINFORCE / PSR, from RLVR-Decomposed, keyed on the reward's sign). `config/algorithm.py` and `ppo_trainer.yaml` add `advantage` and `positive_advantage_weight`. `metric_utils.py` and `ray_trainer.py` add TruthRL's reward-extra logging, group-outcome stats, and qid/bin/advantage columns in the dumps. `utils/tracking.py` keeps one MLflow run per experiment across resumed jobs. |
+| `nsrabstain/nsrqa/grader.py` | TruthRL's ternary reward with the proposal's rule-based `classify`. This file is the verl custom reward (`compute_score`). |
+| `nsrabstain/nsrqa/prompts.py`, `nsrabstain/nsrqa/data_io.py` | Abstain and forced prompts; verl parquet rows; knowledge bins. |
+| `nsrabstain/data/prepare_data.py` | Downloads TriviaQA, NQ-Open and PopQA, then filters (incl. any alias > 3 normalized words) and samples them into question pools. |
+| `nsrabstain/data/build_splits.py` | Probe results → p̂ → bins → flat train trim (all known, `--partial_per_level 340` partial questions at each p̂ level, random unknown questions while mean p̂ > `--min_mean_p_hat 0.5`: 32k → 7,996, DEVIATIONS 3.10) → train / test / dynamics / OOD parquets, SQ4 mixtures, composition report. |
+| `nsrabstain/data/trim_by_phat.py` | Dry-run preview of the train trim on a binned parquet (bin counts, mean p̂ and p̂ histogram before/after). |
+| `nsrabstain/eval/generate.py` | vLLM generation + grading (probing, base eval, final eval, audit sample). |
+| `nsrabstain/eval/instruction_check.py` | Instruction-following check on N raw TriviaQA-train questions (no pools/splits). Run with `slurm/probe_dev.sbatch`. |
+| `nsrabstain/eval/audit.py` | Grader hand-audit: `sample` writes the CSV, `score` computes FN/FP rates. |
+| `nsrabstain/eval/run_eval.sh` | Evaluation of one run (or `base`): greedy + sampled generations, `collect`, `summary` (→ MLflow), optional pruning. Called by `train.sh` after training. |
+| `nsrabstain/eval/check_merge.py` | `dynamics`: does `hf_final` reproduce the last in-training dynamics point (run by `run_eval.sh`; a mismatch blocks `EVAL_DONE` and pruning). `weights`: merged dtype, non-finite values, share of the update a bf16 merge would erase. |
+| `nsrabstain/eval/analyze.py` | `table` (main metrics, per bin, paired bootstrap, seeds), `dynamics` (key figure + collapse), `alpha` (H5), `trainlog`, `collect` (dynamics + train metrics into the eval dir), `summary` (per-run `summary.json`, pass@k, maj@k). |
+| `nsrabstain/eval/report.py` | Paper figures and tables from the eval dirs (`make_figs.py`: Fig. 1–4; `make_tables.py`: Tables 1–2 + appendix, Markdown and LaTeX). |
+| `nsrabstain/train/train.sh` | Training script derived from `03_verl_grpo_smoke.sh`. `METHOD=grpo\|nsr\|wreinforce`; set `DRY_RUN=1` to print the overrides. |
+| `nsrabstain/slurm/` | One sbatch per checklist step, plus `submit_chain.sh`. |
+| `nsrabstain/tests/` | `test_grader.py` (50 cases, runs on the Mac), `test_eval_metrics.py` (pass@k / maj@k / format failures, runs on the Mac), `test_advantage.py` (fake batch, needs verl), `check_rollout_dump.py` (real steps). |
 
 ## Setup (once)
 1. Sync the local verl edits to the cluster clone `~/nsrabstain-verl/verl` (= `/home/q/quangminh/nsrabstain-verl/verl`)
